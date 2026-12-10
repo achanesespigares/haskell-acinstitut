@@ -1,0 +1,18 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+(Nothing,Just "600 333 444",True)
+("no est\225","llama al 600 111 222")
+[Just 3,Nothing,Just 7]
+([Right 3,Left "no se divide entre 0",Right 2],20,30)
+([Nothing,Just False,Just True],5)
+(Just "600 333 444",Just "600 111 222",Nothing)
+(Just 7,Nothing,Just 3.0,Nothing)
+(Just 2,Nothing)
+("Hola, Ana","Hola, desconocido")
+[Left "negativa",Left "demasiado grande",Right 17]
+(4,4)
+([3,7],[3,7])
+True
+(código de salida 0)

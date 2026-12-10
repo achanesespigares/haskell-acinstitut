@@ -286,6 +286,16 @@ replicate n x = x : replicate (n - 1) x
 repeat x = x : repeat x
 iterate f x = x : iterate f (f x)
 pi = 3.141592653589793
+lookup _ [] = Nothing
+lookup k ((x, y):xys)
+  | k == x = Just y
+  | otherwise = lookup k xys
+maybe n _ Nothing = n
+maybe _ f (Just x) = f x
+fromMaybe d Nothing = d
+fromMaybe _ (Just x) = x
+either f _ (Left x) = f x
+either _ g (Right y) = g y
 even n = n \`mod\` 2 == 0
 odd n = n \`mod\` 2 /= 0
 and [] = True

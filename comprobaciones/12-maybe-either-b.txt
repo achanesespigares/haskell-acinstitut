@@ -1,0 +1,44 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+programa.hs:5:18: error: [GHC-83865]
+    • Couldn't match expected type: [Char]
+                  with actual type: Maybe String
+    • In the first argument of ‘(++)’, namely ‘lookup "Ana" agenda’
+      In the first argument of ‘putStrLn’, namely
+        ‘(lookup "Ana" agenda ++ "!")’
+      In the expression: putStrLn (lookup "Ana" agenda ++ "!")
+  |
+5 | main = putStrLn (lookup "Ana" agenda ++ "!")
+  |                  ^^^^^^^^^^^^^^^^^^^
+
+(no compila)
+$ printf 'aviso :: Maybe String -> String\naviso (Just t) = t\n\nmain :: IO ()\nmain = putStrLn (aviso (lookup "Eva" [("Ana", "600")]))\n' > w.hs && ghc -v0 -Wall -fno-code w.hs 2>&1
+w.hs:2:1: warning: [GHC-62161] [-Wincomplete-patterns]
+    Pattern match(es) are non-exhaustive
+    In an equation for ‘aviso’:
+        Patterns of type ‘Maybe String’ not matched: Nothing
+  |
+2 | aviso (Just t) = t
+  | ^^^^^^^^^^^^^^^^^^
+
+$ printf 'import Data.Maybe\n:info Maybe\n:info Either\n:type Just\n:type Nothing\n:type lookup\n:type maybe\n:type fromMaybe\n:type either\nfromJust Nothing :: Int\n' | ghci -v0 2>&1 | grep -v 'Defined in\|^instance'
+type Maybe :: * -> *
+data Maybe a = Nothing | Just a
+type Either :: * -> * -> *
+data Either a b = Left a | Right b
+Just :: a -> Maybe a
+Nothing :: Maybe a
+lookup :: Eq a => a -> [(a, b)] -> Maybe b
+maybe :: b -> (a -> b) -> Maybe a -> b
+fromMaybe :: a -> Maybe a -> a
+either :: (a -> c) -> (b -> c) -> Either a b -> c
+*** Exception: Maybe.fromJust: Nothing
+
+HasCallStack backtrace:
+  error, called at libraries/ghc-internal/src/GHC/Internal/Data/Maybe.hs:150:21 in ghc-internal:GHC.Internal.Data.Maybe
+  fromJust, called at <interactive>:10:1 in interactive:Ghci2
+
+$ printf 'agenda = {"Ana": "600 111 222", "Luis": "600 333 444"}\nprint(agenda.get("Eva"))\ntry:\n    agenda["Eva"]\nexcept KeyError as e:\n    print("KeyError:", e)\ntry:\n    print(agenda.get("Eva") + "!")\nexcept TypeError as e:\n    print("TypeError:", e)\n' > t.py && python3 t.py
+None
+KeyError: 'Eva'
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'

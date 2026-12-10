@@ -1,0 +1,3 @@
+printf 'aviso :: Maybe String -> String\naviso (Just t) = t\n\nmain :: IO ()\nmain = putStrLn (aviso (lookup "Eva" [("Ana", "600")]))\n' > w.hs && ghc -v0 -Wall -fno-code w.hs 2>&1
+printf 'import Data.Maybe\n:info Maybe\n:info Either\n:type Just\n:type Nothing\n:type lookup\n:type maybe\n:type fromMaybe\n:type either\nfromJust Nothing :: Int\n' | ghci -v0 2>&1 | grep -v 'Defined in\|^instance'
+printf 'agenda = {"Ana": "600 111 222", "Luis": "600 333 444"}\nprint(agenda.get("Eva"))\ntry:\n    agenda["Eva"]\nexcept KeyError as e:\n    print("KeyError:", e)\ntry:\n    print(agenda.get("Eva") + "!")\nexcept TypeError as e:\n    print("TypeError:", e)\n' > t.py && python3 t.py
