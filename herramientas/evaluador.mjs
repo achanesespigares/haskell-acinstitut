@@ -338,6 +338,10 @@ const PRIM = {
   sqrt: { ar: 1, f: a => num(Math.sqrt(N(a))) }, fromIntegral: { ar: 1, f: (a, t) => conTipo(a, t) }, toInteger: { ar: 1, f: a => num(a.v) }, truncate: { ar: 1, f: (a, t) => conTipo(a, t, Math.trunc) }, floor: { ar: 1, f: (a, t) => conTipo(a, t, Math.floor) }, ceiling: { ar: 1, f: (a, t) => conTipo(a, t, Math.ceil) }, round: { ar: 1, f: (a, t) => conTipo(a, t, alPar) },
   maxBound: { ar: 0, f: t => { if (t !== "Int") throw new Error("maxBound de " + t); return num(2n ** 63n - 1n, "Int"); } }, minBound: { ar: 0, f: t => { if (t !== "Int") throw new Error("minBound de " + t); return num(-(2n ** 63n), "Int"); } },
   succ: { ar: 1, f: a => (a.t === "chr" ? { t: "chr", v: String.fromCodePoint(a.v.codePointAt(0) + 1) } : num(a.ty !== "dbl" ? a.v + 1n : a.v + 1, a.ty)) },
+  // Data.Char: letras sueltas
+  toUpper: { ar: 1, f: a => ({ t: "chr", v: a.v.toUpperCase().length === 1 ? a.v.toUpperCase() : a.v }) }, toLower: { ar: 1, f: a => ({ t: "chr", v: a.v.toLowerCase().length === 1 ? a.v.toLowerCase() : a.v }) },
+  isUpper: { ar: 1, f: a => bool(/\p{Lu}/u.test(a.v)) }, isLower: { ar: 1, f: a => bool(/\p{Ll}/u.test(a.v)) }, isDigit: { ar: 1, f: a => bool(/[0-9]/.test(a.v)) }, isSpace: { ar: 1, f: a => bool(/\s/.test(a.v)) }, isAlpha: { ar: 1, f: a => bool(/\p{L}/u.test(a.v)) },
+  ord: { ar: 1, f: a => num(BigInt(a.v.codePointAt(0)), "Int") }, chr: { ar: 1, f: a => ({ t: "chr", v: String.fromCodePoint(Number(a.v)) }) },
   "==": compara(o => o === 0), "/=": compara(o => o !== 0), "<": compara(o => o < 0), "<=": compara(o => o <= 0), ">": compara(o => o > 0), ">=": compara(o => o >= 0),
   // (con {"deUnaVez":true}, length cuenta de un golpe, para no enseñar la recursión antes de tiempo)
   length: { ar: 1, hondo: true, f: a => num(BigInt(deLista(a).length), "Int") },

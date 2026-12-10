@@ -1,0 +1,35 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+[10,20]
+(código de salida 0)
+$ printf ':type map\n:type filter\nmap (- 1) [1, 2, 3]\n[2 * x | x <- [12, 7, 30, 5], x > 10]\n' | ghci -v0
+map :: (a -> b) -> [a] -> [b]
+filter :: (a -> Bool) -> [a] -> [a]
+[24,60]
+<interactive>:3:1: error: [GHC-39999]
+    • Could not deduce ‘Num a0’
+      from the context: (Num a, Num (a -> b))
+        bound by the inferred type for ‘it’:
+                   forall {a} {b}. (Num a, Num (a -> b)) => [b]
+        at <interactive>:3:1-19
+      The type variable ‘a0’ is ambiguous
+      Potentially matching instances:
+        instance Num Integer -- Defined in ‘GHC.Internal.Num’
+        instance Num Double -- Defined in ‘GHC.Internal.Float’
+        ...plus three others
+        ...plus one instance involving out-of-scope types
+        (use -fprint-potential-instances to see them all)
+    • In the ambiguity check for the inferred type for ‘it’
+      To defer the ambiguity check to use sites, enable AllowAmbiguousTypes
+      When checking the inferred type
+        it :: forall {a} {b}. (Num a, Num (a -> b)) => [b]
+
+$ timeout 5 ./programa no-acaba; echo "código $?"
+[1,2,3,4código 124
+$ printf 'tique = [12, 7, 30, 5]\nm = map(lambda x: 2 * x, tique)\nprint(list(m))\nprint(list(m))\nprint(list(filter(lambda x: x > 10, tique)))\nprint([2 * x for x in tique if x > 10])\n' > t.py && python3 t.py
+[24, 14, 60, 10]
+[]
+[12, 30]
+[24, 60]
