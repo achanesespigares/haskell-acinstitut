@@ -173,7 +173,8 @@ export function sintaxis(txt, fijas = { ...FIJAS }) {
     const de = p, t = mira();
     if (es("infixl") || es("infixr") || es("infix")) { const l = { infixl: "l", infixr: "r", infix: "n" }[t.v]; p++; const n = +T[p++].v; do { fijas[comeOp()] = [n, l]; } while (es(",") && ++p); return { d: "nada" }; }
     if (es("data") || es("newtype")) return dataDecl();
-    if (es("import") || es("type") || es("module") || es("class") || es("instance")) { const v = t.v; saltaLinea(); return { d: "nada", que: v }; }
+    if (es("class") || es("instance")) return claseDecl(t.v);
+    if (es("import") || es("type") || es("module")) { const v = t.v; saltaLinea(); return { d: "nada", que: v }; }
     // firma:  nombres :: tipo
     { let j = p; while (T[j] && (T[j].k === "vid" || T[j].v === "," || T[j].v === "(" || T[j].v === ")" || T[j].k === "vop") && !(T[j].bol && j !== p)) j++; if (T[j] && T[j].v === "::") { const ns = T.slice(p, j).filter(x => x.k === "vid" || x.k === "vop").map(x => x.v); p = j + 1; return { d: "firma", ns, tipo: tipo() }; } }
     const izq = opexp();
@@ -187,6 +188,18 @@ export function sintaxis(txt, fijas = { ...FIJAS }) {
     const r = rhs("=");
     const fin = T[p - 1];
     return { d: "ec", n, ps, pat, izq: izqtxt, ...r, lin: T[de].lin, linfin: fin.lin, texto: txt.slice(T[de].pos, fin.posfin) };
+  }
+  // class Medible a where …   ·   instance Medible Figura where …   (el contexto «Eq a =>» se salta)
+  function claseDecl(que) {
+    const de = p; p++;
+    const cab = []; while (mira().k !== "fin" && !es("where")) cab.push(T[p++]);
+    const f = cab.findIndex(x => x.v === "=>"), c = f >= 0 ? cab.slice(f + 1) : cab;
+    const clase = c[0].v; let vari = null, tipo = null;
+    if (que === "class") vari = c[1].v;
+    else { const h = c[1].v === "(" ? c[2] : c[1]; tipo = h.v === "[" ? "[]" : h.v; }
+    let ds = [];
+    if (es("where")) { p++; ds = agrupa(bloque(decl)); }
+    return { d: que === "class" ? "clase" : "instancia", clase, vari, tipo, ds, lin: T[de].lin };
   }
   function dataDecl() {
     p++; const nombre = T[p++].v; while (!es("=") && mira().k !== "fin") p++;
@@ -206,7 +219,7 @@ export function sintaxis(txt, fijas = { ...FIJAS }) {
   function agrupa(ds) {
     const out = []; const por = new Map();
     for (const d of ds) {
-      if (d.d !== "ec") { if (d.d !== "nada") out.push(d); else if (["class", "instance"].includes(d.que)) throw new Error("el evaluador todavía no sabe de " + d.que); continue; }
+      if (d.d !== "ec") { if (d.d !== "nada") out.push(d); continue; }
       if (d.pat) { out.push(d); continue; }
       if (por.has(d.n)) por.get(d.n).ecs.push(d); else { const f = { d: "fun", n: d.n, ecs: [d] }; por.set(d.n, f); out.push(f); }
     }
@@ -219,6 +232,19 @@ export function sintaxis(txt, fijas = { ...FIJAS }) {
   return { ds, fijas };
 }
 
+// los métodos por defecto de las clases de la biblioteca (solo se usan con un tipo que tiene instancia)
+const DEFECTOS = `
+x /= y = not (x == y)
+x < y = compare x y == LT
+x <= y = compare x y /= GT
+x > y = compare x y == GT
+x >= y = compare x y /= LT
+sum t = foldr (+) 0 t
+product t = foldr (*) 1 t
+length t = foldr (\\_ n -> 1 + n) 0 t
+elem x t = foldr (\\y r -> x == y || r) False t
+toList t = foldr (:) [] t
+`;
 // ───────────────────────────── la biblioteca, en Haskell ─────────────────────────────
 // Como la cuenta el informe de Haskell 2010. Lo que GHC hace de otra manera por dentro da lo mismo.
 const BIBLIOTECA = `
@@ -418,6 +444,33 @@ export function evalua(fuente, opciones = {}) {
     if (x.d === "ec" && x.pat) throw new Error("línea " + x.lin + ": el evaluador aún no sabe de patrones a la izquierda de un =");
   });
   registra(lib, false); registra(ds, true);
+  // ── clases de tipos: cada método despacha según el tipo del dato que mira (en tiempo de ejecución)
+  const DUENO = new Map([["True", "Bool"], ["False", "Bool"], ["[]", "[]"], [":", "[]"], ["Nothing", "Maybe"], ["Just", "Maybe"], ["Left", "Either"], ["Right", "Either"], ["LT", "Ordering"], ["EQ", "Ordering"], ["GT", "Ordering"], ["()", "()"]]);
+  ds.forEach(x => { if (x.d === "data") x.cons.forEach(c => DUENO.set(c.n, x.nombre)); });
+  const claveTipo = x => (x.t === "num" ? { Int: "Int", int: "Integer", dbl: "Double" }[x.ty] : x.t === "chr" ? "Char" : x.t === "str" ? "[]" : x.t === "con" ? (esTupla(x.n) ? x.n : DUENO.get(x.n)) : "->");
+  const INSTS = new Map();                // clase → tipos que tienen instancia
+  const partesTipo = t => { const s = t.includes("=>") ? t.slice(t.indexOf("=>") + 2) : t, out = []; let n = 0, a = ""; for (let i = 0; i < s.length; i++) { const c = s[i]; if ("([".includes(c)) n++; if (")]".includes(c)) n--; if (!n && s.startsWith("->", i)) { out.push(a.trim()); a = ""; i++; continue; } a += c; } out.push(a.trim()); return out; };
+  const CONOCIDAS = { Show: { show: [1, 0] }, Eq: { "==": [2, 0], "/=": [2, 0] }, Ord: { compare: [2, 0], "<": [2, 0], "<=": [2, 0], ">": [2, 0], ">=": [2, 0] },
+    Foldable: { foldr: [3, 2], sum: [1, 0], product: [1, 0], length: [1, 0], elem: [2, 1], toList: [1, 0] } };
+  const { ds: defectos } = sintaxis(DEFECTOS, fijas), DEF = new Map(defectos.filter(x => x.d === "fun").map(x => [x.n, x]));
+  const metodo = (n, clase, ar, pos, def) => {
+    if (G.get(n) && G.get(n).metodo) return G.get(n);
+    const lib = G.get(n), orig = lib ? () => ({ t: "fn", n, g: lib }) : PRIM[n] ? () => ({ t: "fn", n }) : null;
+    const M = { n, metodo: true, clase, ar, pos, inst: new Map(), def, orig, mia: false, ecs: [] };
+    G.set(n, M); return M;
+  };
+  const grupo = (x, mia, etiqueta) => ({ n: x.n, ecs: x.ecs, ar: x.ecs[0].ps.length, mia, env: null, etiqueta });
+  for (const c of ds.filter(x => x.d === "clase")) {
+    const firmas = c.ds.filter(x => x.d === "firma"), defs = new Map(c.ds.filter(x => x.d === "fun").map(x => [x.n, x]));
+    for (const fi of firmas) { const ps = partesTipo(fi.tipo), ar = ps.length - 1, pos = Math.max(0, ps.findIndex((t, i) => i < ar && t.replace(/^\(/, "").split(/\s+/)[0] === c.vari));
+      for (const n of fi.ns) metodo(n, c.clase, ar, pos, defs.has(n) ? grupo(defs.get(n), true, "por defecto de " + c.clase) : null); }
+  }
+  for (const ins of ds.filter(x => x.d === "instancia")) {
+    if (!INSTS.has(ins.clase)) INSTS.set(ins.clase, new Set()); INSTS.get(ins.clase).add(ins.tipo);
+    const con_ = CONOCIDAS[ins.clase];
+    if (con_) for (const [n, [ar, pos]] of Object.entries(con_)) metodo(n, ins.clase, ar, pos, DEF.has(n) ? grupo(DEF.get(n), false) : null);
+    for (const x of ins.ds) if (x.d === "fun") { const M = G.get(x.n); if (!M || !M.metodo) throw new Error("línea " + ins.lin + ": " + x.n + " no es un método de " + ins.clase); M.inst.set(ins.tipo, grupo(x, true, ins.clase + " " + ins.tipo)); }
+  }
   const CAF = new Map();                  // los nombres sin argumentos del programa: se calculan una vez
   const caf = g => { if (!CAF.has(g.n)) CAF.set(g.n, { t: "caf", g, nombre: g.n }); return CAF.get(g.n); };
 
@@ -499,6 +552,13 @@ export function evalua(fuente, opciones = {}) {
     const ar = aridad(f);
     if (n.a.length > ar) { n.f = { t: "app", f, a: n.a.slice(0, ar) }; n.a = n.a.slice(ar); return pideDentro(n); }
     if (f.con) { Object.assign(n, { t: "con", n: f.n }); return null; }
+    if (f.g && f.g.metodo) {
+      const M = f.g, q = pide(n.a[M.pos]); if (q) return q;
+      const T = claveTipo(d(n.a[M.pos])), tiene = INSTS.has(M.clase) && INSTS.get(M.clase).has(T);
+      const g = M.inst.get(T) || (tiene ? M.def : null);
+      if (g) n.f = { t: "fn", n: f.n, g }; else if (M.orig) n.f = M.orig(); else throw new FalloHaskell("No instance for " + M.clase + " " + T);
+      return pideDentro(n);
+    }
     if (f.t === "lam") { const v = new Map(); for (let i = 0; i < ar; i++) { const r = encaja(f.ps[i], n.a[i], v); if (r.falta) return pide(r.falta); } return n; }
     if (f.g) {
       for (let k = n.k || 0; k < f.g.ecs.length; k++) {
@@ -545,6 +605,7 @@ export function evalua(fuente, opciones = {}) {
   }
   function reescribeDentro(n) {
     if (n.t === "caf") { const g = n.g, ec = g.ecs[0], r = { tipo: "nombre", nombre: g.n, mia: g.mia, linea: ec.lin, texto: ec.texto, rhs: span(ec) }; cambia(n, pon(ec.e, local(ec.donde, null))); return r; }
+    if (n.porShow) { delete n.porShow; const a = n.a[0]; n.f = { t: "fn", n: "putStrLn", acc: true }; n.a = [{ t: "app", f: { t: "fn", n: "show", g: G.get("show") }, a: [a] }]; return { tipo: "print" }; }
     if (n.t === "if") { const si = d(n.c).n === "True"; cambia(n, si ? n.s : n.n); return { tipo: "si", si }; }
     if (n.t === "case") {
       for (const alt of n.alts) { const v = new Map(); if (encaja(alt.p, n.x, v) === true) { const env = local(alt.donde, { v, mas: n.env }); if (alt.ramas) throw new Error("guardas en un case"); cambia(n, pon(alt.e, env)); return { tipo: "caso", linea: alt.s0.lin, rhs: span(alt) }; } }
@@ -563,7 +624,7 @@ export function evalua(fuente, opciones = {}) {
       let v = new Map(), e = ec, env;
       if (ec.ramas) { v = n.gu.v; env = n.gu.env; e = ec.ramas[n.gu.ramas.findIndex(r => d(r.g).n === "True")]; }
       else { ec.ps.forEach((p, i) => encaja(p, n.a[i], v)); env = local(ec.donde, { v, mas: f.g.env }); }
-      const r = { tipo: "ecuacion", nombre: f.n, mia: f.g.mia, linea: ec.lin, linfin: ec.linfin, texto: ec.texto, lig: ligaduras(v), rhs: span(ec.ramas ? e.e : ec) };
+      const r = { tipo: "ecuacion", nombre: f.n, mia: f.g.mia, ...(f.g.etiqueta ? { inst: f.g.etiqueta } : {}), linea: ec.lin, linfin: ec.linfin, texto: ec.texto, lig: ligaduras(v), rhs: span(ec.ramas ? e.e : ec) };
       if (ec.ramas && e.lin) r.linea = e.lin;
       if (decide(f)) { r.dec = preguntas(n, f, ec.ramas ? ec.ramas.indexOf(e) : 0); r.linea = r.dec.linea; }
       if (opciones.arbol === f.n) { madre = llamadas.length; llamadas.push({ nodo: n, madre: n.madre ?? null, orden: n.orden ?? 0, txt: escribe(n).txt }); }
@@ -720,7 +781,9 @@ export function evalua(fuente, opciones = {}) {
       return con("()");
     }
     sent++;
-    const falta = () => { const q = prepara(); if (q) return q; const x = d(n); if (x.t === "app") { const f = d(x.f); if (["print", "putStrLn", "putStr"].includes(f.n)) return pideTodo(x.a[0]); } return null; };
+    // print x es putStrLn (show x): si el tipo de x tiene su propio show (una instancia), se ve
+    const conShow = x => { const M = G.get("show"); if (!M || !M.metodo) return false; const q = pide(x); if (q) return q; return M.inst.has(claveTipo(d(x))) ? true : false; };
+    const falta = () => { const q = prepara(); if (q) return q; const x = d(n); if (x.t === "app") { const f = d(x.f); if (f.n === "print") { const r = conShow(x.a[0]); if (r && r !== true) return r; if (r === true) { x.porShow = true; return x; } } if (["print", "putStrLn", "putStr"].includes(f.n)) return pideTodo(x.a[0]); } return null; };
     let q = falta();
     // lo que ya se calculó en una línea anterior de main: primero, por su nombre
     const sabidos = [], txt = escribe(n, false, sabidos).txt;

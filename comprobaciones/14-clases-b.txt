@@ -1,0 +1,40 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+programa.hs:7:15: error: [GHC-39999]
+    • No instance for ‘Ord Fraccion’ arising from a use of ‘sort’
+    • In the first argument of ‘print’, namely
+        ‘(sort [Fraccion 2 3, Fraccion 1 2])’
+      In the expression: print (sort [Fraccion 2 3, Fraccion 1 2])
+      In an equation for ‘main’:
+          main = print (sort [Fraccion 2 3, Fraccion 1 2])
+  |
+7 | main = print (sort [Fraccion 2 3, Fraccion 1 2])
+  |               ^^^^
+
+(no compila)
+$ printf ':info Eq\n:info Ord\n' | ghci -v0 2>&1 | sed -n '/^class/,/MINIMAL/p'
+class Eq a where
+  (==) :: a -> a -> Bool
+  (/=) :: a -> a -> Bool
+  {-# MINIMAL (==) | (/=) #-}
+class Eq a => Ord a where
+  compare :: a -> a -> Ordering
+  (<) :: a -> a -> Bool
+  (<=) :: a -> a -> Bool
+  (>) :: a -> a -> Bool
+  (>=) :: a -> a -> Bool
+  max :: a -> a -> a
+  min :: a -> a -> a
+  {-# MINIMAL compare | (<=) #-}
+$ printf ':type (==)\n:type compare\n:type sum\n:type elem\n:type (+)\n:type div\n' | ghci -v0 2>&1
+(==) :: Eq a => a -> a -> Bool
+compare :: Ord a => a -> a -> Ordering
+sum :: (Foldable t, Num a) => t a -> a
+elem :: (Foldable t, Eq a) => a -> t a -> Bool
+(+) :: Num a => a -> a -> a
+div :: Integral a => a -> a -> a
+$ printf 'class Fraccion:\n    def __init__(self, a, b):\n        self.a, self.b = a, b\n    def __eq__(self, otra):\n        return self.a * otra.b == self.b * otra.a\n    def __str__(self):\n        return f"{self.a}/{self.b}"\nprint(Fraccion(1, 2) == Fraccion(2, 4), Fraccion(1, 2) != Fraccion(2, 4))\nprint(Fraccion(3, 4))\ntry:\n    sorted([Fraccion(1, 2), Fraccion(1, 3)])\nexcept TypeError as e:\n    print("TypeError:", e)\nclass Sin:\n    def __init__(self, a, b):\n        self.a, self.b = a, b\nprint(Sin(1, 2) == Sin(1, 2))\n' > t.py && python3 t.py
+True False
+3/4
+TypeError: '<' not supported between instances of 'Fraccion' and 'Fraccion'
+False

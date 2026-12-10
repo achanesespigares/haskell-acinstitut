@@ -366,8 +366,9 @@ function dibuja(el, C, D) {
         }
         const con = r.lig.filter(x => x.texto !== x.nombre).map(x => cod(x.nombre) + " = " + cod(x.texto));
         const una = !/\n/.test(r.texto);
-        return (r.linea && a && D.codigo.includes(r.texto) ? "Línea " + r.linea + ": s" : "S") + "e usa la ecuación " + (una ? cod(r.texto) : "de " + cod(r.nombre)) + (D.codigo.includes(r.texto) ? "" : ", de la biblioteca") + (con.length ? ", con " + lista(con) : "") + "." + aviso() + sigue(p);
+        return (r.linea && a && D.codigo.includes(r.texto) ? "Línea " + r.linea + ": s" : "S") + "e usa la ecuación " + (una ? cod(r.texto) : "de " + cod(r.nombre)) + (D.codigo.includes(r.texto) ? "" : ", de la biblioteca") + (r.inst ? (/^por defecto de /.test(r.inst) ? ", la que " + cod(r.inst.slice(15)) + " trae por defecto" : ", de la instancia " + cod(r.inst)) : "") + (con.length ? ", con " + lista(con) : "") + "." + aviso() + sigue(p);
       }
+      case "print": return cod("print x") + " quiere decir " + cod("putStrLn (show x)") + ": para escribir el dato, " + cod("print") + " usa su " + cod("show") + ". Y este tipo tiene uno propio, el de su instancia." + aviso() + sigue(p);
       case "nombre": return (D.codigo.includes(r.texto) ? "Línea " + r.linea + ": " + cod(r.texto.replace(/\s+/g, " ")) + "." : cod(r.texto.replace(/\s+/g, " ")) + ", de la biblioteca.") + " Se cambia el nombre por lo que es." + aviso() + sigue(p);
       case "cuenta": {
         const n = p.marcas.filter(m => m[0] === "nuevo").length;

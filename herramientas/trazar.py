@@ -102,7 +102,7 @@ def paradas(n, acaba=True):
     # (con un cálculo que no acaba nunca, GHCi se queda esperando: se le corta y se mira hasta dónde ha llegado)
     r = subprocess.run(["timeout", "25" if acaba else "5", "ghci", "-v1", "-ignore-dot-ghci", "programa.hs"], cwd=RUTA, input=ordenes, capture_output=True, text=True, env=ENTORNO, timeout=120)
     out = []
-    for m in re.finditer(r"Stopped in [\w.']+, programa\.hs:(?:\((\d+),(\d+)\)-\((\d+),(\d+)\)|(\d+):(\d+)(?:-(\d+))?)", r.stdout):
+    for m in re.finditer(r"Stopped in [^,\s]+, programa\.hs:(?:\((\d+),(\d+)\)-\((\d+),(\d+)\)|(\d+):(\d+)(?:-(\d+))?)", r.stdout):
         g = m.groups()
         out.append(tuple(int(x) for x in g[:4]) if g[0] else (int(g[4]), int(g[5]), int(g[4]), int(g[6] or g[5])))
     return out
