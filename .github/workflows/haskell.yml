@@ -1,0 +1,61 @@
+# Comprobación con GHC de verdad. En cada push, GitHub instala GHC 9.14.2 y:
+#   1. saca de los capítulos los programas con visualizador (herramientas/extraer.py),
+#   2. los compila, los ejecuta y los reescribe paso a paso (herramientas/trazar.py, que comprueba la
+#      pizarra contra GHC y contra el depurador de GHCi), y ejecuta las comprobaciones de cada
+#      capítulo (herramientas/comprobar.py),
+#   3. falla si algo no coincide con lo guardado en el repositorio.
+name: Comprobación con Haskell
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  haskell:
+    runs-on: ubuntu-24.04
+    env:
+      GHC: 9.14.2
+      HUELLA: 4ef417ede87923a1f7d2c7483059dbd12a03bcefb0f88dfc608e67f7f646454d
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sacar los programas de los capítulos
+        run: |
+          python3 herramientas/extraer.py
+          git add -N programas
+          git diff --stat --exit-code programas || { echo "::error::programas/ no está al día con los capítulos"; exit 1; }
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/ghc
+          key: ghc-9.14.2-ubuntu24.04-1
+      - name: Instalar GHC (del archivo oficial, con su huella comprobada)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          curl -sSfL -o /tmp/ghc.tar.xz "https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-x86_64-ubuntu24_04-linux.tar.xz"
+          echo "$HUELLA  /tmp/ghc.tar.xz" | sha256sum -c
+          mkdir /tmp/ghc && tar -xJf /tmp/ghc.tar.xz -C /tmp/ghc --strip-components=1
+          cd /tmp/ghc && ./configure --prefix="$HOME/ghc" > /dev/null && make install > /dev/null
+          # sin las bibliotecas de perfilado, que no se usan (ocupan la mitad)
+          find "$HOME/ghc" \( -name '*_p.a' -o -name '*.p_hi' -o -name '*.p_dyn_hi' -o -name '*_p-ghc*.so' \) -delete
+      - name: Trazar y comprobar con GHC
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libgmp-dev
+          export GHC_BIN="$HOME/ghc/bin"
+          "$GHC_BIN/ghc" --version
+          python3 herramientas/trazar.py
+          python3 herramientas/comprobar.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: haskell
+          path: |
+            datos/trazas/
+            comprobaciones/*.txt
+      - name: ¿Coincide con lo guardado?
+        run: |
+          python3 herramientas/coincide.py || { echo "::error::GHC da otra cosa: descarga el artefacto «haskell» y guárdalo"; exit 1; }

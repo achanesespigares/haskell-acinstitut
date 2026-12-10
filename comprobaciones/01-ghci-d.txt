@@ -1,0 +1,12 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+programa.hs:5:21: error: [GHC-83865]
+    • Couldn't match expected type ‘Int’ with actual type ‘Bool’
+    • In the first argument of ‘doble’, namely ‘True’
+      In the first argument of ‘print’, namely ‘(doble True)’
+      In the expression: print (doble True)
+  |
+5 | main = print (doble True)
+  |                     ^^^^
+
+(no compila)

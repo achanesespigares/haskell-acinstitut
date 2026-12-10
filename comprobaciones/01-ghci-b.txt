@@ -1,0 +1,8 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+18
+7.5
+7.75
+(código de salida 0)

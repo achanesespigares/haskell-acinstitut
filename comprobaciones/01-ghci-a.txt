@@ -1,0 +1,26 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+(7,8,19,15)
+(código de salida 0)
+$ printf '2 + 3 * 4\n7 / 2\ndiv 7 2\nsqrt 16\nmax 3 7\n' | ghci -v0
+14
+3.5
+3
+4.0
+7
+$ printf 'doble :: Int -> Int\ndoble x = x + x\n' > doble.hs
+$ printf 'doble 21\ndoble (3 + 4)\ndoble 2.5\n' | ghci -v0 doble.hs 2>&1
+42
+14
+<interactive>:3:7: error: [GHC-39999]
+    • No instance for ‘Fractional Int’ arising from the literal ‘2.5’
+    • In the first argument of ‘doble’, namely ‘2.5’
+      In the expression: doble 2.5
+      In an equation for ‘it’: it = doble 2.5
+
+$ printf 'doble x = x + x\n' > sinfirma.hs
+$ printf ':type doble\ndoble 2.5\n' | ghci -v0 sinfirma.hs
+doble :: Num a => a -> a
+5.0

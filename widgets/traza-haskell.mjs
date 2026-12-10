@@ -1,0 +1,292 @@
+// traza-haskell.mjs · el visualizador de Haskell (AC Institut · anywidget)
+// Dos vistas de lo mismo. La pizarra: la expresión, que se va cambiando por otra igual hasta que no
+// queda nada que cambiar. La memoria: qué se ha calculado de cada nombre y qué sigue pendiente.
+// Si el programa no compila, enseña lo que ha visto GHC sobre la línea en la que lo ha visto.
+// Todo sale de datos/trazas/NOMBRE.json, que escribe herramientas/trazar.py (y que comprueba contra
+// GHC y contra el depurador de GHCi): el visualizador no calcula nada, solo lo cuenta.
+const ESTILOS = `
+.th{ --acento:#7A1F36; --suave:#F6F0EE; --oscuro:#5A1628; --banda:#6B6B6B; --filete:#9A9A9A; --fila:#D4D4D4;
+  --fondo:#F4F4F4; --sub:#333; --tinta:#111; --si:#2D5A48; --sisuave:#E1EDE6; --toca:#F2DDE2;
+  --titulo:"Montserrat","Helvetica Neue",Arial,sans-serif; --texto:"Arimo","Liberation Sans",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  font:400 15px/1.55 var(--texto); color:var(--tinta); background:#fff; display:flex; flex-direction:column; gap:16px;
+  padding:16px; border:1px solid var(--fila); border-radius:10px; margin:1.25rem 0; }
+.th *{ box-sizing:border-box; min-width:0; }
+.th p{ margin:0; }
+.th-cab{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.th-tit{ font:700 18px/1.2 var(--titulo); }
+.th-etq{ font:600 10.5px/1 var(--titulo); letter-spacing:.1em; text-transform:uppercase; color:var(--acento);
+  border:1.5px solid var(--acento); border-radius:6px; padding:5px 8px; }
+.th-idea{ border-left:4px solid var(--acento); padding:2px 0 2px 12px; color:var(--sub); }
+.th-caja{ border:2px solid var(--tinta); background:#fff; }
+.th-caja[hidden]{ display:none; }
+.th-barra{ background:var(--tinta); color:#fff; padding:6px 12px; font:600 10.5px/1.2 var(--titulo); letter-spacing:.12em;
+  text-transform:uppercase; display:flex; justify-content:space-between; gap:2px 8px; flex-wrap:wrap; }
+.th-barra.vino{ background:var(--acento); }
+.th pre{ margin:0; border:0; border-radius:0; overflow-x:auto; }
+pre.th-codigo{ font:400 14px/1.85 var(--mono); background:var(--fondo); color:var(--tinta); padding:6px 0; }
+.th .ln{ display:flex; align-items:center; white-space:pre; padding-right:12px; border-left:4px solid transparent; min-width:max-content; }
+.th .ln .fl{ width:20px; flex:none; text-align:center; font-size:11px; color:var(--acento); }
+.th .ln .no{ width:2.4ch; flex:none; text-align:right; color:#767676; margin-right:12px; }
+.th .ln.activa{ border-left-color:var(--acento); background:var(--toca); }
+.th .ln.error{ background:#F3E3E6; border-left-color:var(--acento); }
+.th .ln.marca{ color:var(--acento); font-weight:600; line-height:1.45; background:#F9EEF0; }
+.th .kw{ color:var(--acento); font-weight:600; } .th .ty{ color:var(--oscuro); } .th .str{ color:#4A5A2A; }
+.th .num{ color:#1E4A6B; } .th .com{ color:#767676; font-style:italic; } .th .op{ color:#7A5A1F; }
+.th-piz{ padding:14px 14px 16px; overflow-x:auto; }
+.th-piz .r{ display:flex; align-items:baseline; font:500 15px/1.35 var(--mono); padding:5px 0; min-width:max-content; white-space:pre; color:#5E5E5E; }
+.th-piz .r .ig{ width:2.4ch; flex:none; color:var(--acento); font-weight:700; }
+.th-piz .r.ya{ color:var(--tinta); font-weight:600; font-size:17px; padding:9px 0 3px; }
+.th-piz .r .toca{ background:var(--toca); color:var(--oscuro); box-shadow:0 0 0 2px var(--toca); border-radius:2px; }
+.th-piz .r.ya .toca{ background:#EBC9D1; box-shadow:0 0 0 2px #EBC9D1; }
+.th-piz .r.ya .nuevo{ color:var(--si); }
+.th-piz .r.ya .comp{ text-decoration:underline dotted 3px var(--acento); text-underline-offset:8px; }
+.th-piz .puntos{ color:var(--filete); font:500 14px/1 var(--mono); padding:2px 0 2px 3ch; }
+.th-mem{ padding:12px; display:flex; flex-direction:column; gap:10px; }
+.th-nom{ display:grid; grid-template-columns:minmax(64px,max-content) minmax(0,1fr); gap:6px 14px; align-items:center; }
+.th-nom > b{ font:700 14px/1.2 var(--mono); }
+.th-cel{ display:flex; flex-wrap:wrap; gap:6px; align-items:stretch; }
+.th-v{ min-width:54px; min-height:42px; padding:5px 12px; border-radius:6px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+  font:700 16px/1.2 var(--mono); background:var(--sisuave); border:2px solid var(--si); color:#1E4033; overflow-wrap:anywhere; }
+.th-v.p{ background:#fff; border:2px dashed var(--filete); color:#5E5E5E; font:500 12.5px/1.3 var(--mono); }
+.th-v.p i{ font:600 10px/1.3 var(--titulo); letter-spacing:.06em; text-transform:uppercase; font-style:normal; }
+.th-v.cambia{ box-shadow:0 0 0 3px #BFD9CB; }
+.th-v.fin{ background:var(--fondo); border-color:var(--fila); color:#5E5E5E; font-weight:500; }
+.th-v.par{ flex-direction:row; gap:6px; padding:5px 8px; background:#fff; border-color:var(--fila); }
+.th-narr{ min-height:4.4em; padding:10px 12px; background:var(--suave); border-left:4px solid var(--acento); }
+.th-narr code{ font:500 13px/1 var(--mono); background:#fff; color:var(--tinta); padding:2px 5px; border-radius:4px; }
+pre.th-term{ padding:10px 12px; font:400 13px/1.45 var(--mono); background:#1B1B1B; color:#EDEDED; min-height:3em; white-space:pre; }
+pre.th-term .prompt{ color:#9A9A9A; } pre.th-term .err{ color:#F2A7B6; } pre.th-term .fin{ color:#9A9A9A; font-style:italic; } pre.th-term .nuevo{ background:#3A4A40; }
+.th-mandos{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.th-mandos button{ font:600 14px/1 var(--titulo); min-height:40px; padding:0 14px; border:2px solid var(--tinta); background:#fff; color:var(--tinta); border-radius:6px; cursor:pointer; }
+.th-mandos button.pri{ background:var(--acento); border-color:var(--acento); color:#fff; }
+.th-mandos button:disabled{ opacity:.4; cursor:default; }
+.th-mandos button:focus-visible{ outline:3px solid var(--acento); outline-offset:2px; }
+.th-cuenta{ font:500 12.5px/1 var(--mono); color:var(--banda); margin-left:auto; }
+@media (max-width:480px){ .th{ padding:12px; } .th-piz .r{ font-size:13.5px; } .th-piz .r.ya{ font-size:15px; } .th-nom{ grid-template-columns:minmax(0,1fr); } }
+`;
+
+const PLANTILLA = `
+<div class="th-cab"><p class="th-tit"></p><span class="th-etq"></span></div>
+<p class="th-idea"></p>
+<div class="th-caja"><div class="th-barra vino"><span>Programa</span><span class="th-donde"></span></div><pre class="th-codigo"></pre></div>
+<div class="th-caja c-piz"><div class="th-barra"><span>Pizarra</span><span class="th-piz-nota"></span></div><div class="th-piz"></div></div>
+<div class="th-caja c-mem"><div class="th-barra"><span>Memoria</span><span>lo calculado y lo pendiente</span></div><div class="th-mem"></div></div>
+<p class="th-narr" aria-live="polite"></p>
+<div class="th-caja"><div class="th-barra"><span>Terminal</span><span>ghc y el programa</span></div><pre class="th-term"></pre></div>
+<div class="th-mandos"><button class="atras" aria-label="Paso atrás">◀</button><button class="pri paso">Paso ▶</button>
+  <button class="repro">Reproducir</button><button class="reini">Reiniciar</button><span class="th-cuenta"></span></div>
+`;
+
+const PALABRAS = new Set("case class data deriving do else if import in infix infixl infixr instance let module newtype of then type where".split(" "));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const cod = s => "<code>" + esc(s) + "</code>";
+const conCodigo = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const lista = xs => xs.length <= 1 ? xs.join("") : xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1];
+
+// los mensajes de GHC salen en inglés, como en el ordenador del lector; la narración dice lo mismo en
+// castellano. Lo que no está aquí se traduce en cada capítulo (config.traduce, por código)
+const TRADUCE = [
+  [/^Variable not in scope: (\S+)/, m => "nadie ha definido `" + m[1] + "`"],
+  [/Expected: (.+)\s+Actual: (.+)/, m => "ahí tiene que ir algo de tipo `" + m[1].trim() + "`, y lo que hay es de tipo `" + m[2].trim() + "`"],
+  [/^Couldn't match expected type[:\s‘]*(.+?)’?\s+with actual type[:\s‘]*(.+?)’?$/m, m => "ahí tiene que ir algo de tipo `" + m[1].trim() + "`, y lo que hay es de tipo `" + m[2].trim() + "`"],
+  [/^No instance for ‘Num (.+?)’ arising from the literal ‘(.+?)’/, m => "`" + m[2] + "` es un número, y ahí tiene que ir algo de tipo `" + m[1] + "`"],
+  [/^Multiple declarations of ‘(.+?)’/, m => "`" + m[1] + "` está definido dos veces"],
+  [/^parse error/, () => "el programa está mal escrito: algo no se puede leer"],
+];
+
+function colorea(linea) {
+  const re = /(--.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)')|(\b\d[\d_]*(?:\.\d+)?\b)|(\p{L}[\p{L}\w']*)|(::|->|<-|=>|[=|\\])(?![!#$%&*+./<=>?@\\^|~:-])/gu;
+  let out = "", ult = 0, m;
+  while ((m = re.exec(linea))) {
+    out += esc(linea.slice(ult, m.index));
+    const t = m[0];
+    const c = m[1] ? "com" : m[2] ? "str" : m[3] ? "num" : m[4] ? (PALABRAS.has(t) ? "kw" : /^\p{Lu}/u.test(t) ? "ty" : "") : "op";
+    out += c ? '<span class="' + c + '">' + esc(t) + "</span>" : esc(t);
+    ult = m.index + t.length;
+  }
+  return out + esc(linea.slice(ult));
+}
+
+function render({ model, el }) {
+  const C = model.get("config") || {};
+  const archivo = model.get("archivo");
+  if (!archivo) { el.textContent = "Falta la traza: ejecuta herramientas/trazar.py sobre este programa."; return; }
+  el.innerHTML = '<p style="font:500 13px/1.4 sans-serif;color:#6B6B6B;margin:0;padding:12px 0">Cargando el visualizador…</p>';
+  return fetch(new URL("../" + archivo, import.meta.url))
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(t => { el.innerHTML = ""; dibuja(el, C, t); })
+    .catch(() => { el.textContent = "No se ha podido cargar el visualizador (" + archivo + ")."; });
+}
+
+function dibuja(el, C, D) {
+  el.innerHTML = "<style>" + ESTILOS + '</style><div class="th">' + PLANTILLA + "</div>";
+  const q = s => el.querySelector(s);
+  const lineas = D.codigo.replace(/\n$/, "").split("\n");
+  q(".th-tit").textContent = C.titulo || "";
+  q(".th-etq").textContent = C.etiqueta || "";
+  q(".th-idea").textContent = C.idea || "";
+  if (!C.idea) q(".th-idea").style.display = "none";
+  const notas = C.notas || {};
+
+  const compila = D.compilacion.ok, pasos = compila ? D.pasos : [];
+  const errores = D.compilacion.piezas.filter(p => p.nivel === "error");
+  const total = compila ? pasos.length + 1 : errores.length + 1;
+  const hayMem = compila && pasos.some(p => p.mem.length);
+  q(".c-piz").hidden = !compila; q(".c-mem").hidden = !hayMem;
+  let k = 0, timer = null;
+
+  function pintaCodigo(linea, clase) {
+    const vistos = compila ? [] : errores.slice(0, k);
+    q(".th-codigo").innerHTML = lineas.map((l, n) => {
+      const act = n + 1 === linea, error = !compila && errores.some(p => p.linea === n + 1);
+      let h = '<span class="ln' + (act ? " " + (clase || "activa") : error ? " error" : "") + '"><span class="fl">' + (act ? "▶" : error ? "!" : "") + '</span><span class="no">' + (n + 1) + "</span><span>" + (colorea(l) || " ") + "</span></span>";
+      vistos.filter(p => p.linea === n + 1).forEach(p => {
+        h += '<span class="ln marca"><span class="fl"></span><span class="no"></span><span>' + " ".repeat(p.col - 1) + "^".repeat(Math.max(1, (p.hasta || p.col + 1) - p.col)) + "</span></span>";
+      });
+      return h;
+    }).join("");
+  }
+
+  // ── la pizarra ──
+  function tinta(txt, marcas) {
+    const por = Array.from({ length: txt.length }, () => new Set());
+    marcas.forEach(([c, a, b]) => { for (let i = a; i < b; i++) por[i].add(c); });
+    let h = "", i = 0;
+    while (i < txt.length) {
+      const cl = [...por[i]].sort().join(" "); let j = i;
+      while (j < txt.length && [...por[j]].sort().join(" ") === cl) j++;
+      h += cl ? '<span class="' + cl + '">' + esc(txt.slice(i, j)) + "</span>" : esc(txt.slice(i, j));
+      i = j;
+    }
+    return h;
+  }
+  function pintaPizarra() {
+    const n = Math.min(k, pasos.length - 1), s = pasos[n].s;
+    const filas = [];
+    for (let i = 0; i <= n; i++) {
+      const p = pasos[i]; if (p.s !== s) continue;
+      if (filas.length && filas[filas.length - 1].expr === p.expr) filas[filas.length - 1] = p; else filas.push(p);
+    }
+    const ult = filas.length - 1, corta = filas.length > 9;
+    const acabado = k >= pasos.length || pasos[n].escribe !== undefined;
+    q(".th-piz").innerHTML = filas.map((p, i) => {
+      if (corta && i > 0 && i < ult - 6) return i === 1 ? '<div class="puntos">⋮</div>' : "";
+      const ya = i === ult;
+      return '<div class="r' + (ya ? " ya" : "") + '"><span class="ig">' + (i ? "=" : "") + "</span><span>" +
+        tinta(p.expr, ya ? (acabado ? [] : p.marcas) : p.marcas.filter(m => m[0] === "toca")) + "</span></div>";
+    }).join("");
+    q(".th-piz-nota").textContent = acabado ? "no queda nada que calcular" : pasos[n].marcas.some(m => m[0] === "comp") ? "punteado: un solo cálculo, en varios sitios" : "";
+  }
+
+  // ── la memoria ──
+  const casilla = (r, antes) => {
+    const nueva = antes !== undefined && JSON.stringify(antes) !== JSON.stringify(r) && !r.p;
+    if (r.p) return '<span class="th-v p"><i>pendiente</i>' + esc(r.txt) + "</span>";
+    if (r.l) return r.l.map((x, i) => casilla(x, antes ? (antes.l || [])[i] || { p: 1 } : undefined)).join("") + (r.cola ? casilla(r.cola) : '<span class="th-v fin">fin</span>');
+    if (r.a) return '<span class="th-v par">' + (r.c ? esc(r.c) : "") + r.a.map((x, i) => casilla(x, antes && antes.a ? antes.a[i] : antes ? { p: 1 } : undefined)).join("") + "</span>";
+    return '<span class="th-v' + (nueva ? " cambia" : "") + '">' + esc(r.v) + "</span>";
+  };
+  function pintaMemoria() {
+    const n = Math.min(k, pasos.length - 1), a = n ? pasos[n - 1] : null;
+    q(".th-mem").innerHTML = pasos[n].mem.map(r => {
+      const w = a && a.mem.find(x => x.nombre === r.nombre);
+      return '<div class="th-nom"><b>' + esc(r.nombre) + '</b><div class="th-cel">' + casilla(r, k >= pasos.length ? undefined : w || undefined) + "</div></div>";
+    }).join("") || '<span style="color:#5E5E5E;font-style:italic">Todavía no hay ningún nombre.</span>';
+  }
+
+  function pintaTerminal() {
+    let h = '<span class="prompt">$ </span>' + esc(D.compilacion.orden) + "\n", malo = false;
+    (D.compilacion.mensajes || "").replace(/\n+$/, "").split("\n").forEach(m => { if (/error:/.test(m)) malo = true; h += malo ? '<span class="err">' + esc(m) + "</span>\n" : esc(m) + "\n"; });
+    if (!compila) { q(".th-term").innerHTML = h + '<span class="fin">(no se ha creado el programa)</span>'; return; }
+    h += '<span class="prompt">$ </span>./programa\n';
+    let escrito = "";
+    pasos.slice(0, k + 1).forEach((p, i) => { if (p.escribe === undefined) return; escrito += p.escribe; h += i === k ? '<span class="nuevo">' + esc(p.escribe) + "</span>" : esc(p.escribe); });
+    const fin = k >= pasos.length || (pasos[k].regla.tipo === "falla");
+    if (fin && D.fallo) h += '<span class="err">' + esc(D.ejecucion.salida.slice(escrito.length)) + "</span>";
+    if (k >= pasos.length) h += '<span class="fin">(' + (D.fallo ? "el programa se ha parado; código de salida " + D.ejecucion.codigo_salida : "el programa ha terminado") + ")</span>";
+    q(".th-term").innerHTML = h;
+  }
+
+  // ── la narración ──
+  const trozo = (p, tipo) => { const m = p.marcas.find(x => x[0] === tipo); return m ? p.expr.slice(m[1], m[2]).replace(/^\((.*)\)$/, (t, d) => { let n = 0; for (const c of d) { if (c === "(") n++; if (c === ")" && --n < 0) return t; } return d; }) : ""; };
+  function sigue(p) {
+    const t = trozo(p, "toca");
+    if (!t) { const n = p.mem.find(r => r.p && new RegExp("(^|[^\\w'])" + r.nombre + "($|[^\\w'])").test(p.expr)); return n && p.regla.tipo === "empieza" ? " Para eso hace falta saber qué hay en " + cod(n.nombre) + "." : ""; }
+    return " Ahora hace falta saber cuánto vale " + cod(t) + ".";
+  }
+  function narraError() {
+    if (k === 0) return "GHC ha leído el programa entero y no lo acepta: " + (errores.length === 1 ? "hay un error" : "hay " + errores.length + " errores") + ". No hay programa que ejecutar. Avanza para ver qué ha visto.";
+    const p = errores[k - 1]; let es = (C.traduce || {})[p.codigo] || "";
+    if (!es) for (const [re, f] of TRADUCE) { const m = re.exec(p.mensaje); if (m) { es = f(m); break; } }
+    return "Línea " + p.linea + ": GHC dice " + cod(p.mensaje.split("\n")[0]) + (es ? ", o sea: " + conCodigo(es) : "") + "." + (p.ayudas.length ? " Y propone un arreglo: " + cod(p.ayudas[0]) + "." : "");
+  }
+  function narra() {
+    if (!compila) return narraError();
+    if (k === pasos.length) {
+      const pend = (pasos[k - 1].mem || []).filter(r => r.p).map(r => cod(r.nombre));
+      if (D.fallo) return "El programa se ha parado. El código de salida es " + cod(D.ejecucion.codigo_salida) + ": quiere decir que algo ha fallado.";
+      return cod("main") + " ha terminado." + (pend.length ? " " + lista(pend) + (pend.length === 1 ? " se ha quedado sin calcular: nadie ha preguntado por ese nombre." : " se han quedado sin calcular: nadie ha preguntado por ellos.") : "");
+    }
+    const p = pasos[k], a = k ? pasos[k - 1] : null, r = p.regla;
+    const compartido = p.marcas.filter(m => m[0] === "comp");
+    const aviso = () => { if (!compartido.length) return ""; const t = p.expr.slice(compartido[0][1], compartido[0][2]).replace(/^\((.*)\)$/, "$1"); const veces = compartido.filter(m => p.expr.slice(m[1], m[2]).replace(/^\((.*)\)$/, "$1") === t).length; return veces > 1 ? " " + cod(t) + " sale " + (veces === 2 ? "dos" : veces) + " veces, pero es <b>un solo cálculo</b>." : ""; };
+    switch (r.tipo) {
+      case "empieza": {
+        const m = p.expr.match(/^(print|putStrLn|putStr) (.*)$/s);
+        const que = m ? (m[1] === "print" ? "pide escribir cuánto vale " + cod(m[2].replace(/^\((.*)\)$/, "$1")) : "pide escribir un texto") + "." : "empieza por " + cod(p.expr) + ".";
+        const t = trozo(p, "toca");
+        return (p.s === 0 ? "El programa empieza por " + cod("main") + ", que " : "Ahora, " + cod("main") + " ") + que + (!t ? (m && m[1] !== "print" && !sigue(p) ? " El texto ya está: no hay nada que calcular." : sigue(p)) : m && m[2].replace(/^\((.*)\)$/, "$1") === t ? "" : sigue(p));
+      }
+      case "ecuacion": {
+        const con = r.lig.filter(x => x.texto !== x.nombre).map(x => cod(x.nombre) + " = " + cod(x.texto));
+        const una = !/\n/.test(r.texto);
+        return (r.linea && a && D.codigo.includes(r.texto) ? "Línea " + r.linea + ": s" : "S") + "e usa la ecuación " + (una ? cod(r.texto) : "de " + cod(r.nombre)) + (D.codigo.includes(r.texto) ? "" : ", de la biblioteca") + (con.length ? ", con " + lista(con) : "") + "." + aviso() + sigue(p);
+      }
+      case "nombre": return "Línea " + r.linea + ": " + cod(r.texto.replace(/\s+/g, " ")) + ". Se cambia el nombre por lo que vale." + aviso() + sigue(p);
+      case "cuenta": {
+        const n = p.marcas.filter(m => m[0] === "nuevo").length;
+        if (r.nombre === "enumFrom" || r.nombre === "enumFromTo") return cod(r.antes) + " entrega su primer elemento y deja el resto <b>pendiente</b>: " + cod(r.despues) + "." + sigue(p);
+        return cod(r.antes) + " es " + cod(r.despues) + "." + (n > 1 ? " Se calcula <b>una sola vez</b>, y cambia en los " + (n === 2 ? "dos" : n) + " sitios a la vez." : "") + sigue(p);
+      }
+      case "si": return "La condición es " + cod(r.si ? "True" : "False") + ": queda lo que va detrás de " + cod(r.si ? "then" : "else") + "." + sigue(p);
+      case "caso": return "Línea " + r.linea + ": este es el caso que encaja." + sigue(p);
+      case "lambda": if (r.sec) return cod(r.antes) + " quiere decir " + cod(r.despues) + "." + aviso() + sigue(p); return "Se aplica la función" + (r.lig.length ? ", con " + lista(r.lig.map(x => cod(x.nombre) + " = " + cod(x.texto))) : "") + "." + aviso() + sigue(p);
+      case "escribe": return (a && a.s === p.s && a.regla.tipo === "empieza" ? "" : "Ya no queda nada que calcular. ") + "Escribe " + cod(r.texto.replace(/\n$/, "")) + " en la terminal.";
+      case "falla": return cod(trozo(a || p, "toca") || p.expr) + " no se puede calcular. El programa se para aquí, y el motivo sale en la terminal: " + cod(r.texto) + ".";
+    }
+    return "";
+  }
+
+  function pinta() {
+    if (!compila) { const e = k ? errores[k - 1] : null; pintaCodigo(e ? e.linea : null, "error"); q(".th-donde").textContent = "no compila"; }
+    else {
+      const fin = k === pasos.length, r = fin ? {} : pasos[k].regla;
+      pintaCodigo(r.linea && D.codigo.includes(r.texto || "\u0000") ? r.linea : !fin && (k === 0 || r.tipo === "empieza" || r.tipo === "escribe") ? donde(pasos[k]) : null);
+      q(".th-donde").textContent = fin ? (D.fallo ? "se ha parado" : "ha terminado") : "";
+      pintaPizarra(); if (hayMem) pintaMemoria();
+    }
+    pintaTerminal();
+    q(".th-narr").innerHTML = narra() + (notas[k + 1] ? " " + notas[k + 1] : "");
+    q(".th-cuenta").textContent = "paso " + (k + 1) + " de " + total;
+    q(".atras").disabled = k === 0;
+    q(".paso").disabled = k === total - 1;
+  }
+  // la línea de main en la que está la acción número s
+  const acciones = lineas.map((l, i) => [l, i + 1]).filter(([l]) => /(^main\s*=\s*(?!do\b)\S)|(^\s+(print|putStrLn|putStr)\b)/.test(l)).map(x => x[1]);
+  const donde = p => acciones[p.s] || (lineas.findIndex(l => /^main\s*=/.test(l)) + 1) || null;
+
+  const para = () => { clearInterval(timer); timer = null; q(".repro").textContent = "Reproducir"; };
+  q(".paso").onclick = () => { para(); if (k < total - 1) { k++; pinta(); } };
+  q(".atras").onclick = () => { para(); if (k > 0) { k--; pinta(); } };
+  q(".reini").onclick = () => { para(); k = 0; pinta(); };
+  q(".repro").onclick = () => {
+    if (timer) return para();
+    if (k === total - 1) k = 0;
+    q(".repro").textContent = "Pausa";
+    timer = setInterval(() => { if (k >= total - 1) return para(); k++; pinta(); }, 2000);
+  };
+  pinta();
+}
+
+export default { render };

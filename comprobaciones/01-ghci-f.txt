@@ -1,0 +1,13 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+programa.hs:5:15: error: [GHC-83865]
+    • Couldn't match expected type ‘t0 -> a0’ with actual type ‘Int’
+    • The function ‘doble’ is applied to two visible arguments,
+        but its type ‘Int -> Int’ has only one
+      In the first argument of ‘print’, namely ‘(doble 4 5)’
+      In the expression: print (doble 4 5)
+  |
+5 | main = print (doble 4 5)
+  |               ^^^^^^^^^
+
+(no compila)

@@ -1,0 +1,33 @@
+# Mirar y ver · Haskell · cómo piensa tu código
+
+Libro interactivo para aprender Haskell viendo cómo piensa cada programa: la expresión se transforma igualdad a igualdad, como en una pizarra, y se ve qué está calculado y qué sigue pendiente. De Antonio Chanes Espigares, con la marca AC Institut. Se lee en **https://haskell.antonychanes.com**.
+
+Es parte de la colección «Mirar y ver», con los libros de Python, R, Julia, SageMath, Lean 4, MATLAB, SQL, C y Rust. Hecho con Jupyter Book 2 (MyST).
+
+## Comprobado con GHC
+
+Cada visualizador lleva justo encima su programa, en un bloque ```` ```haskell ````. En cada push, GitHub instala **GHC 9.14.2** (`.github/workflows/haskell.yml`):
+
+1. `herramientas/extraer.py` saca los programas de los capítulos a `programas/`.
+2. `herramientas/trazar.py` compila y ejecuta cada programa con GHC. Después lo reescribe paso a paso con `herramientas/evaluador.mjs`, un evaluador perezoso y con cálculos compartidos, y comprueba dos cosas: que escribe lo mismo que GHC y que usa las ecuaciones del programa en el mismo orden que el depurador de GHCi. Si no coincide, se para. Todo queda en `datos/trazas/`.
+3. `herramientas/comprobar.py` ejecuta las comprobaciones de cada capítulo (`comprobaciones/*.hs`): cada dato que afirma el texto y no sale en un visualizador.
+4. `herramientas/coincide.py` falla si algo no coincide con lo guardado.
+
+## Trabajar con el libro
+
+Requisitos: Node 18 o superior y, para las trazas, GHC 9.14.2 (en `/opt/ghc-9.14.2/bin`, o donde diga la variable `GHC_BIN`), `libgmp-dev` y Python 3.
+
+```bash
+npm ci                                 # instala MyST en la versión fijada
+npx myst start                         # vista previa local
+python3 herramientas/extraer.py        # programas de los capítulos
+python3 herramientas/trazar.py         # trazas
+python3 herramientas/comprobar.py      # comprobaciones
+python3 herramientas/coincide.py       # ¿coincide con lo guardado?
+```
+
+Los enlaces entre libros («El mismo hilo en otros libros», `widgets/hilo.mjs`) se encienden solos cuando un libro se marca como publicado en `datos/coleccion.json`.
+
+## Licencia
+
+Texto, diagramas y diseño: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) © Antonio Chanes Espigares. Además, los programas de ejemplo del libro pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.

@@ -1,0 +1,5 @@
+printf '2 + 3 * 4\n7 / 2\ndiv 7 2\nsqrt 16\nmax 3 7\n' | ghci -v0
+printf 'doble :: Int -> Int\ndoble x = x + x\n' > doble.hs
+printf 'doble 21\ndoble (3 + 4)\ndoble 2.5\n' | ghci -v0 doble.hs 2>&1
+printf 'doble x = x + x\n' > sinfirma.hs
+printf ':type doble\ndoble 2.5\n' | ghci -v0 sinfirma.hs
