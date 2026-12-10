@@ -1,0 +1,19 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+fromList [("Ana","600 111 222"),("Luis","600 333 444")]
+(Just "600 111 222",Nothing)
+(fromList [("Ana","600 111 222"),("Eva","600 555 666"),("Luis","600 333 444")],2,3)
+(True,fromList [("Ana","600 111 222")],"?",fromList [("Ana","600 111 222!"),("Luis","600 333 444")],[("Ana","600 111 222"),("Luis","600 333 444")])
+(fromList [("casa",1),("la",2),("luz",1)],fromList [("casa",1),("la",2),("luz",1)])
+(fromList "imps",fromList "ims",False)
+fromList [('a',2),('l',1),('p',1)]
+("600 111 222","desconocido")
+(False,True)
+fromList [('a',5),('b',2),('c',1),('d',1),('r',2)]
+([1,2,3],["la","luz"])
+(fromList [("a",2)],1)
+fromList [("600","Bea"),("700","Luis")]
+Just "la"
+(código de salida 0)

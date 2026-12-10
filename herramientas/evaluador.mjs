@@ -392,6 +392,36 @@ const PRIM = {
   enumFrom: { ar: 1, f: a => con(":", [a, { t: "app", f: { t: "fn", n: "enumFrom" }, a: [mas1(a)] }]) },
   enumFromTo: { ar: 2, f: (a, b) => (orden(a, b) > 0 ? con("[]") : con(":", [a, { t: "app", f: { t: "fn", n: "enumFromTo" }, a: [mas1(a), b] }])) },
 };
+// ── Data.Map y Data.Set: valores primitivos (un vector ordenado por clave), como los escribe GHC: fromList [...]
+// No se enseña el árbol de dentro, que es de la biblioteca containers y no del programa.
+const mapa = (set, es) => ({ t: "mapa", set, es });
+const sitio = (m, k) => { let lo = 0, hi = m.es.length - 1; while (lo <= hi) { const mid = (lo + hi) >> 1, o = orden(k, m.es[mid][0]); if (!o) return mid; if (o < 0) hi = mid - 1; else lo = mid + 1; } return -(lo + 1); };
+const conPar = (m, k, v, junta) => { const es = m.es.slice(), i = sitio(m, k); if (i >= 0) es[i] = [k, junta ? junta(es[i][1]) : v]; else es.splice(-(i + 1), 0, [k, v]); return mapa(m.set, es); };
+const sinPar = (m, k) => { const i = sitio(m, k); if (i < 0) return m; const es = m.es.slice(); es.splice(i, 1); return mapa(m.set, es); };
+const desdeLista = (set, xs) => xs.reduce((m, x) => (set ? conPar(m, x, null) : conPar(m, d(x).a[0], d(x).a[1])), mapa(set, []));
+const listaDe = xs => xs.reduceRight((r, x) => con(":", [x, r]), con("[]"));
+const llama = (f, a) => ({ t: "app", f, a });
+const MAPA = {
+  "Map.empty": { ar: 0, f: () => mapa(false, []) }, "Set.empty": { ar: 0, f: () => mapa(true, []) },
+  "Map.fromList": { ar: 1, modo: ["pares"], f: xs => desdeLista(false, deLista(xs)) }, "Set.fromList": { ar: 1, modo: ["todo"], f: xs => desdeLista(true, deLista(xs)) },
+  "Map.singleton": { ar: 2, modo: ["todo", "nada"], f: (k, v) => mapa(false, [[k, v]]) }, "Set.singleton": { ar: 1, modo: ["todo"], f: k => mapa(true, [[k, null]]) },
+  "Map.toList": { ar: 1, f: m => listaDe(m.es.map(([k, v]) => con("(,)", [k, v]))) }, "Set.toList": { ar: 1, f: m => listaDe(m.es.map(([k]) => k)) },
+  "Map.keys": { ar: 1, f: m => listaDe(m.es.map(([k]) => k)) }, "Map.elems": { ar: 1, f: m => listaDe(m.es.map(([, v]) => v)) },
+  "Map.insert": { ar: 3, modo: ["todo", "nada", "whnf"], f: (k, v, m) => conPar(m, k, v) }, "Set.insert": { ar: 2, modo: ["todo", "whnf"], f: (k, m) => conPar(m, k, null) },
+  "Map.insertWith": { ar: 4, modo: ["nada", "todo", "nada", "whnf"], f: (f, k, v, m) => conPar(m, k, v, viejo => llama(f, [v, viejo])) },
+  "Map.adjust": { ar: 3, modo: ["nada", "todo", "whnf"], f: (f, k, m) => (sitio(m, k) < 0 ? m : conPar(m, k, null, viejo => llama(f, [viejo]))) },
+  "Map.delete": { ar: 2, modo: ["todo", "whnf"], f: (k, m) => sinPar(m, k) }, "Set.delete": { ar: 2, modo: ["todo", "whnf"], f: (k, m) => sinPar(m, k) },
+  "Map.lookup": { ar: 2, modo: ["todo", "whnf"], f: (k, m) => { const i = sitio(m, k); return i < 0 ? con("Nothing") : con("Just", [m.es[i][1]]); } },
+  "Map.findWithDefault": { ar: 3, modo: ["nada", "todo", "whnf"], f: (z, k, m) => { const i = sitio(m, k); return i < 0 ? z : m.es[i][1]; } },
+  "Map.member": { ar: 2, modo: ["todo", "whnf"], f: (k, m) => bool(sitio(m, k) >= 0) }, "Set.member": { ar: 2, modo: ["todo", "whnf"], f: (k, m) => bool(sitio(m, k) >= 0) },
+  "Map.size": { ar: 1, f: m => num(BigInt(m.es.length), "Int") }, "Set.size": { ar: 1, f: m => num(BigInt(m.es.length), "Int") },
+  "Map.map": { ar: 2, modo: ["nada", "whnf"], f: (f, m) => mapa(false, m.es.map(([k, v]) => [k, llama(f, [v])])) },
+  "Map.union": { ar: 2, f: (a, b) => b.es.reduce((m, [k, v]) => (sitio(m, k) >= 0 ? m : conPar(m, k, v)), a) },
+  "Set.union": { ar: 2, f: (a, b) => b.es.reduce((m, [k]) => conPar(m, k, null), a) },
+  "Set.intersection": { ar: 2, f: (a, b) => mapa(true, a.es.filter(([k]) => sitio(b, k) >= 0)) },
+  "Set.difference": { ar: 2, f: (a, b) => mapa(true, a.es.filter(([k]) => sitio(b, k) < 0)) },
+};
+Object.assign(PRIM, MAPA);
 const mas1 = a => (a.t === "chr" ? { t: "chr", v: String.fromCodePoint(a.v.codePointAt(0) + 1) } : num(a.ty !== "dbl" ? a.v + 1n : a.v + 1, a.ty));
 const ACCIONES = { putStrLn: 1, putStr: 1, print: 1, return: 1, pure: 1, getLine: 0 };
 const texto = s => (s === "" ? vacio() : { t: "str", v: s });
@@ -412,6 +442,8 @@ export function muestra(n, prec = 0) {
   if (n.t === "num") { const s = muestraNum(n); return s[0] === "-" && prec > 6 ? "(" + s + ")" : s; }
   if (n.t === "chr") return "'" + letra(n.v, "'") + "'";
   if (n.t === "str") return citado(n.v);
+  if (n.t === "mapa" && n.set && n.es.length && n.es.every(([k]) => d(k).t === "chr")) { const s = "fromList " + citado(n.es.map(([k]) => d(k).v).join("")); return prec > 10 ? "(" + s + ")" : s; }
+  if (n.t === "mapa") { const s = "fromList [" + n.es.map(([k, v]) => (n.set ? muestra(k) : "(" + muestra(k) + "," + muestra(v) + ")")).join(",") + "]"; return prec > 10 ? "(" + s + ")" : s; }
   if (n.t !== "con") throw new FalloHaskell("no se puede enseñar una función");
   if (n.n === "[]") return n.tx ? '""' : "[]";
   if (n.n === ":") { const xs = deLista(n); return d(xs[0]).t === "chr" ? citado(xs.map(x => d(x).v).join("")) : "[" + xs.map(x => muestra(x)).join(",") + "]"; }
@@ -523,7 +555,7 @@ export function evalua(fuente, opciones = {}) {
   // ¿está ya calculado, al menos por fuera?
   function hecho(n) {
     n = d(n);
-    if (["num", "chr", "str", "con", "lam", "do"].includes(n.t)) return true;
+    if (["num", "chr", "str", "con", "lam", "do", "mapa"].includes(n.t)) return true;
     if (n.t === "fn") return true;
     if (n.t === "app") { const f = d(n.f); if (f.t !== "fn" && f.t !== "lam") return false; return n.a.length < aridad(f) || (!!f.acc && n.a.length === aridad(f)); }
     return false;
@@ -580,14 +612,20 @@ export function evalua(fuente, opciones = {}) {
       n.k = f.g.ecs.length; return n;
     }
     const pr = PRIM[f.n];
-    for (const [i, x] of n.a.entries()) { if (pr.solo !== undefined && i >= pr.solo) break; const q = pr.hondo ? pideTodo(x) : pide(x); if (q) return q; }
+    for (const [i, x] of n.a.entries()) { if (pr.solo !== undefined && i >= pr.solo) break; const modo = pr.modo ? pr.modo[i] : pr.hondo ? "todo" : "whnf"; const q = modo === "todo" ? pideTodo(x) : modo === "whnf" ? pide(x) : modo === "pares" ? pidePares(x) : null; if (q) return q; }
     return n;
+  }
+  // una lista de pares (clave, valor): la lista entera, cada par y cada clave; los valores pueden esperar
+  function pidePares(n) {
+    for (;;) { const q = pide(n); if (q) return q; n = d(n); if (n.t === "str" || n.n === "[]") return null; const r = pide(n.a[0]) || pideTodo(d(n.a[0]).a[0]); if (r) return r; n = n.a[1]; }
   }
   // lo mismo, pero hasta calcularlo entero y en el orden en que show lo va escribiendo
   function pideTodo(n) {
     for (;;) {
       const q = pide(n); if (q) return q;
-      n = d(n); if (n.t !== "con") return null;
+      n = d(n);
+      if (n.t === "mapa") { for (const [, v] of n.es) if (v) { const r = pideTodo(v); if (r) return r; } return null; }
+      if (n.t !== "con") return null;
       if (!n.a.length) return null;
       for (let i = 0; i < n.a.length - 1; i++) { const r = pideTodo(n.a[i]); if (r) return r; }
       n = n.a[n.a.length - 1];
@@ -677,6 +715,8 @@ export function evalua(fuente, opciones = {}) {
         case "chr": return w("'" + (n.v === "\n" ? "\\n" : n.v) + "'");
         case "str": return w('"' + n.v.replace(/\n/g, "\\n") + '"');
         case "caf": return w(n.nombre);
+        case "mapa": if (n.set && n.es.length && n.es.every(([k]) => d(k).t === "chr")) return par(prec > 10, () => w('fromList "' + n.es.map(([k]) => d(k).v).join("") + '"'));
+          return par(prec > 10, () => { w("fromList ["); n.es.forEach(([k, v], i) => { if (i) w(", "); if (n.set) ve(k, 0); else { w("("); ve(k, 0); w(", "); ve(v, 0); w(")"); } }); w("]"); });
         case "fn": return w(simbolo(n.n) ? "(" + n.n + ")" : n.n);
         case "con": {
           if (esTupla(n.n)) { w("("); n.a.forEach((x, i) => { if (i) w(", "); ve(x, 0); }); return w(")"); }

@@ -1,0 +1,14 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+(1000000,1000000)
+1001000000
+11000000
+~mapa: una busqueda en 1.17 microsegundos
+~lista: una busqueda en 6.18 milisegundos
+(código de salida 0)
+$ printf 'd = {"Luis": "600 333 444", "Ana": "600 111 222"}\nprint(d, sorted(d))\nd["Eva"] = "600 555 666"\nprint(list(d))\nprint(sorted(set("mississippi")), sorted(set("mississippi") & set("missouri")))\n' > t.py && python3 t.py
+{'Luis': '600 333 444', 'Ana': '600 111 222'} ['Ana', 'Luis']
+['Luis', 'Ana', 'Eva']
+['i', 'm', 'p', 's'] ['i', 'm', 's']
