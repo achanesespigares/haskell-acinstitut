@@ -269,6 +269,8 @@ foldr _ z [] = z
 foldr f z (x:xs) = f x (foldr f z xs)
 foldl _ z [] = z
 foldl f z (x:xs) = foldl f (f z x) xs
+foldl' _ z [] = z
+foldl' f z (x:xs) = let z' = f z x in seq z' (foldl' f z' xs)
 zip (x:xs) (y:ys) = (x, y) : zip xs ys
 zip _ _ = []
 zipWith f (x:xs) (y:ys) = f x y : zipWith f xs ys
@@ -342,6 +344,8 @@ const PRIM = {
   toUpper: { ar: 1, f: a => ({ t: "chr", v: a.v.toUpperCase().length === 1 ? a.v.toUpperCase() : a.v }) }, toLower: { ar: 1, f: a => ({ t: "chr", v: a.v.toLowerCase().length === 1 ? a.v.toLowerCase() : a.v }) },
   isUpper: { ar: 1, f: a => bool(/\p{Lu}/u.test(a.v)) }, isLower: { ar: 1, f: a => bool(/\p{Ll}/u.test(a.v)) }, isDigit: { ar: 1, f: a => bool(/[0-9]/.test(a.v)) }, isSpace: { ar: 1, f: a => bool(/\s/.test(a.v)) }, isAlpha: { ar: 1, f: a => bool(/\p{L}/u.test(a.v)) },
   ord: { ar: 1, f: a => num(BigInt(a.v.codePointAt(0)), "Int") }, chr: { ar: 1, f: a => ({ t: "chr", v: String.fromCodePoint(Number(a.v)) }) },
+  // seq: obliga a calcular el primero (y nada más), y lo que vale es el segundo
+  seq: { ar: 2, solo: 1, f: (a, b) => b },
   "==": compara(o => o === 0), "/=": compara(o => o !== 0), "<": compara(o => o < 0), "<=": compara(o => o <= 0), ">": compara(o => o > 0), ">=": compara(o => o >= 0),
   // (con {"deUnaVez":true}, length cuenta de un golpe, para no enseñar la recursión antes de tiempo)
   length: { ar: 1, hondo: true, f: a => num(BigInt(deLista(a).length), "Int") },
@@ -505,7 +509,7 @@ export function evalua(fuente, opciones = {}) {
       n.k = f.g.ecs.length; return n;
     }
     const pr = PRIM[f.n];
-    for (const x of n.a) { const q = pr.hondo ? pideTodo(x) : pide(x); if (q) return q; }
+    for (const [i, x] of n.a.entries()) { if (pr.solo !== undefined && i >= pr.solo) break; const q = pr.hondo ? pideTodo(x) : pide(x); if (q) return q; }
     return n;
   }
   // lo mismo, pero hasta calcularlo entero y en el orden en que show lo va escribiendo

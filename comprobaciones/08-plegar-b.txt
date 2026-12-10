@@ -1,0 +1,25 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+55
+(código de salida 0)
+$ ghc -v0 -rtsopts -fforce-recomp programa.hs && ./programa foldl +RTS -s 2>&1 | grep -E '^[0-9]|maximum residency' | sed 's/^ *\([0-9,]* bytes maximum residency\).*/~\1/'
+50000005000000
+~619,453,472 bytes maximum residency
+$ ./programa "foldl'" +RTS -s 2>&1 | grep -E '^[0-9]|maximum residency' | sed 's/^ *\([0-9,]* bytes maximum residency\).*/~\1/'
+50000005000000
+~44,328 bytes maximum residency
+$ ghc -v0 -O -rtsopts -fforce-recomp programa.hs -o optimizado && ./optimizado foldl +RTS -s 2>&1 | grep -E '^[0-9]|maximum residency' | sed 's/^ *\([0-9,]* bytes maximum residency\).*/~\1/'
+50000005000000
+~44,328 bytes maximum residency
+$ (timeout 5 ./programa no-acaba +RTS -M500m; echo "código $?") 2>&1 | tail -2
+programa: Use `+RTS -M<size>' to increase it.
+código 251
+$ printf ':type foldr\n:type +d foldr\n:type foldl\n' | ghci -v0
+foldr :: Foldable t => (a -> b -> b) -> b -> t a -> b
+foldr :: (a -> b -> b) -> b -> [a] -> b
+foldl :: Foldable t => (b -> a -> b) -> b -> t a -> b
+$ printf 'from functools import reduce\ntique = [12, 7, 30, 5]\nprint(reduce(lambda acc, x: acc + x, tique, 0), sum(tique))\nprint(reduce(lambda acc, x: acc - x, [1, 2, 3], 0))\n' > t.py && python3 t.py
+54 54
+-6

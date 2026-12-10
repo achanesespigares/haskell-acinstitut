@@ -1,0 +1,16 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+(6,120,"hola",9)
+(4,4,0)
+(True,False,False)
+([24,14,60,10],[24,14,60,10])
+([12,30],[12,30])
+[3,2,1]
+1
+2026
+(54,54,54,54)
+(2,-6)
+(False,4)
+(código de salida 0)

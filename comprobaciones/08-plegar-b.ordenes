@@ -1,0 +1,6 @@
+ghc -v0 -rtsopts -fforce-recomp programa.hs && ./programa foldl +RTS -s 2>&1 | grep -E '^[0-9]|maximum residency' | sed 's/^ *\([0-9,]* bytes maximum residency\).*/~\1/'
+./programa "foldl'" +RTS -s 2>&1 | grep -E '^[0-9]|maximum residency' | sed 's/^ *\([0-9,]* bytes maximum residency\).*/~\1/'
+ghc -v0 -O -rtsopts -fforce-recomp programa.hs -o optimizado && ./optimizado foldl +RTS -s 2>&1 | grep -E '^[0-9]|maximum residency' | sed 's/^ *\([0-9,]* bytes maximum residency\).*/~\1/'
+(timeout 5 ./programa no-acaba +RTS -M500m; echo "código $?") 2>&1 | tail -2
+printf ':type foldr\n:type +d foldr\n:type foldl\n' | ghci -v0
+printf 'from functools import reduce\ntique = [12, 7, 30, 5]\nprint(reduce(lambda acc, x: acc + x, tique, 0), sum(tique))\nprint(reduce(lambda acc, x: acc - x, [1, 2, 3], 0))\n' > t.py && python3 t.py

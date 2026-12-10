@@ -361,6 +361,7 @@ function dibuja(el, C, D) {
       case "nombre": return "Línea " + r.linea + ": " + cod(r.texto.replace(/\s+/g, " ")) + ". Se cambia el nombre por lo que es." + aviso() + sigue(p);
       case "cuenta": {
         const n = p.marcas.filter(m => m[0] === "nuevo").length;
+        if (r.nombre === "seq") return "El primer dato de " + cod("seq") + " ya está calculado, que es lo que " + cod("seq") + " exige. Se sigue con el segundo." + sigue(p);
         if (r.nombre === "enumFrom" || r.nombre === "enumFromTo") return cod(r.antes) + " entrega su primer elemento y deja el resto <b>pendiente</b>: " + cod(r.despues) + "." + sigue(p);
         return cod(r.antes) + " es " + cod(r.despues) + "." + (n > 1 ? " Se calcula <b>una sola vez</b>, y cambia en los " + (n === 2 ? "dos" : n) + " sitios a la vez." : "") + sigue(p);
       }
