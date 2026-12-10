@@ -626,6 +626,8 @@ export function evalua(fuente, opciones = {}) {
           const op = f.t === "fn" && (simbolo(f.n) || (n.a.length === 2 && ["div", "mod", "elem", "quot", "rem"].includes(f.n) && opciones.acentos));
           if (op && n.a.length === 2) { const [q, l] = fijas[f.n] || [9, "l"]; return par(prec > q, () => { ve(n.a[0], l === "l" ? q : q + 1); w(simbolo(f.n) ? " " + f.n + " " : " `" + f.n + "` "); ve(n.a[1], l === "r" ? q : q + 1); }); }
           if (op && n.a.length === 1) { const [q] = fijas[f.n] || [9]; w("("); ve(n.a[0], q + 1); return w(" " + f.n + ")"); }
+          // un operador con más de dos datos, como (doble . (+ 1)) 5: los dos primeros, juntos entre paréntesis
+          if (op && simbolo(f.n) && n.a.length > 2) { const [q, l] = fijas[f.n] || [9, "l"]; return par(prec > 10, () => { w("("); ve(n.a[0], l === "l" ? q : q + 1); w(" " + f.n + " "); ve(n.a[1], l === "r" ? q : q + 1); w(")"); n.a.slice(2).forEach(x => { w(" "); ve(x, 11); }); }); }
           return par(prec > 10, () => { ve(n.f, 10); n.a.forEach(x => { w(" "); ve(x, 11); }); });
         }
         case "lam": if (n.sec) { w("(" + (simbolo(n.sec[0]) ? n.sec[0] : "`" + n.sec[0] + "`") + " "); ve(n.sec[1], 0); return w(")"); }

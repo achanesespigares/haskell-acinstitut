@@ -1,0 +1,38 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+programa.hs:5:8: error: [GHC-39999]
+    • No instance for ‘Show (Int -> Int)’ arising from a use of ‘print’
+      (maybe you haven't applied a function to enough arguments?)
+    • In the expression: print (suma 10)
+      In an equation for ‘main’: main = print (suma 10)
+  |
+5 | main = print (suma 10)
+  |        ^^^^^
+
+(no compila)
+$ printf 'suma :: Int -> Int -> Int; suma x y = x + y\ndoble :: Int -> Int; doble x = 2 * x\n:type suma 3\n:type map (suma 3)\n:type (+) 1\n:type filter even\n:type doble . doble\n:type (.)\n:type flip\n:type ($)\n:type curry\n:type uncurry\n:type length . filter even\n:type show . length\n:type map\n' | ghci -v0
+suma 3 :: Int -> Int
+map (suma 3) :: [Int] -> [Int]
+(+) 1 :: Num a => a -> a
+filter even :: Integral a => [a] -> [a]
+doble . doble :: Int -> Int
+(.) :: (b -> c) -> (a -> b) -> a -> c
+flip :: (a -> b -> c) -> b -> a -> c
+($) :: (a -> b) -> a -> b
+curry :: ((a, b) -> c) -> a -> b -> c
+uncurry :: (a -> b -> c) -> (a, b) -> c
+length . filter even :: Integral a => [a] -> Int
+show . length :: Foldable t => t a -> String
+map :: (a -> b) -> [a] -> [b]
+$ printf 'import Data.Char\n:type length . show\n:type toUpper . length\n' | ghci -v0 2>&1
+length . show :: Show a => a -> Int
+<interactive>:1:11: error: [GHC-83865]
+    • Couldn't match type ‘Int’ with ‘Char’
+      Expected: t a -> Char
+        Actual: t a -> Int
+    • In the second argument of ‘(.)’, namely ‘length’
+      In the expression: toUpper . length
+
+$ printf 'from functools import partial\ndef suma(x, y):\n    return x + y\nprint(partial(suma, 10)(5))\ntry:\n    suma(10)\nexcept TypeError as e:\n    print("TypeError:", e)\n' > t.py && python3 t.py
+15
+TypeError: suma() missing 1 required positional argument: 'y'
