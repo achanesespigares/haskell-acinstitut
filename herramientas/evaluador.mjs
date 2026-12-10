@@ -301,14 +301,19 @@ minimum (x:xs) = min x (minimum xs)
 // ───────────────────────────── el grafo ─────────────────────────────
 class FalloHaskell extends Error {}
 const d = n => { while (n.t === "ind") n = n.to; return n; };
-const num = v => (typeof v === "bigint" ? { t: "num", v, ty: "int" } : { t: "num", v, ty: "dbl" });
+// ty: "Int" (64 bits, da la vuelta), "int" (Integer, sin tope; también lo que aún no se sabe) o "dbl" (Double)
+const num = (v, ty) => (typeof v !== "bigint" ? { t: "num", v, ty: "dbl" } : ty === "Int" ? { t: "num", v: BigInt.asIntN(64, v), ty } : { t: "num", v, ty: "int" });
+// el número n, con el tipo que dice GHC («Double», o el final de «Int -> Double»); redondea: cómo pasar un decimal a entero
+const conTipo = (n, tipo, redondea = Math.trunc) => { const q = (/([A-Z]\w*)$/.exec(tipo || "") || [])[1]; if (q === "Double") return num(N(n)); const v = n.ty === "dbl" ? BigInt(redondea(n.v)) : n.v; return num(v, q === "Int" ? "Int" : q === "Integer" ? "int" : n.ty); };
+const alPar = x => { const f = Math.floor(x), r = x - f; return r < 0.5 ? f : r > 0.5 ? f + 1 : f % 2 ? f + 1 : f; };
 const con = (n, a = []) => ({ t: "con", n, a });
 const bool = b => con(b ? "True" : "False");
-const N = x => (x.ty === "int" ? Number(x.v) : x.v);
+const N = x => (x.ty === "dbl" ? x.v : Number(x.v));
+const mezcla = (a, b) => (a.ty === "Int" || b.ty === "Int" ? "Int" : "int");
 const modulo = (a, b) => { const r = a % b; return r !== 0n && (r < 0n) !== (b < 0n) ? r + b : r; };
 const divide = (a, b) => (a - modulo(a, b)) / b;
-const entero = f => (a, b) => { if (b.v === 0n) throw new FalloHaskell("divide by zero"); return num(f(a.v, b.v)); };
-const aritm = (fi, fd) => (a, b) => (a.ty === "int" && b.ty === "int" ? num(fi(a.v, b.v)) : num(fd(N(a), N(b))));
+const entero = f => (a, b) => { if (b.v === 0n) throw new FalloHaskell("divide by zero"); return num(f(a.v, b.v), mezcla(a, b)); };
+const aritm = (fi, fd) => (a, b) => (a.ty !== "dbl" && b.ty !== "dbl" ? num(fi(a.v, b.v), mezcla(a, b)) : num(fd(N(a), N(b))));
 const clave = x => (x.t === "num" ? x.v : x.t === "chr" ? x.v.codePointAt(0) : null);
 const compara = f => ({ ar: 2, hondo: true, f: (a, b) => bool(f(orden(a, b))) });
 function orden(a, b) {   // −1, 0 o 1, con los dos ya calculados del todo
@@ -324,27 +329,30 @@ let ORDEN = new Map();
 const comoCon = n => { if (n.t !== "str") return n; const c = [...n.v]; return c.length ? con(":", [{ t: "chr", v: c[0] }, c.length > 1 ? { t: "str", v: c.slice(1).join("") } : con("[]")]) : con("[]"); };
 const PRIM = {
   "+": { ar: 2, f: aritm((a, b) => a + b, (a, b) => a + b) }, "-": { ar: 2, f: aritm((a, b) => a - b, (a, b) => a - b) }, "*": { ar: 2, f: aritm((a, b) => a * b, (a, b) => a * b) },
-  "/": { ar: 2, f: (a, b) => num(N(a) / N(b)) }, "**": { ar: 2, f: (a, b) => num(N(a) ** N(b)) }, "^": { ar: 2, f: (a, b) => (a.ty === "int" ? num(a.v ** b.v) : num(a.v ** N(b))) },
+  "/": { ar: 2, f: (a, b) => num(N(a) / N(b)) }, "**": { ar: 2, f: (a, b) => num(N(a) ** N(b)) }, "^": { ar: 2, f: (a, b) => (a.ty !== "dbl" ? num(a.v ** b.v, a.ty) : num(a.v ** N(b))) },
   div: { ar: 2, f: entero(divide) }, mod: { ar: 2, f: entero(modulo) }, quot: { ar: 2, f: entero((a, b) => a / b) }, rem: { ar: 2, f: entero((a, b) => a % b) },
-  negate: { ar: 1, f: a => num(-a.v) }, abs: { ar: 1, f: a => num(a.v < 0 ? -a.v : a.v) }, signum: { ar: 1, f: a => num(a.ty === "int" ? BigInt(Math.sign(Number(a.v))) : Math.sign(a.v)) },
+  negate: { ar: 1, f: a => num(-a.v, a.ty) }, abs: { ar: 1, f: a => num(a.v < 0 ? -a.v : a.v, a.ty) }, signum: { ar: 1, f: a => num(a.ty !== "dbl" ? BigInt(Math.sign(Number(a.v))) : Math.sign(a.v), a.ty) },
   max: { ar: 2, f: (a, b) => (orden(a, b) > 0 ? a : b) }, min: { ar: 2, f: (a, b) => (orden(a, b) > 0 ? b : a) },
-  sqrt: { ar: 1, f: a => num(Math.sqrt(N(a))) }, fromIntegral: { ar: 1, f: a => num(a.v) }, truncate: { ar: 1, f: a => num(BigInt(Math.trunc(N(a)))) }, floor: { ar: 1, f: a => num(BigInt(Math.floor(N(a)))) }, ceiling: { ar: 1, f: a => num(BigInt(Math.ceil(N(a)))) },
-  succ: { ar: 1, f: a => (a.t === "chr" ? { t: "chr", v: String.fromCodePoint(a.v.codePointAt(0) + 1) } : num(a.ty === "int" ? a.v + 1n : a.v + 1)) },
+  sqrt: { ar: 1, f: a => num(Math.sqrt(N(a))) }, fromIntegral: { ar: 1, f: (a, t) => conTipo(a, t) }, toInteger: { ar: 1, f: a => num(a.v) }, truncate: { ar: 1, f: (a, t) => conTipo(a, t, Math.trunc) }, floor: { ar: 1, f: (a, t) => conTipo(a, t, Math.floor) }, ceiling: { ar: 1, f: (a, t) => conTipo(a, t, Math.ceil) }, round: { ar: 1, f: (a, t) => conTipo(a, t, alPar) },
+  maxBound: { ar: 0, f: t => { if (t !== "Int") throw new Error("maxBound de " + t); return num(2n ** 63n - 1n, "Int"); } }, minBound: { ar: 0, f: t => { if (t !== "Int") throw new Error("minBound de " + t); return num(-(2n ** 63n), "Int"); } },
+  succ: { ar: 1, f: a => (a.t === "chr" ? { t: "chr", v: String.fromCodePoint(a.v.codePointAt(0) + 1) } : num(a.ty !== "dbl" ? a.v + 1n : a.v + 1, a.ty)) },
   "==": compara(o => o === 0), "/=": compara(o => o !== 0), "<": compara(o => o < 0), "<=": compara(o => o <= 0), ">": compara(o => o > 0), ">=": compara(o => o >= 0),
+  // (con {"deUnaVez":true}, length cuenta de un golpe, para no enseñar la recursión antes de tiempo)
+  length: { ar: 1, hondo: true, f: a => num(BigInt(deLista(a).length), "Int") },
   show: { ar: 1, hondo: true, f: a => texto(muestra(a)) },
   error: { ar: 1, hondo: true, f: a => { throw new FalloHaskell(deTexto(a)); } },
   // [a ..] y [a .. b]: cada casilla se fabrica cuando alguien la pide
   enumFrom: { ar: 1, f: a => con(":", [a, { t: "app", f: { t: "fn", n: "enumFrom" }, a: [mas1(a)] }]) },
   enumFromTo: { ar: 2, f: (a, b) => (orden(a, b) > 0 ? con("[]") : con(":", [a, { t: "app", f: { t: "fn", n: "enumFromTo" }, a: [mas1(a), b] }])) },
 };
-const mas1 = a => (a.t === "chr" ? { t: "chr", v: String.fromCodePoint(a.v.codePointAt(0) + 1) } : num(a.ty === "int" ? a.v + 1n : a.v + 1));
+const mas1 = a => (a.t === "chr" ? { t: "chr", v: String.fromCodePoint(a.v.codePointAt(0) + 1) } : num(a.ty !== "dbl" ? a.v + 1n : a.v + 1, a.ty));
 const ACCIONES = { putStrLn: 1, putStr: 1, print: 1, return: 1, pure: 1, getLine: 0 };
 const texto = s => (s === "" ? con("[]") : { t: "str", v: s });
 const esTupla = n => /^\(,+\)$/.test(n);
 
 // lo que show escribe
 export function muestraNum(x) {
-  if (x.ty === "int") return String(x.v);
+  if (x.ty !== "dbl") return String(x.v);
   const v = x.v; if (!isFinite(v)) return isNaN(v) ? "NaN" : v < 0 ? "-Infinity" : "Infinity";
   const a = Math.abs(v); if (a === 0) return Object.is(v, -0) ? "-0.0" : "0.0";
   if (a >= 0.1 && a < 1e7) { const s = String(v); return s.includes(".") ? s : s + ".0"; }
@@ -373,6 +381,13 @@ export function evalua(fuente, opciones = {}) {
   opciones.acentos ??= /`/.test(fuente);       // si el programa escribe 7 `div` 2, la pizarra también
   const { ds: lib, fijas } = sintaxis(BIBLIOTECA);
   const { ds } = sintaxis(fuente, fijas);
+  // los tipos que ha deducido GHC (trazar.py se los pregunta a GHCi): hacen falta en los números y en lo que los fabrica
+  const tipos = opciones.tipos || {};
+  (function anotaTipos(x) {
+    if (!x || typeof x !== "object") return;
+    if (["lit", "var"].includes(x.k) && x.s0) x.tipo = tipos[[x.s0.lin, x.s0.col, x.s1.lin, x.s1.fin].join()];
+    for (const [k, y] of Object.entries(x)) if (k !== "s0" && k !== "s1") anotaTipos(y);
+  })(ds);
   const G = new Map(), CONS = new Map([["True", 0], ["False", 0], ["[]", 0], [":", 2], ["()", 0], ["Nothing", 0], ["Just", 1], ["Left", 1], ["Right", 1], ["LT", 0], ["EQ", 0], ["GT", 0]]);
   ORDEN = new Map([["False", 0], ["True", 1], ["[]", 0], [":", 1], ["Nothing", 0], ["Just", 1], ["Left", 0], ["Right", 1], ["LT", 0], ["EQ", 1], ["GT", 2]]);
   const aridadCon = n => (esTupla(n) ? n.length - 1 : CONS.get(n));
@@ -390,10 +405,10 @@ export function evalua(fuente, opciones = {}) {
     switch (e.k) {
       case "par": return pon(e.e, env);
       case "sig": return pon(e.e, env);
-      case "lit": return e.t === "int" ? num(BigInt(e.v)) : e.t === "frac" ? num(+e.v) : e.t === "char" ? { t: "chr", v: e.v } : texto(e.v);
-      case "var": { for (let s = env; s; s = s.mas) if (s.v.has(e.n)) return s.v.get(e.n); const g = G.get(e.n); if (g) return g.ar === 0 ? caf(g) : { t: "fn", n: e.n, g }; if (PRIM[e.n]) return { t: "fn", n: e.n }; if (e.n in ACCIONES) return { t: "fn", n: e.n, acc: true }; if (e.n === "otherwise") return bool(true); if (e.n === "pi") return num(Math.PI); throw new Error("el evaluador no conoce " + e.n); }
+      case "lit": return e.t === "int" ? { ...conTipo(num(BigInt(e.v)), e.tipo), lit: e.v } : e.t === "frac" ? num(+e.v) : e.t === "char" ? { t: "chr", v: e.v } : texto(e.v);
+      case "var": { for (let s = env; s; s = s.mas) if (s.v.has(e.n)) return s.v.get(e.n); const g = opciones.deUnaVez && e.n === "length" ? null : G.get(e.n); if (g) return g.ar === 0 ? caf(g) : { t: "fn", n: e.n, g }; if (PRIM[e.n]) return PRIM[e.n].ar ? { t: "fn", n: e.n, tipo: e.tipo } : { t: "app", f: { t: "fn", n: e.n, tipo: e.tipo }, a: [] }; if (e.n in ACCIONES) return { t: "fn", n: e.n, acc: true }; if (e.n === "otherwise") return bool(true); if (e.n === "pi") return num(Math.PI); throw new Error("el evaluador no conoce " + e.n); }
       case "con": return aridadCon(e.n) === 0 ? con(e.n) : { t: "fn", n: e.n, con: true };
-      case "neg": { const x = pon(e.e, env); return x.t === "num" ? num(-x.v) : { t: "app", f: { t: "fn", n: "negate" }, a: [x] }; }
+      case "neg": { const x = pon(e.e, env); return x.t === "num" ? { ...num(-x.v, x.ty), lit: x.lit && "-" + x.lit } : { t: "app", f: { t: "fn", n: "negate" }, a: [x] }; }
       case "op": return aplica(pon({ k: e.op[0] === ":" ? "con" : "var", n: e.op }, env), [pon(e.x, env), pon(e.y, env)]);
       case "app": return aplica(pon(e.f, env), e.a.map(x => pon(x, env)));
       case "tupla": return con("(" + ",".repeat(e.xs.length - 1) + ")", e.xs.map(x => pon(x, env)));
@@ -424,7 +439,7 @@ export function evalua(fuente, opciones = {}) {
     if (p.k === "var") { v.set(p.n, n); return true; }
     if (p.k === "como") { v.set(p.n, n); return encaja(p.p, n, v); }
     let x = d(n); if (!hecho(x)) return { falta: x };
-    if (p.k === "lit") { if (p.t === "str") { return encaja([...p.v].reduceRight((r, c) => ({ k: "con", n: ":", ps: [{ k: "lit", t: "char", v: c }, r] }), { k: "con", n: "[]", ps: [] }), x, v); } return p.t === "char" ? x.v === p.v : x.ty === "int" ? x.v === BigInt(p.v) : x.v === +p.v; }
+    if (p.k === "lit") { if (p.t === "str") { return encaja([...p.v].reduceRight((r, c) => ({ k: "con", n: ":", ps: [{ k: "lit", t: "char", v: c }, r] }), { k: "con", n: "[]", ps: [] }), x, v); } return p.t === "char" ? x.v === p.v : x.ty !== "dbl" ? x.v === BigInt(p.v) : x.v === +p.v; }
     if (x.t === "str") { const c = comoCon(x); delete x.v; Object.assign(x, c); x.texto = true; }
     if (x.n !== p.n) return false;
     for (let i = 0; i < p.ps.length; i++) { const r = encaja(p.ps[i], x.a[i], v); if (r !== true) return r; }
@@ -518,7 +533,7 @@ export function evalua(fuente, opciones = {}) {
       const r = { tipo: "ecuacion", nombre: f.n, mia: f.g.mia, linea: ec.lin, linfin: ec.linfin, texto: ec.texto, lig: ligaduras(v), rhs: span(ec.ramas ? e.e : ec) };
       cambia(n, pon(e.e, env)); return r;
     }
-    const antes = escribe(n).txt, res = PRIM[f.n].f(...n.a.map(d));
+    const antes = escribe(n).txt, res = PRIM[f.n].f(...n.a.map(d), f.tipo);
     cambia(n, res); return { tipo: "cuenta", nombre: f.n, antes, despues: escribe(n).txt };
   }
   const span = x => (x.s0 ? [x.s0.lin, x.s0.col, x.s1.lin, x.s1.fin] : null);
@@ -546,7 +561,7 @@ export function evalua(fuente, opciones = {}) {
     const par = (si, f) => { if (si) w("("); f(); if (si) w(")"); };
     const cuerpo = (n, prec) => {
       switch (n.t) {
-        case "num": { const t = muestraNum(n).replace(/\.0$/, n.ty === "dbl" ? ".0" : ""); return par(t[0] === "-" && prec > 6, () => w(t)); }
+        case "num": { const t = n.lit ?? muestraNum(n); return par(t[0] === "-" && prec > 6, () => w(t)); }
         case "chr": return w("'" + (n.v === "\n" ? "\\n" : n.v) + "'");
         case "str": return w('"' + n.v.replace(/\n/g, "\\n") + '"');
         case "caf": return w(n.nombre);
@@ -565,6 +580,7 @@ export function evalua(fuente, opciones = {}) {
         }
         case "app": {
           const f = d(n.f);
+          if (!n.a.length) return w(f.n);
           if (f.t === "fn" && (f.n === "enumFrom" || f.n === "enumFromTo")) { w("["); ve(n.a[0], 0); w(" .."); if (n.a[1]) { w(" "); ve(n.a[1], 0); } return w("]"); }
           if (f.t === "fn" && f.n === "negate" && n.a.length === 1) return par(prec > 6, () => { w("-"); ve(n.a[0], 7); });
           const op = f.t === "fn" && (simbolo(f.n) || (n.a.length === 2 && ["div", "mod", "elem", "quot", "rem"].includes(f.n) && opciones.acentos));
@@ -597,12 +613,12 @@ export function evalua(fuente, opciones = {}) {
   const literal = e => e && (e.k === "lit" || (e.k === "neg" && e.e.k === "lit"));
   function retrato(n, hondura = 0, fila = "") {
     let x = n, quieto = n; while (x.t === "ind") x = x.to;
-    if (x.t === "caf" && literal(x.g.ecs[0].e)) return { v: escribe(pon(x.g.ecs[0].e, null)).txt };      // un 5 ya es un 5: no hay nada que calcular
+    if (x.t === "caf" && literal(x.g.ecs[0].e)) return { v: escribe({ ...pon(x.g.ecs[0].e, null), lit: undefined }).txt };      // un 5 ya es un 5: no hay nada que calcular
     if (x.t === "caf") return { p: 1, txt: x.g.ecs[0].e ? x.g.ecs[0].texto.replace(/^[^=]*=\s*/, "") : "" };
     if (!hecho(x)) return { p: 1, txt: escribe(quieto, true).txt };
     if (x.t === "con" && x.n === ":" && !x.texto) { const xs = [], vistos = new Set(); let t = x; while (t.t === "con" && t.n === ":" && xs.length < 12 && !vistos.has(t)) { vistos.add(t); xs.push(retrato(t.a[0], hondura + 1)); t = d(t.a[1]); } if (vistos.has(t)) return { l: xs, cola: { r: fila } }; return { l: xs, cola: t.t === "con" && t.n === "[]" ? null : retrato(t, hondura + 1) }; }
     if (x.t === "con" && x.a.length && hondura < 4) return { c: esTupla(x.n) ? "" : x.n, a: x.a.map(y => retrato(y, hondura + 1)) };
-    return { v: escribe(x, true).txt };
+    return { v: escribe(x.t === "num" ? { ...x, lit: undefined } : x, true).txt };
   }
 
   // ───────────── ejecutar main ─────────────

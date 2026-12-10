@@ -1,0 +1,35 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+7.5
+8
+4
+-1
+18446744073709551615
+-9223372036854775808
+6
+-1
+5
+1
+(3,2,3,2)
+(-3,-3,-2,-2)
+3
+(código de salida 0)
+$ printf ':type "hola"\n:type length "hola"\n:type 7 > 3\n:type not\n:type 2\n:type length\n2 ^ 100\n2 ^ 100 :: Int\n0.1 + 0.2\n:type "7"\n:type (length "siete" == 7)\n:type (fromIntegral (length "siete") / 2.0)\n:type length "siete"\n' | ghci -v0
+"hola" :: String
+length "hola" :: Int
+7 > 3 :: Bool
+not :: Bool -> Bool
+2 :: Num a => a
+length :: Foldable t => t a -> Int
+1267650600228229401496703205376
+0
+0.30000000000000004
+"7" :: String
+(length "siete" == 7) :: Bool
+(fromIntegral (length "siete") / 2.0) :: Fractional a => a
+length "siete" :: Int
+$ printf 'p = "sol"\nprint(2**100, 7//2, 7/2, len(p)/2, 0.1 + 0.2)\ntry:\n    "hola" + 1\nexcept TypeError as e:\n    print("TypeError")\n' > t.py && python3 t.py
+1267650600228229401496703205376 3 3.5 1.5 0.30000000000000004
+TypeError

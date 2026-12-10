@@ -26,11 +26,11 @@ Elige aquí tu ruta. La elección se recuerda en todo el libro, y puedes cambiar
 
 ## Lo que hay ahora
 
-El libro está en marcha. Puedes leer [Cómo leer este libro](capitulos/00-como-leer.md) y los primeros capítulos: [GHC y GHCi](capitulos/01-ghci.md) y [Nombres que no cambian](capitulos/02-nombres.md). El plan completo (en negrita, lo que ya está escrito):
+El libro está en marcha. Puedes leer [Cómo leer este libro](capitulos/00-como-leer.md) y los primeros capítulos: [GHC y GHCi](capitulos/01-ghci.md), [Nombres que no cambian](capitulos/02-nombres.md) y [Tipos y números](capitulos/03-tipos.md). El plan completo (en negrita, lo que ya está escrito):
 
 | Parte | Capítulos |
 |---|---|
-| I · Primeros pasos | **GHC y GHCi** · **Nombres que no cambian** · Tipos y números · Decidir: guardas y patrones · Repetir sin bucles: la recursión |
+| I · Primeros pasos | **GHC y GHCi** · **Nombres que no cambian** · **Tipos y números** · Decidir: guardas y patrones · Repetir sin bucles: la recursión |
 | II · Pensar con funciones | Listas · Funciones que reciben funciones: `map` y `filter` · Plegar: `foldr` y `foldl` · Aplicar a medias y componer · Demostrar con igualdades |
 | III · Dar forma a los datos | `data`: sumas y productos · `Maybe` y `Either` · Árboles · Clases de tipos · `Map` y `Set` |
 | IV · La pereza y el mundo | La pereza · Listas infinitas · Cuando la pereza sale cara · Hablar con el mundo: `IO` · `Functor` y `Applicative` · Mónadas |

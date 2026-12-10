@@ -2,6 +2,7 @@
 // Dos vistas de lo mismo. La pizarra: la expresión, que se va cambiando por otra igual hasta que no
 // queda nada que cambiar. La memoria: qué se ha calculado de cada nombre y qué sigue pendiente.
 // Si el programa no compila, enseña lo que ha visto GHC sobre la línea en la que lo ha visto.
+// Y si la traza trae tipos (D.tipos), enseña cómo se juntan los tipos de los trozos de una definición.
 // Todo sale de datos/trazas/NOMBRE.json, que escribe herramientas/trazar.py (y que comprueba contra
 // GHC y contra el depurador de GHCi): el visualizador no calcula nada, solo lo cuenta.
 const ESTILOS = `
@@ -42,6 +43,18 @@ pre.th-codigo{ font:400 14px/1.85 var(--mono); background:var(--fondo); color:va
 .th-piz .r.ya .nuevo{ color:var(--si); }
 .th-piz .r.ya .comp{ text-decoration:underline dotted 3px var(--acento); text-underline-offset:8px; }
 .th-piz .puntos{ color:var(--filete); font:500 14px/1 var(--mono); padding:2px 0 2px 3ch; }
+.th-tip .r, .th-tip .r.ya{ flex-wrap:wrap; min-width:0; row-gap:8px; font-size:15px; padding:5px 0; }
+.th-tip .r .fuera{ color:#8E8E8E; }
+.th-tip .r .pz{ color:var(--tinta); font-weight:600; }
+.th-tip .r.ya .pz{ background:var(--toca); box-shadow:0 0 0 2px var(--toca); border-radius:2px; }
+.th-tip .r .dp{ color:var(--filete); padding:0 1ch; }
+.th-tip .t{ font:600 13px/1.2 var(--mono); padding:3px 8px; border-radius:999px; border:1.5px solid #8A8A8A; background:#F2F2F2; color:#333; }
+.th-tip .t-Int,.th-tip .t-Integer{ background:#E2ECF5; border-color:#1E4A6B; color:#1E4A6B; }
+.th-tip .t-Double{ background:var(--sisuave); border-color:var(--si); color:#1E4033; }
+.th-tip .t-String,.th-tip .t-Char{ background:#F7EED8; border-color:#8A6414; color:#5C430C; }
+.th-tip .t-Bool{ background:#EFE6F5; border-color:#5E3A7D; color:#4A2C63; }
+.th-tip .fl2{ color:var(--filete); padding:0 5px; font:600 16px/1 var(--texto); }
+.th-tip .mal{ color:var(--acento); font:700 13px/1.2 var(--titulo); padding:0 8px; }
 .th-mem{ padding:12px; display:flex; flex-direction:column; gap:10px; }
 .th-nom{ display:grid; grid-template-columns:minmax(64px,max-content) minmax(0,1fr); gap:6px 14px; align-items:center; }
 .th-nom > b{ font:700 14px/1.2 var(--mono); }
@@ -64,14 +77,14 @@ pre.th-term .prompt{ color:#9A9A9A; } pre.th-term .err{ color:#F2A7B6; } pre.th-
 .th-mandos button:disabled{ opacity:.4; cursor:default; }
 .th-mandos button:focus-visible{ outline:3px solid var(--acento); outline-offset:2px; }
 .th-cuenta{ font:500 12.5px/1 var(--mono); color:var(--banda); margin-left:auto; }
-@media (max-width:480px){ .th{ padding:12px; } .th-piz .r{ font-size:13.5px; } .th-piz .r.ya{ font-size:15px; } .th-nom{ grid-template-columns:minmax(0,1fr); } }
+@media (max-width:480px){ .th{ padding:12px; } .th-piz .r{ font-size:13.5px; } .th-piz .r.ya{ font-size:15px; } .th-tip .r, .th-tip .r.ya{ font-size:14px; } .th-nom{ grid-template-columns:minmax(0,1fr); } }
 `;
 
 const PLANTILLA = `
 <div class="th-cab"><p class="th-tit"></p><span class="th-etq"></span></div>
 <p class="th-idea"></p>
 <div class="th-caja"><div class="th-barra vino"><span>Programa</span><span class="th-donde"></span></div><pre class="th-codigo"></pre></div>
-<div class="th-caja c-piz"><div class="th-barra"><span>Pizarra</span><span class="th-piz-nota"></span></div><div class="th-piz"></div></div>
+<div class="th-caja c-piz"><div class="th-barra"><span class="th-piz-tit">Pizarra</span><span class="th-piz-nota"></span></div><div class="th-piz"></div></div>
 <div class="th-caja c-mem"><div class="th-barra"><span>Memoria</span><span>lo calculado y lo pendiente</span></div><div class="th-mem"></div></div>
 <p class="th-narr" aria-live="polite"></p>
 <div class="th-caja"><div class="th-barra"><span>Terminal</span><span>ghc y el programa</span></div><pre class="th-term"></pre></div>
@@ -132,15 +145,17 @@ function dibuja(el, C, D) {
 
   const compila = D.compilacion.ok, pasos = compila ? D.pasos : [];
   const errores = D.compilacion.piezas.filter(p => p.nivel === "error");
-  const total = compila ? pasos.length + 1 : errores.length + 1;
+  const T = D.tipos;
+  const total = T ? T.filas.length + (compila ? 2 : 1) : compila ? pasos.length + 1 : errores.length + 1;
   const hayMem = compila && pasos.some(p => p.mem.length);
-  q(".c-piz").hidden = !compila; q(".c-mem").hidden = !hayMem;
+  if (T) { q(".th-piz-tit").textContent = "Tipos"; q(".th-piz").classList.add("th-tip"); q(".th-piz-nota").textContent = "antes de ejecutar nada"; }
+  q(".c-piz").hidden = !compila && !T; q(".c-mem").hidden = !hayMem;
   let k = 0, timer = null;
 
   function pintaCodigo(linea, clase) {
-    const vistos = compila ? [] : errores.slice(0, k);
+    const vistos = compila ? [] : T ? (k === total - 1 ? errores : []) : errores.slice(0, k);
     q(".th-codigo").innerHTML = lineas.map((l, n) => {
-      const act = n + 1 === linea, error = !compila && errores.some(p => p.linea === n + 1);
+      const act = n + 1 === linea, error = !compila && (!T || k === total - 1) && errores.some(p => p.linea === n + 1);
       let h = '<span class="ln' + (act ? " " + (clase || "activa") : error ? " error" : "") + '"><span class="fl">' + (act ? "▶" : error ? "!" : "") + '</span><span class="no">' + (n + 1) + "</span><span>" + (colorea(l) || " ") + "</span></span>";
       vistos.filter(p => p.linea === n + 1).forEach(p => {
         h += '<span class="ln marca"><span class="fl"></span><span class="no"></span><span>' + " ".repeat(p.col - 1) + "^".repeat(Math.max(1, (p.hasta || p.col + 1) - p.col)) + "</span></span>";
@@ -180,6 +195,30 @@ function dibuja(el, C, D) {
     q(".th-piz-nota").textContent = acabado ? "no queda nada que calcular" : pasos[n].marcas.some(m => m[0] === "comp") ? "punteado: un solo cálculo, en varios sitios" : "";
   }
 
+  // ── los tipos ──
+  const trozoT = f => T.expr.slice(f.a, f.b);
+  const partes = t => { const xs = []; let n = 0, s = ""; for (const p of t.split(/( -> |[()[\]])/)) { if (p === "(" || p === "[") n++; if (p === ")" || p === "]") n--; if (p === " -> " && !n) { xs.push(s); s = ""; } else s += p; } return xs.concat(s); };
+  const chapa = t => partes(t).map(x => '<span class="t t-' + esc(x.replace(/\W/g, "")) + '">' + esc(x) + "</span>").join('<span class="fl2">→</span>');
+  function pintaTipos() {
+    const vistas = T.filas.slice(0, Math.min(k, T.filas.length));
+    q(".th-piz").innerHTML = !vistas.length ? '<div class="r ya"><span>' + esc(T.expr) + "</span></div>" : vistas.map((f, i) =>
+      '<div class="r' + (i === vistas.length - 1 ? " ya" : "") + '"><span><span class="fuera">' + esc(T.expr.slice(0, f.a)) + '</span><span class="pz">' + esc(trozoT(f)) + '</span><span class="fuera">' + esc(T.expr.slice(f.b)) + '</span></span><span class="dp">::</span><span>' +
+      chapa(f.tipo) + "</span>" + (f.falla ? '<span><span class="mal">✗ hace falta</span>' + (f.pide ? chapa(f.pide) : "otra cosa") + "</span>" : "") + "</div>").join("");
+  }
+  function narraTipos() {
+    if (k === 0) return "Antes de crear el programa, GHC averigua de qué tipo es cada trozo de la definición de " + cod(T.nombre) + ". Vamos a verlo, de los trozos pequeños a los grandes.";
+    if (k > T.filas.length) return "Todo encaja, y GHC crea el programa. Ahora sí se puede ejecutar: escribe " + cod(D.ejecucion.salida.trim()) + ".";
+    const i = k - 1, f = T.filas[i], x = cod(trozoT(f)), ps = partes(f.tipo), fin = i === T.filas.length - 1;
+    if (f.falla) return "Aquí algo <b>no encaja</b>: " + x + " es de tipo " + cod(f.tipo) + ", y en ese sitio hace falta algo de tipo " + cod(f.pide || "?") + ". GHC no crea el programa.";
+    const firma = fin && new RegExp("^" + T.nombre + " :: (.*)$", "m").exec(D.codigo);
+    const cola = firma && firma[1].trim() === f.tipo ? " Es lo que anunciaba la firma, " + cod(firma[0]) + "." : "";
+    if (f.op) { const o = partes(f.op.tipo); return cod(f.op.txt) + (o[0] === o[1] ? " quiere algo de tipo " + cod(o[0]) + " a cada lado, y lo tiene" : " quiere " + cod(o[0]) + " a la izquierda y " + cod(o[1]) + " a la derecha, y lo tiene") + ". El resultado es de tipo " + cod(f.tipo) + "." + cola; }
+    const fn = T.filas.slice(0, i).filter(g => g.a === f.a && partes(g.tipo).length > 1).pop();
+    if (fn) { const arg = T.filas.slice(0, i).filter(g => g.a >= fn.b && g.b <= f.b).sort((g, h) => (h.b - h.a) - (g.b - g.a))[0]; return cod(trozoT(fn)) + " pedía algo de tipo " + cod(partes(fn.tipo)[0]) + ", y " + (arg ? cod(trozoT(arg)) : "lo que le dan") + " lo es. <b>Encajan</b>: " + x + " es de tipo " + cod(f.tipo) + "." + cola; }
+    if (ps.length > 1) return x + " es una función: recibe algo de tipo " + lista(ps.slice(0, -1).map(cod)) + " y devuelve algo de tipo " + cod(ps[ps.length - 1]) + ".";
+    return x + " es de tipo " + cod(f.tipo) + "." + cola;
+  }
+
   // ── la memoria ──
   const casilla = (r, antes) => {
     const nueva = antes !== undefined && JSON.stringify(antes) !== JSON.stringify(r) && !r.p;
@@ -199,9 +238,11 @@ function dibuja(el, C, D) {
 
   function pintaTerminal() {
     let h = '<span class="prompt">$ </span>' + esc(D.compilacion.orden) + "\n", malo = false;
+    if (T && k < total - 1) { q(".th-term").innerHTML = h; return; }
     (D.compilacion.mensajes || "").replace(/\n+$/, "").split("\n").forEach(m => { if (/error:/.test(m)) malo = true; h += malo ? '<span class="err">' + esc(m) + "</span>\n" : esc(m) + "\n"; });
     if (!compila) { q(".th-term").innerHTML = h + '<span class="fin">(no se ha creado el programa)</span>'; return; }
     h += '<span class="prompt">$ </span>./programa\n';
+    if (T) { q(".th-term").innerHTML = h + '<span class="nuevo">' + esc(D.ejecucion.salida) + '</span><span class="fin">(el programa ha terminado)</span>'; return; }
     let escrito = "";
     pasos.slice(0, k + 1).forEach((p, i) => { if (p.escribe === undefined) return; escrito += p.escribe; h += i === k ? '<span class="nuevo">' + esc(p.escribe) + "</span>" : esc(p.escribe); });
     const fin = k >= pasos.length || (pasos[k].regla.tipo === "falla");
@@ -224,6 +265,7 @@ function dibuja(el, C, D) {
     return "Línea " + p.linea + ": GHC dice " + cod(p.mensaje.split("\n")[0]) + (es ? ", o sea: " + conCodigo(es) : "") + "." + (p.ayudas.length ? " Y propone un arreglo: " + cod(p.ayudas[0]) + "." : "");
   }
   function narra() {
+    if (T) return narraTipos();
     if (!compila) return narraError();
     if (k === pasos.length) {
       const pend = (pasos[k - 1].mem || []).filter(r => r.p).map(r => cod(r.nombre));
@@ -262,7 +304,8 @@ function dibuja(el, C, D) {
   }
 
   function pinta() {
-    if (!compila) { const e = k ? errores[k - 1] : null; pintaCodigo(e ? e.linea : null, "error"); q(".th-donde").textContent = "no compila"; }
+    if (T) { pintaCodigo(T.linea, !compila && k === total - 1 ? "error" : "activa"); q(".th-donde").textContent = k === total - 1 ? (compila ? "compila" : "no compila") : ""; pintaTipos(); }
+    else if (!compila) { const e = k ? errores[k - 1] : null; pintaCodigo(e ? e.linea : null, "error"); q(".th-donde").textContent = "no compila"; }
     else {
       const fin = k === pasos.length, r = fin ? {} : pasos[k].regla;
       pintaCodigo(r.linea && D.codigo.includes(r.texto || "\u0000") ? r.linea : !fin && (k === 0 || r.tipo === "empieza" || r.tipo === "escribe") ? donde(pasos[k]) : null);

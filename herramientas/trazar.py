@@ -12,8 +12,12 @@ Para cada programas/NN-nombre-k.hs:
        · tiene que usar las ecuaciones del programa en el mismo orden que el depurador de GHCi.
      Si algo no coincide, se para: ninguna traza sale de un evaluador que no hace lo que GHC.
 
+Además pregunta a GHCi el tipo de cada trozo del programa (:all-types): el evaluador lo necesita para los
+números, y los visualizadores de tipos lo enseñan.
+
 Si el programa lleva una línea «-- visualizador: sin pasos», no se evalúa (solo se compila y se ejecuta).
-Con «-- visualizador: {"nombres":true}», los nombres de where y de let salen en la memoria. Esa línea la
+Con «-- visualizador: {"nombres":true}», los nombres de where y de let salen en la memoria. Con
+{"tipos":"corto"}, la traza no cuenta la ejecución, sino los tipos de la definición de corto. Esa línea la
 pone herramientas/extraer.py, a partir de la clave "evaluador" del visualizador, y no llega al lector.
 
 Uso:  python3 herramientas/trazar.py [programas/NOMBRE.hs ...]
@@ -101,6 +105,49 @@ def paradas(n, acaba=True):
     return out
 
 
+def tipos():
+    """El tipo de cada trozo, según GHCi: {(lin, col, lin, col): tipo}. Los errores de tipos no estorban (se dejan para luego)."""
+    r = subprocess.run(["ghci", "-v1", "-ignore-dot-ghci", "-fdefer-type-errors", "-w"], cwd=RUTA, capture_output=True, text=True, env=ENTORNO, timeout=60,
+                       input=":set +c\n:load programa.hs\n:all-types\n")
+    out = {}
+    for m in re.finditer(r"programa\.hs:\((\d+),(\d+)\)-\((\d+),(\d+)\): (.*)", r.stdout):
+        out[tuple(int(x) for x in m.groups()[:4])] = re.sub(r"GHC\.[\w.]*\.", "", m.group(5)).replace("[Char]", "String").strip()
+    return out
+
+
+def arbol(codigo, nombre, sabidos, piezas):
+    """La definición de un nombre, trozo a trozo, de dentro afuera y de izquierda a derecha, con el tipo de cada uno."""
+    n, linea = next((i, l) for i, l in enumerate(codigo.splitlines(), 1) if re.match(re.escape(nombre) + r"\b(?!\s*::)[^=]*=(?!=)", l))
+    ini = re.search(r"=\s*", linea).end()
+    expr = linea[ini:]
+    dentro = {(c1 - 1 - ini, c2 - ini): t for (l1, c1, l2, c2), t in sabidos.items() if l1 == l2 == n and c1 - 1 >= ini}
+    errores = [p for p in piezas if p["nivel"] == "error" and p["linea"] == n]
+    filas = []
+    for (a, b), t in sorted(dentro.items(), key=lambda x: (x[0][1], -x[0][0])):
+        txt = expr[a:b]
+        simbolo = not re.match(r'[\w"(\[\'-]', txt) or (a and expr[a - 1] == "`")
+        if simbolo or (txt[0] == "(" and (a + 1, b - 1) in dentro):      # los operadores, con la cuenta entera; los paréntesis sobran
+            continue
+        f = {"a": a, "b": b, "tipo": t}
+        # el operador de esta cuenta: el de tipo función que queda entre los dos lados
+        for (c, e), u in dentro.items():
+            s = expr[c:e]
+            if a < c and e < b and (not re.match(r'[\w"(\[\'-]', s) or expr[c - 1] == "`") and not any(a <= x and y <= b and (x, y) != (a, b) and x <= c and e <= y and (x, y) != (c, e) for x, y in dentro):
+                f["op"] = {"txt": s, "tipo": u}
+        for p in errores:
+            if (p["col"] - 1 - ini, (p["hasta"] or p["col"]) - 1 - ini) == (a, b):
+                f["falla"] = p["mensaje"]
+                m = re.search(r"expected type[:\s‘]*(.+?)’?\s+with actual type[:\s‘]*(.+?)’?$", p["mensaje"], re.M) or re.search(r"Expected: (.+)\s+Actual: (.+)", p["mensaje"])
+                if m:
+                    f["pide"], f["tipo"] = m.group(1).strip(), m.group(2).strip()
+        filas.append(f)
+        if "falla" in f:
+            break
+    if errores and "falla" not in filas[-1]:
+        sys.exit(f"{nombre}: el error de GHC no cae en ningún trozo con tipo ({errores[0]['col']}–{errores[0]['hasta']})")
+    return {"nombre": nombre, "linea": n, "expr": expr, "filas": filas}
+
+
 def evalua(ruta, opciones, ejecucion):
     r = subprocess.run(["node", str(RAIZ / "herramientas" / "evalua_programa.mjs"), str(ruta), json.dumps(opciones)], capture_output=True, text=True)
     if r.returncode:
@@ -138,14 +185,21 @@ def traza(ruta):
     ok, mensajes, piezas = compila(limpio)
     t = {"codigo": codigo, "compilacion": {"orden": " ".join(ORDEN), "mensajes": mensajes, "piezas": piezas, "ok": ok}}
     nota = "(no compila)"
-    if ok:
+    if m and m.group(1).startswith("{"):
+        opciones = json.loads(m.group(1))
+    if opciones.get("tipos"):
+        t["tipos"] = arbol(codigo, opciones["tipos"], tipos(), piezas)
+        nota += f" ({len(t['tipos']['filas'])} tipos)"
+    if ok and opciones.get("tipos"):
         t["ejecucion"] = ejecuta(None)
-        if m and m.group(1).startswith("{"):
-            opciones = json.loads(m.group(1))
+        t.update(pasos=[], fallo=None)
+        nota = f"{len(t['tipos']['filas'])} tipos"
+    elif ok:
+        t["ejecucion"] = ejecuta(None)
         if m and m.group(1).strip() == "sin pasos":
             nota = "(sin pasos)"
         else:
-            e = evalua(limpio, opciones, t["ejecucion"])
+            e = evalua(limpio, {**opciones, "tipos": {",".join(map(str, k)): v for k, v in tipos().items()}}, t["ejecucion"])
             t.update(pasos=e["pasos"], fallo=e["fallo"])
             nota = f"{len(e['pasos'])} pasos; {e['comprobado']['ecuaciones']} ecuaciones comprobadas con GHCi, de {e['comprobado']['de']}"
     destino = RAIZ / "datos" / "trazas" / (ruta.stem + ".json")

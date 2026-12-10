@@ -1,0 +1,12 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+programa.hs:2:19: error: [GHC-39999]
+    • No instance for ‘Num String’ arising from a use of ‘+’
+    • In the first argument of ‘print’, namely ‘("2" + 2)’
+      In the expression: print ("2" + 2)
+      In an equation for ‘main’: main = print ("2" + 2)
+  |
+2 | main = print ("2" + 2)
+  |                   ^
+
+(no compila)
