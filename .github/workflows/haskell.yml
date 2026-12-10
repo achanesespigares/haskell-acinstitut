@@ -56,6 +56,8 @@ jobs:
           path: |
             datos/trazas/
             comprobaciones/*.txt
+      - name: ¿Las demostraciones son las que comprobó Lean?
+        run: python3 herramientas/demostrar.py --huellas
       - name: ¿Coincide con lo guardado?
         run: |
           python3 herramientas/coincide.py || { echo "::error::GHC da otra cosa: descarga el artefacto «haskell» y guárdalo"; exit 1; }

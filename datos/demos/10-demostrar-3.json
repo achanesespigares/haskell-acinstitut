@@ -1,0 +1,73 @@
+{
+ "id": "10-demostrar-3",
+ "titulo": "Dos pasadas o una",
+ "enunciado": "map f (map g xs) = map (f . g) xs",
+ "para": "para cualesquiera funciones f y g, y cualquier lista finita xs",
+ "induccion": "xs",
+ "casos": [
+  {
+   "titulo": "Caso xs = []",
+   "pasos": [
+    {
+     "e": "map f (map g [])",
+     "dice": "La lista vacía en el sitio de `xs`."
+    },
+    {
+     "e": "map f []",
+     "por": "ecuación 1 de map",
+     "dice": "`map _ [] = []`: el `map` de dentro no tiene vagones."
+    },
+    {
+     "e": "[]",
+     "por": "ecuación 1 de map",
+     "dice": "Y el de fuera, tampoco."
+    },
+    {
+     "e": "map (f . g) []",
+     "por": "ecuación 1 de map, al revés",
+     "dice": "La misma ecuación, de derecha a izquierda: `[]` es lo que da cualquier `map` con la lista vacía. Lado derecho."
+    }
+   ]
+  },
+  {
+   "titulo": "Caso xs = x : xs",
+   "hipotesis": "map f (map g xs) = map (f . g) xs",
+   "pasos": [
+    {
+     "e": "map f (map g (x : xs))",
+     "dice": "Un vagón delante. La hipótesis dice que la ley ya vale para el resto, `xs`."
+    },
+    {
+     "e": "map f (g x : map g xs)",
+     "por": "ecuación 2 de map",
+     "dice": "El `map` de dentro aplica `g` al primer vagón."
+    },
+    {
+     "e": "f (g x) : map f (map g xs)",
+     "por": "ecuación 2 de map",
+     "dice": "El de fuera le aplica `f` a ese vagón ya hecho."
+    },
+    {
+     "e": "f (g x) : map (f . g) xs",
+     "por": "hipótesis de inducción",
+     "dice": "Lo de detrás, `map f (map g xs)`, es justo el lado izquierdo de la hipótesis. Se cambia por el derecho."
+    },
+    {
+     "e": "(f . g) x : map (f . g) xs",
+     "por": "definición de ., al revés",
+     "dice": "`f (g x)` es `(f . g) x`, leyendo la definición del punto de derecha a izquierda."
+    },
+    {
+     "e": "map (f . g) (x : xs)",
+     "por": "ecuación 2 de map, al revés",
+     "dice": "Un vagón hecho con `f . g`, delante del `map` del resto: eso es `map (f . g) (x : xs)`. Lado derecho."
+    }
+   ]
+  }
+ ],
+ "comprobado": {
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "fuente": "10-demostrar.json",
+  "huella": "910e6102fd7d5753"
+ }
+}

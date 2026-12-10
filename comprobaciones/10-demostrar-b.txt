@@ -1,0 +1,11 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+[1,2,3]
+(código de salida 0)
+$ ghc -v0 -rtsopts -fforce-recomp programa.hs && (timeout 5 ./programa no-acaba +RTS -M500m; echo "código $?") 2>&1
+programa: Heap exhausted;
+programa: Current maximum heap size is 524288000 bytes (500 MB).
+programa: Use `+RTS -M<size>' to increase it.
+código 251

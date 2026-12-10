@@ -1,0 +1,73 @@
+{
+ "id": "10-demostrar-2",
+ "titulo": "La longitud de dos trenes enganchados",
+ "enunciado": "length (xs ++ ys) = length xs + length ys",
+ "para": "para cualesquiera listas finitas xs e ys",
+ "induccion": "xs",
+ "casos": [
+  {
+   "titulo": "Caso xs = []",
+   "pasos": [
+    {
+     "e": "length ([] ++ ys)",
+     "dice": "Primero, el caso más pequeño: la muñeca maciza. Se pone `[]` en el sitio de `xs`."
+    },
+    {
+     "e": "length ys",
+     "por": "ecuación 1 de ++",
+     "dice": "La ecuación `[] ++ ys = ys`: enganchar un tren vacío no cambia nada."
+    },
+    {
+     "e": "0 + length ys",
+     "por": "álgebra: 0 + n = n",
+     "dice": "Sumar 0 no cambia nada. Se escribe así para que se parezca al lado derecho."
+    },
+    {
+     "e": "length [] + length ys",
+     "por": "ecuación 1 de length, al revés",
+     "dice": "La ecuación `length [] = 0`, leída de derecha a izquierda. Una igualdad se puede usar en los dos sentidos. Y ya está el lado derecho, con `[]` en lugar de `xs`."
+    }
+   ]
+  },
+  {
+   "titulo": "Caso xs = x : xs",
+   "hipotesis": "length (xs ++ ys) = length xs + length ys",
+   "pasos": [
+    {
+     "e": "length ((x : xs) ++ ys)",
+     "dice": "Ahora, una lista con un vagón delante, `x : xs`. Se puede suponer que lo que hay que demostrar ya vale para el resto, `xs`: es la hipótesis, en el recuadro de arriba. Así se abría una muñeca en el capítulo 5."
+    },
+    {
+     "e": "length (x : (xs ++ ys))",
+     "por": "ecuación 2 de ++",
+     "dice": "La ecuación `(x : xs) ++ ys = x : (xs ++ ys)`: el primer vagón se queda delante."
+    },
+    {
+     "e": "1 + length (xs ++ ys)",
+     "por": "ecuación 2 de length",
+     "dice": "La ecuación `length (_ : xs) = 1 + length xs`: un vagón más que el resto."
+    },
+    {
+     "e": "1 + (length xs + length ys)",
+     "por": "hipótesis de inducción",
+     "dice": "Aquí está el truco. No sabemos calcular `length (xs ++ ys)`, pero la hipótesis dice que es igual a `length xs + length ys`. Se cambia una cosa por la otra."
+    },
+    {
+     "e": "(1 + length xs) + length ys",
+     "por": "álgebra: la suma es asociativa",
+     "dice": "Da igual dónde vayan los paréntesis en una suma."
+    },
+    {
+     "e": "length (x : xs) + length ys",
+     "por": "ecuación 2 de length, al revés",
+     "dice": "`1 + length xs` es la longitud de `x : xs`. Y ya está el lado derecho."
+    }
+   ]
+  }
+ ],
+ "comprobado": {
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "fuente": "10-demostrar.json",
+  "huella": "910e6102fd7d5753"
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "lean_defs": "-- Las funciones del capítulo, escritas en Lean con las mismas ecuaciones que en Haskell.\n-- une es ++, longitud es length, aplica es map y compone es el punto.\ndef une : List α → List α → List α\n  | [], ys => ys\n  | x :: xs, ys => x :: une xs ys\ndef longitud : List α → Nat\n  | [] => 0\n  | _ :: xs => 1 + longitud xs\ndef aplica (f : α → β) : List α → List β\n  | [] => []\n  | x :: xs => f x :: aplica f xs\ndef compone (f : β → γ) (g : α → β) : α → γ := fun x => f (g x)\ndef doble (x : Int) : Int := 2 * x",
+ "demos": [
+  {
+   "id": "10-demostrar-1",
+   "titulo": "Sumar uno y doblar",
+   "enunciado": "(doble . (+ 1)) x = 2 * x + 2",
+   "para": "para cualquier número x",
+   "lean_vars": "(x : Int)",
+   "lean_enunciado": "compone doble (fun y => y + 1) x = 2 * x + 2",
+   "induccion": null,
+   "casos": [
+    {
+     "titulo": "Cuenta con letras",
+     "pasos": [
+      {
+       "e": "(doble . (+ 1)) x",
+       "l": "compone doble (fun y => y + 1) x",
+       "dice": "Se empieza por el lado izquierdo de lo que hay que demostrar. No se sabe cuánto vale `x`, y no hace falta."
+      },
+      {
+       "e": "doble ((+ 1) x)",
+       "l": "doble ((fun y => y + 1) x)",
+       "por": "definición de .",
+       "dice": "La definición del punto, `(f . g) x = f (g x)`, con `f = doble` y `g = (+ 1)`. Es el mismo paso que daba la pizarra en el capítulo 9, pero con una `x` en lugar de un 5."
+      },
+      {
+       "e": "doble (x + 1)",
+       "l": "doble (x + 1)",
+       "por": "la sección (+ 1)",
+       "dice": "`(+ 1) x` quiere decir `x + 1`."
+      },
+      {
+       "e": "2 * (x + 1)",
+       "l": "2 * (x + 1)",
+       "por": "ecuación de doble",
+       "dice": "La ecuación `doble x = 2 * x`, con lo de dentro en el sitio de `x`. Fíjate en los paréntesis: se sustituye el trozo entero."
+      },
+      {
+       "e": "2 * x + 2",
+       "l": "2 * x + 2",
+       "por": "álgebra",
+       "t": "omega",
+       "dice": "Ya no queda ninguna función por abrir. Lo que falta es álgebra de toda la vida: la propiedad distributiva. Y se ha llegado al lado derecho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10-demostrar-2",
+   "titulo": "La longitud de dos trenes enganchados",
+   "enunciado": "length (xs ++ ys) = length xs + length ys",
+   "para": "para cualesquiera listas finitas xs e ys",
+   "lean_vars": "(xs ys : List α)",
+   "lean_enunciado": "longitud (une xs ys) = longitud xs + longitud ys",
+   "induccion": "xs",
+   "casos": [
+    {
+     "titulo": "Caso xs = []",
+     "pasos": [
+      {
+       "e": "length ([] ++ ys)",
+       "l": "longitud (une [] ys)",
+       "dice": "Primero, el caso más pequeño: la muñeca maciza. Se pone `[]` en el sitio de `xs`."
+      },
+      {
+       "e": "length ys",
+       "l": "longitud ys",
+       "por": "ecuación 1 de ++",
+       "dice": "La ecuación `[] ++ ys = ys`: enganchar un tren vacío no cambia nada."
+      },
+      {
+       "e": "0 + length ys",
+       "l": "0 + longitud ys",
+       "por": "álgebra: 0 + n = n",
+       "t": "omega",
+       "dice": "Sumar 0 no cambia nada. Se escribe así para que se parezca al lado derecho."
+      },
+      {
+       "e": "length [] + length ys",
+       "l": "longitud ([] : List α) + longitud ys",
+       "por": "ecuación 1 de length, al revés",
+       "dice": "La ecuación `length [] = 0`, leída de derecha a izquierda. Una igualdad se puede usar en los dos sentidos. Y ya está el lado derecho, con `[]` en lugar de `xs`."
+      }
+     ]
+    },
+    {
+     "titulo": "Caso xs = x : xs",
+     "hipotesis": "length (xs ++ ys) = length xs + length ys",
+     "pasos": [
+      {
+       "e": "length ((x : xs) ++ ys)",
+       "l": "longitud (une (x :: xs) ys)",
+       "dice": "Ahora, una lista con un vagón delante, `x : xs`. Se puede suponer que lo que hay que demostrar ya vale para el resto, `xs`: es la hipótesis, en el recuadro de arriba. Así se abría una muñeca en el capítulo 5."
+      },
+      {
+       "e": "length (x : (xs ++ ys))",
+       "l": "longitud (x :: une xs ys)",
+       "por": "ecuación 2 de ++",
+       "dice": "La ecuación `(x : xs) ++ ys = x : (xs ++ ys)`: el primer vagón se queda delante."
+      },
+      {
+       "e": "1 + length (xs ++ ys)",
+       "l": "1 + longitud (une xs ys)",
+       "por": "ecuación 2 de length",
+       "dice": "La ecuación `length (_ : xs) = 1 + length xs`: un vagón más que el resto."
+      },
+      {
+       "e": "1 + (length xs + length ys)",
+       "l": "1 + (longitud xs + longitud ys)",
+       "por": "hipótesis de inducción",
+       "t": "rw [ih]",
+       "dice": "Aquí está el truco. No sabemos calcular `length (xs ++ ys)`, pero la hipótesis dice que es igual a `length xs + length ys`. Se cambia una cosa por la otra."
+      },
+      {
+       "e": "(1 + length xs) + length ys",
+       "l": "(1 + longitud xs) + longitud ys",
+       "por": "álgebra: la suma es asociativa",
+       "t": "omega",
+       "dice": "Da igual dónde vayan los paréntesis en una suma."
+      },
+      {
+       "e": "length (x : xs) + length ys",
+       "l": "longitud (x :: xs) + longitud ys",
+       "por": "ecuación 2 de length, al revés",
+       "dice": "`1 + length xs` es la longitud de `x : xs`. Y ya está el lado derecho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10-demostrar-3",
+   "titulo": "Dos pasadas o una",
+   "enunciado": "map f (map g xs) = map (f . g) xs",
+   "para": "para cualesquiera funciones f y g, y cualquier lista finita xs",
+   "lean_vars": "(f : β → γ) (g : α → β) (xs : List α)",
+   "lean_enunciado": "aplica f (aplica g xs) = aplica (compone f g) xs",
+   "induccion": "xs",
+   "casos": [
+    {
+     "titulo": "Caso xs = []",
+     "pasos": [
+      {
+       "e": "map f (map g [])",
+       "l": "aplica f (aplica g [])",
+       "dice": "La lista vacía en el sitio de `xs`."
+      },
+      {
+       "e": "map f []",
+       "l": "aplica f []",
+       "por": "ecuación 1 de map",
+       "dice": "`map _ [] = []`: el `map` de dentro no tiene vagones."
+      },
+      {
+       "e": "[]",
+       "l": "[]",
+       "por": "ecuación 1 de map",
+       "dice": "Y el de fuera, tampoco."
+      },
+      {
+       "e": "map (f . g) []",
+       "l": "aplica (compone f g) []",
+       "por": "ecuación 1 de map, al revés",
+       "dice": "La misma ecuación, de derecha a izquierda: `[]` es lo que da cualquier `map` con la lista vacía. Lado derecho."
+      }
+     ]
+    },
+    {
+     "titulo": "Caso xs = x : xs",
+     "hipotesis": "map f (map g xs) = map (f . g) xs",
+     "pasos": [
+      {
+       "e": "map f (map g (x : xs))",
+       "l": "aplica f (aplica g (x :: xs))",
+       "dice": "Un vagón delante. La hipótesis dice que la ley ya vale para el resto, `xs`."
+      },
+      {
+       "e": "map f (g x : map g xs)",
+       "l": "aplica f (g x :: aplica g xs)",
+       "por": "ecuación 2 de map",
+       "dice": "El `map` de dentro aplica `g` al primer vagón."
+      },
+      {
+       "e": "f (g x) : map f (map g xs)",
+       "l": "f (g x) :: aplica f (aplica g xs)",
+       "por": "ecuación 2 de map",
+       "dice": "El de fuera le aplica `f` a ese vagón ya hecho."
+      },
+      {
+       "e": "f (g x) : map (f . g) xs",
+       "l": "f (g x) :: aplica (compone f g) xs",
+       "por": "hipótesis de inducción",
+       "t": "rw [ih]",
+       "dice": "Lo de detrás, `map f (map g xs)`, es justo el lado izquierdo de la hipótesis. Se cambia por el derecho."
+      },
+      {
+       "e": "(f . g) x : map (f . g) xs",
+       "l": "compone f g x :: aplica (compone f g) xs",
+       "por": "definición de ., al revés",
+       "dice": "`f (g x)` es `(f . g) x`, leyendo la definición del punto de derecha a izquierda."
+      },
+      {
+       "e": "map (f . g) (x : xs)",
+       "l": "aplica (compone f g) (x :: xs)",
+       "por": "ecuación 2 de map, al revés",
+       "dice": "Un vagón hecho con `f . g`, delante del `map` del resto: eso es `map (f . g) (x : xs)`. Lado derecho."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

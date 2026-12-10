@@ -1,0 +1,43 @@
+{
+ "id": "10-demostrar-1",
+ "titulo": "Sumar uno y doblar",
+ "enunciado": "(doble . (+ 1)) x = 2 * x + 2",
+ "para": "para cualquier número x",
+ "induccion": null,
+ "casos": [
+  {
+   "titulo": "Cuenta con letras",
+   "pasos": [
+    {
+     "e": "(doble . (+ 1)) x",
+     "dice": "Se empieza por el lado izquierdo de lo que hay que demostrar. No se sabe cuánto vale `x`, y no hace falta."
+    },
+    {
+     "e": "doble ((+ 1) x)",
+     "por": "definición de .",
+     "dice": "La definición del punto, `(f . g) x = f (g x)`, con `f = doble` y `g = (+ 1)`. Es el mismo paso que daba la pizarra en el capítulo 9, pero con una `x` en lugar de un 5."
+    },
+    {
+     "e": "doble (x + 1)",
+     "por": "la sección (+ 1)",
+     "dice": "`(+ 1) x` quiere decir `x + 1`."
+    },
+    {
+     "e": "2 * (x + 1)",
+     "por": "ecuación de doble",
+     "dice": "La ecuación `doble x = 2 * x`, con lo de dentro en el sitio de `x`. Fíjate en los paréntesis: se sustituye el trozo entero."
+    },
+    {
+     "e": "2 * x + 2",
+     "por": "álgebra",
+     "dice": "Ya no queda ninguna función por abrir. Lo que falta es álgebra de toda la vida: la propiedad distributiva. Y se ha llegado al lado derecho."
+    }
+   ]
+  }
+ ],
+ "comprobado": {
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "fuente": "10-demostrar.json",
+  "huella": "910e6102fd7d5753"
+ }
+}
