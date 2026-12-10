@@ -1,0 +1,16 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+(12.0,[3.141592653589793,6.0],3.141592653589793)
+[Circulo 1.0,Rectangulo 2.0 3.0]
+(False,True)
+([(False,False),(False,True),(True,False),(True,True)],6)
+(9,[Cara,Cruz,Canto],[Apagada,Encendida Rojo,Encendida Ambar,Encendida Verde])
+(10.0,True,False)
+(0.0,2.5)
+([Rojo,Ambar,Verde],[Verde,Rojo,Ambar])
+5.0
+(19,[12,7])
+14
+(código de salida 0)

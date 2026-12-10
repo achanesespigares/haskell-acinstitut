@@ -114,7 +114,7 @@ def tipos():
                        input=":set +c\n:load programa.hs\n:all-types\n")
     out = {}
     for m in re.finditer(r"programa\.hs:\((\d+),(\d+)\)-\((\d+),(\d+)\): (.*)", r.stdout):
-        out[tuple(int(x) for x in m.groups()[:4])] = re.sub(r"GHC\.[\w.]*\.", "", m.group(5)).replace("[Char]", "String").strip()
+        out[tuple(int(x) for x in m.groups()[:4])] = re.sub(r"\b(GHC\.[\w.]*|Main)\.(?=[A-Z])", "", m.group(5)).replace("[Char]", "String").strip()
     return out
 
 

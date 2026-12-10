@@ -285,6 +285,7 @@ replicate n x | n <= 0 = []
 replicate n x = x : replicate (n - 1) x
 repeat x = x : repeat x
 iterate f x = x : iterate f (f x)
+pi = 3.141592653589793
 even n = n \`mod\` 2 == 0
 odd n = n \`mod\` 2 /= 0
 and [] = True
@@ -416,7 +417,7 @@ export function evalua(fuente, opciones = {}) {
       case "par": return pon(e.e, env);
       case "sig": return pon(e.e, env);
       case "lit": return e.t === "int" ? { ...conTipo(num(BigInt(e.v)), e.tipo), lit: e.v } : e.t === "frac" ? num(+e.v) : e.t === "char" ? { t: "chr", v: e.v } : texto(e.v);
-      case "var": { for (let s = env; s; s = s.mas) if (s.v.has(e.n)) return s.v.get(e.n); const g = opciones.deUnaVez && e.n === "length" ? null : G.get(e.n); if (g) return g.ar === 0 ? caf(g) : { t: "fn", n: e.n, g }; if (PRIM[e.n]) return PRIM[e.n].ar ? { t: "fn", n: e.n, tipo: e.tipo } : { t: "app", f: { t: "fn", n: e.n, tipo: e.tipo }, a: [] }; if (e.n in ACCIONES) return { t: "fn", n: e.n, acc: true }; if (e.n === "otherwise") return bool(true); if (e.n === "pi") return num(Math.PI); throw new Error("el evaluador no conoce " + e.n); }
+      case "var": { for (let s = env; s; s = s.mas) if (s.v.has(e.n)) return s.v.get(e.n); const g = opciones.deUnaVez && e.n === "length" ? null : G.get(e.n); if (g) return g.ar === 0 ? caf(g) : { t: "fn", n: e.n, g }; if (PRIM[e.n]) return PRIM[e.n].ar ? { t: "fn", n: e.n, tipo: e.tipo } : { t: "app", f: { t: "fn", n: e.n, tipo: e.tipo }, a: [] }; if (e.n in ACCIONES) return { t: "fn", n: e.n, acc: true }; if (e.n === "otherwise") return bool(true); throw new Error("el evaluador no conoce " + e.n); }
       case "con": return aridadCon(e.n) === 0 ? con(e.n) : { t: "fn", n: e.n, con: true };
       case "neg": { const x = pon(e.e, env); return x.t === "num" && literal(e) ? { ...num(-x.v, x.ty), lit: x.lit && "-" + x.lit } : { t: "app", f: { t: "fn", n: "negate" }, a: [x] }; }
       case "op": return aplica(pon({ k: e.op[0] === ":" ? "con" : "var", n: e.op }, env), [pon(e.x, env), pon(e.y, env)]);
@@ -533,7 +534,7 @@ export function evalua(fuente, opciones = {}) {
     return r;
   }
   function reescribeDentro(n) {
-    if (n.t === "caf") { const g = n.g, ec = g.ecs[0], r = { tipo: "nombre", nombre: g.n, linea: ec.lin, texto: ec.texto, rhs: span(ec) }; cambia(n, pon(ec.e, local(ec.donde, null))); return r; }
+    if (n.t === "caf") { const g = n.g, ec = g.ecs[0], r = { tipo: "nombre", nombre: g.n, mia: g.mia, linea: ec.lin, texto: ec.texto, rhs: span(ec) }; cambia(n, pon(ec.e, local(ec.donde, null))); return r; }
     if (n.t === "if") { const si = d(n.c).n === "True"; cambia(n, si ? n.s : n.n); return { tipo: "si", si }; }
     if (n.t === "case") {
       for (const alt of n.alts) { const v = new Map(); if (encaja(alt.p, n.x, v) === true) { const env = local(alt.donde, { v, mas: n.env }); if (alt.ramas) throw new Error("guardas en un case"); cambia(n, pon(alt.e, env)); return { tipo: "caso", linea: alt.s0.lin, rhs: span(alt) }; } }

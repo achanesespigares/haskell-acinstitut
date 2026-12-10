@@ -1,0 +1,5 @@
+printf 'data Figura = Circulo Double | Rectangulo Double Double | Triangulo Double Double\n\narea :: Figura -> Double\narea (Circulo r)      = pi * r * r\narea (Rectangulo b h) = b * h\n\nmain :: IO ()\nmain = print (area (Triangulo 3 4))\n' > w.hs && ghc -v0 -Wall -fno-code w.hs 2>&1
+ghc -v0 -o w w.hs && (./w; echo "código $?") 2>&1
+printf ':info Bool\n' | ghci -v0 2>&1
+printf 'data Figura = Circulo Double | Rectangulo Double Double\n:type Circulo\n:type Rectangulo\n:type Rectangulo 10\n' | ghci -v0 2>&1
+printf 'from dataclasses import dataclass\nimport math\n\n@dataclass\nclass Circulo:\n    r: float\n\n@dataclass\nclass Rectangulo:\n    b: float\n    h: float\n\nFigura = Circulo | Rectangulo\n\ndef area(f: Figura) -> float:\n    match f:\n        case Circulo(r):\n            return math.pi * r * r\n        case Rectangulo(b, h):\n            return b * h\n\nprint(area(Rectangulo(3, 4)))\nprint(area("hola"))\nprint(Rectangulo(2, 3) == Rectangulo(2, 3))\n' > t.py && python3 t.py

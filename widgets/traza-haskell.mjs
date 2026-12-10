@@ -358,7 +358,7 @@ function dibuja(el, C, D) {
         const una = !/\n/.test(r.texto);
         return (r.linea && a && D.codigo.includes(r.texto) ? "Línea " + r.linea + ": s" : "S") + "e usa la ecuación " + (una ? cod(r.texto) : "de " + cod(r.nombre)) + (D.codigo.includes(r.texto) ? "" : ", de la biblioteca") + (con.length ? ", con " + lista(con) : "") + "." + aviso() + sigue(p);
       }
-      case "nombre": return "Línea " + r.linea + ": " + cod(r.texto.replace(/\s+/g, " ")) + ". Se cambia el nombre por lo que es." + aviso() + sigue(p);
+      case "nombre": return (D.codigo.includes(r.texto) ? "Línea " + r.linea + ": " + cod(r.texto.replace(/\s+/g, " ")) + "." : cod(r.texto.replace(/\s+/g, " ")) + ", de la biblioteca.") + " Se cambia el nombre por lo que es." + aviso() + sigue(p);
       case "cuenta": {
         const n = p.marcas.filter(m => m[0] === "nuevo").length;
         if (r.nombre === "seq") return "El primer dato de " + cod("seq") + " ya está calculado, que es lo que " + cod("seq") + " exige. Se sigue con el segundo." + sigue(p);

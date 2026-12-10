@@ -32,6 +32,9 @@ project:
         - file: capitulos/08-plegar.md
         - file: capitulos/09-a-medias.md
         - file: capitulos/10-demostrar.md
+    - title: Parte III · Dar forma a los datos
+      children:
+        - file: capitulos/11-data.md
 site:
   template: book-theme
   # Vuelta al hub (regla hub ↔ satélites de antonychanes.com), como en los otros libros de la colección.

@@ -1,0 +1,48 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+programa.hs:4:8: error: [GHC-39999]
+    • No instance for ‘Show Figura’ arising from a use of ‘print’
+    • In the expression: print (Circulo 1)
+      In an equation for ‘main’: main = print (Circulo 1)
+  |
+4 | main = print (Circulo 1)
+  |        ^^^^^
+
+(no compila)
+$ printf 'data Figura = Circulo Double | Rectangulo Double Double | Triangulo Double Double\n\narea :: Figura -> Double\narea (Circulo r)      = pi * r * r\narea (Rectangulo b h) = b * h\n\nmain :: IO ()\nmain = print (area (Triangulo 3 4))\n' > w.hs && ghc -v0 -Wall -fno-code w.hs 2>&1
+w.hs:4:1: warning: [GHC-62161] [-Wincomplete-patterns]
+    Pattern match(es) are non-exhaustive
+    In an equation for ‘area’:
+        Patterns of type ‘Figura’ not matched: Triangulo _ _
+  |
+4 | area (Circulo r)      = pi * r * r
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...
+
+$ ghc -v0 -o w w.hs && (./w; echo "código $?") 2>&1
+w: Uncaught exception ghc-internal:GHC.Internal.Control.Exception.Base.PatternMatchFail:
+
+w.hs:(4,1)-(5,29): Non-exhaustive patterns in function area
+
+
+HasCallStack backtrace:
+  throw, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:434:30 in ghc-internal:GHC.Internal.Control.Exception.Base
+
+código 1
+$ printf ':info Bool\n' | ghci -v0 2>&1
+type Bool :: *
+data Bool = False | True
+  	-- Defined in ‘GHC.Internal.Types’
+instance Eq Bool -- Defined in ‘GHC.Internal.Classes’
+instance Ord Bool -- Defined in ‘GHC.Internal.Classes’
+instance Enum Bool -- Defined in ‘GHC.Internal.Enum’
+instance Show Bool -- Defined in ‘GHC.Internal.Show’
+instance Read Bool -- Defined in ‘GHC.Internal.Read’
+instance Bounded Bool -- Defined in ‘GHC.Internal.Enum’
+$ printf 'data Figura = Circulo Double | Rectangulo Double Double\n:type Circulo\n:type Rectangulo\n:type Rectangulo 10\n' | ghci -v0 2>&1
+Circulo :: Double -> Figura
+Rectangulo :: Double -> Double -> Figura
+Rectangulo 10 :: Double -> Figura
+$ printf 'from dataclasses import dataclass\nimport math\n\n@dataclass\nclass Circulo:\n    r: float\n\n@dataclass\nclass Rectangulo:\n    b: float\n    h: float\n\nFigura = Circulo | Rectangulo\n\ndef area(f: Figura) -> float:\n    match f:\n        case Circulo(r):\n            return math.pi * r * r\n        case Rectangulo(b, h):\n            return b * h\n\nprint(area(Rectangulo(3, 4)))\nprint(area("hola"))\nprint(Rectangulo(2, 3) == Rectangulo(2, 3))\n' > t.py && python3 t.py
+12
+None
+True
