@@ -1,0 +1,12 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+6
+(código de salida 0)
+$ ghc -v0 -rtsopts -fforce-recomp programa.hs && (timeout 60 ./programa no-acaba +RTS -K50m; echo "código $?")
+código 2
+programa: Stack space overflow: current size 33600 bytes.
+programa: Use `+RTS -Ksize -RTS' to increase it.
+$ printf 'def suma(n):\n    return 0 if n == 0 else n + suma(n - 1)\ntry:\n    print(suma(1000))\nexcept RecursionError as e:\n    print("RecursionError")\n' > t.py && python3 t.py
+RecursionError

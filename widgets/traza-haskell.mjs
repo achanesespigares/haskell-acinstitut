@@ -2,6 +2,7 @@
 // Dos vistas de lo mismo. La pizarra: la expresión, que se va cambiando por otra igual hasta que no
 // queda nada que cambiar. La memoria: qué se ha calculado de cada nombre y qué sigue pendiente.
 // Si el programa no compila, enseña lo que ha visto GHC sobre la línea en la que lo ha visto.
+// Si la traza trae un árbol (D.arbol), dibuja las llamadas a una función, según se van haciendo.
 // Si la traza cuenta las preguntas (regla.dec), enseña las ecuaciones o guardas que se van probando.
 // Y si la traza trae tipos (D.tipos), enseña cómo se juntan los tipos de los trozos de una definición.
 // Todo sale de datos/trazas/NOMBRE.json, que escribe herramientas/trazar.py (y que comprueba contra
@@ -67,6 +68,15 @@ pre.th-codigo{ font:400 14px/1.85 var(--mono); background:var(--fondo); color:va
 .th-dec .p small{ font:400 13px/1.3 var(--texto); color:var(--sub); }
 .th-dec .p small code{ font:500 13px/1 var(--mono); }
 .th-dec .nada{ color:#5E5E5E; font-style:italic; }
+.th-arb{ padding:12px; overflow-x:auto; }
+.th-arb svg{ display:block; width:100%; height:auto; margin:0 auto; }
+.th-arb .rama{ stroke:var(--filete); stroke-width:2; fill:none; }
+.th-arb rect{ fill:#fff; stroke:var(--filete); stroke-width:2; stroke-dasharray:5 4; }
+.th-arb .ok rect{ fill:var(--sisuave); stroke:var(--si); stroke-dasharray:none; }
+.th-arb .otra rect{ stroke:var(--acento); stroke-width:3; }
+.th-arb text{ font:600 15px var(--mono); fill:var(--tinta); text-anchor:middle; }
+.th-arb .val{ font-weight:700; fill:var(--si); }
+.th-arb .nueva rect{ stroke-width:4; }
 .th-mem{ padding:12px; display:flex; flex-direction:column; gap:10px; }
 .th-nom{ display:grid; grid-template-columns:minmax(64px,max-content) minmax(0,1fr); gap:6px 14px; align-items:center; }
 .th-nom > b{ font:700 14px/1.2 var(--mono); }
@@ -97,6 +107,7 @@ const PLANTILLA = `
 <p class="th-idea"></p>
 <div class="th-caja"><div class="th-barra vino"><span>Programa</span><span class="th-donde"></span></div><pre class="th-codigo"></pre></div>
 <div class="th-caja c-piz"><div class="th-barra"><span class="th-piz-tit">Pizarra</span><span class="th-piz-nota"></span></div><div class="th-piz"></div></div>
+<div class="th-caja c-arb"><div class="th-barra"><span class="th-arb-tit">Llamadas</span><span>borde granate: ya se había hecho</span></div><div class="th-arb"></div></div>
 <div class="th-caja c-dec"><div class="th-barra"><span>Preguntas</span><span>de arriba abajo, hasta el primer sí</span></div><div class="th-dec"></div></div>
 <div class="th-caja c-mem"><div class="th-barra"><span>Memoria</span><span>lo calculado y lo pendiente</span></div><div class="th-mem"></div></div>
 <p class="th-narr" aria-live="polite"></p>
@@ -165,6 +176,8 @@ function dibuja(el, C, D) {
   // las preguntas: la caja guarda siempre el mismo alto, el de la lista más larga
   const largas = pasos.map(p => p.regla.dec ? p.regla.dec.filas.length : 0), hayDec = Math.max(0, ...largas) > 0;
   q(".c-dec").hidden = !hayDec; q(".th-dec").style.minHeight = 52 + Math.max(0, ...largas) * 29 + "px";
+  q(".c-arb").hidden = !D.arbol;
+  if (D.arbol) q(".th-arb-tit").textContent = "Llamadas a " + D.arbol[0].txt.split(" ")[0];
   q(".c-piz").hidden = !compila && !T; q(".c-mem").hidden = !hayMem;
   let k = 0, timer = null;
 
@@ -200,7 +213,7 @@ function dibuja(el, C, D) {
       const p = pasos[i]; if (p.s !== s) continue;
       if (filas.length && filas[filas.length - 1].expr === p.expr) filas[filas.length - 1] = p; else filas.push(p);
     }
-    const ult = filas.length - 1, corta = filas.length > 9;
+    const ult = filas.length - 1, corta = filas.length > 9 && !C.entera;
     const acabado = k >= pasos.length || pasos[n].escribe !== undefined;
     q(".th-piz").innerHTML = filas.map((p, i) => {
       if (corta && i > 0 && i < ult - 6) return i === 1 ? '<div class="puntos">⋮</div>' : "";
@@ -209,6 +222,24 @@ function dibuja(el, C, D) {
         tinta(p.expr, ya ? (acabado ? [] : p.marcas) : p.marcas.filter(m => m[0] === "toca")) + "</span></div>";
     }).join("");
     q(".th-piz-nota").textContent = acabado ? "no queda nada que calcular" : pasos[n].marcas.some(m => m[0] === "comp") ? "punteado: un solo cálculo, en varios sitios" : "";
+  }
+
+  // ── el árbol de llamadas ──
+  const arbol = (() => {
+    if (!D.arbol) return null;
+    const A = D.arbol.map((x, i) => ({ ...x, i, nace: i ? x.nace : 0 })), hijas = i => A.filter(x => x.madre === i).sort((a, b) => a.orden - b.orden);
+    const ancho = Math.max(...A.map(x => x.txt.length)) * 9.2 + 18, paso = ancho + 12; let hoja = 0, hondo = 0;
+    (function coloca(x, y) { x.y = y; hondo = Math.max(hondo, y); const h = hijas(x.i); h.forEach(c => coloca(c, y + 1)); x.x = h.length ? (h[0].x + h[h.length - 1].x) / 2 : hoja++; })(A.find(x => x.madre === null), 0);
+    A.forEach(x => { x.otra = A.some(z => z.txt === x.txt && z.nace < x.nace); });
+    return { A, ancho, paso, W: hoja * paso + 4, H: hondo * 78 + 56 };
+  })();
+  function pintaArbol() {
+    const { A, ancho, paso, W, H } = arbol, n = Math.min(k, pasos.length - 1);
+    const cx = x => x.x * paso + paso / 2 + 2, cy = x => x.y * 78 + 4, hay = A.filter(x => x.nace <= n);
+    q(".th-arb").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" style="max-width:' + Math.round(W * 1.1) + 'px" role="img" aria-label="' + esc(hay.map(x => x.txt + (x.vale <= n ? " = " + x.v : "")).join(", ")) + '">' +
+      hay.filter(x => x.madre !== null).map(x => '<path class="rama" d="M' + cx(A[x.madre]) + " " + (cy(A[x.madre]) + 48) + "L" + cx(x) + " " + cy(x) + '"/>').join("") +
+      hay.map(x => '<g class="' + (x.vale <= n ? "ok " : "") + (x.otra ? "otra " : "") + (k < pasos.length && x.nace === n ? "nueva" : "") + '"><rect x="' + (cx(x) - ancho / 2) + '" y="' + cy(x) + '" width="' + ancho + '" height="48" rx="8"/><text x="' + cx(x) + '" y="' + (cy(x) + (x.vale <= n ? 20 : 29)) + '">' + esc(x.txt) + "</text>" +
+        (x.vale <= n ? '<text class="val" x="' + cx(x) + '" y="' + (cy(x) + 40) + '">' + esc(x.v) + "</text>" : "") + "</g>").join("") + "</svg>";
   }
 
   // ── las preguntas ──
@@ -349,7 +380,7 @@ function dibuja(el, C, D) {
       const fin = k === pasos.length, r = fin ? {} : pasos[k].regla;
       pintaCodigo(r.linea && D.codigo.includes(r.texto || "\u0000") ? r.linea : !fin && (k === 0 || r.tipo === "empieza" || r.tipo === "escribe") ? donde(pasos[k]) : null);
       q(".th-donde").textContent = fin ? (D.fallo ? "se ha parado" : "ha terminado") : "";
-      pintaPizarra(); if (hayDec) pintaPreguntas(); if (hayMem) pintaMemoria();
+      pintaPizarra(); if (arbol) pintaArbol(); if (hayDec) pintaPreguntas(); if (hayMem) pintaMemoria();
     }
     pintaTerminal();
     q(".th-narr").innerHTML = narra() + (notas[k + 1] ? " " + notas[k + 1] : "");

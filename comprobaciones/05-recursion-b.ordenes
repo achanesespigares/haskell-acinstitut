@@ -1,0 +1,2 @@
+ghc -v0 -rtsopts -fforce-recomp programa.hs && (timeout 60 ./programa no-acaba +RTS -K50m; echo "código $?")
+printf 'def suma(n):\n    return 0 if n == 0 else n + suma(n - 1)\ntry:\n    print(suma(1000))\nexcept RecursionError as e:\n    print("RecursionError")\n' > t.py && python3 t.py

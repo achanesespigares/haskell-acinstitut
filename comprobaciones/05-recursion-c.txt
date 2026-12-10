@@ -1,0 +1,13 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+programa.hs:3:1: warning: [GHC-53633] [-Woverlapping-patterns]
+    Pattern match is redundant
+    In an equation for ‘suma’: suma 0 = ...
+  |
+3 | suma 0 = 0
+  | ^^^^^^^^^^
+
+[2 of 2] Linking programa
+$ ./programa
+hola
+(código de salida 0)

@@ -411,7 +411,7 @@ export function evalua(fuente, opciones = {}) {
       case "con": return aridadCon(e.n) === 0 ? con(e.n) : { t: "fn", n: e.n, con: true };
       case "neg": { const x = pon(e.e, env); return x.t === "num" && literal(e) ? { ...num(-x.v, x.ty), lit: x.lit && "-" + x.lit } : { t: "app", f: { t: "fn", n: "negate" }, a: [x] }; }
       case "op": return aplica(pon({ k: e.op[0] === ":" ? "con" : "var", n: e.op }, env), [pon(e.x, env), pon(e.y, env)]);
-      case "app": return aplica(pon(e.f, env), e.a.map(x => pon(x, env)));
+      case "app": { const x = aplica(pon(e.f, env), e.a.map(x => pon(x, env))); if (x.t === "app" && madre !== null) Object.assign(x, { madre, orden: turno++ }); return x; }
       case "tupla": return con("(" + ",".repeat(e.xs.length - 1) + ")", e.xs.map(x => pon(x, env)));
       case "lista": return e.xs.reduceRight((r, x) => con(":", [pon(x, env), r]), con("[]"));
       case "rango": if (e.sig) throw new Error("el evaluador aún no sabe de [a, b ..]"); return e.hasta ? { t: "app", f: { t: "fn", n: "enumFromTo" }, a: [pon(e.de_, env), pon(e.hasta, env)] } : { t: "app", f: { t: "fn", n: "enumFrom" }, a: [pon(e.de_, env)] };
@@ -458,6 +458,7 @@ export function evalua(fuente, opciones = {}) {
   // la siguiente reescritura que hace falta para calcular n por fuera; null si ya lo está
   // (si para calcular n hace falta la propia n, el cálculo se muerde la cola: GHC lo llama <<loop>>)
   const enCurso = new Set();
+  const llamadas = []; let madre = null, turno = 0;       // (con {"arbol":"f"}) las llamadas a f, y desde cuál se ha hecho cada una
   let decidiendo = null;                  // (con {"decide":true}) la expresión por la que se están haciendo preguntas
   function pide(n) {
     n = d(n);
@@ -543,8 +544,11 @@ export function evalua(fuente, opciones = {}) {
       if (ec.ramas) { v = n.gu.v; env = n.gu.env; e = ec.ramas[n.gu.ramas.findIndex(r => d(r.g).n === "True")]; }
       else { ec.ps.forEach((p, i) => encaja(p, n.a[i], v)); env = local(ec.donde, { v, mas: f.g.env }); }
       const r = { tipo: "ecuacion", nombre: f.n, mia: f.g.mia, linea: ec.lin, linfin: ec.linfin, texto: ec.texto, lig: ligaduras(v), rhs: span(ec.ramas ? e.e : ec) };
+      if (ec.ramas && e.lin) r.linea = e.lin;
       if (decide(f)) { r.dec = preguntas(n, f, ec.ramas ? ec.ramas.indexOf(e) : 0); r.linea = r.dec.linea; }
-      cambia(n, pon(e.e, env)); return r;
+      if (opciones.arbol === f.n) { madre = llamadas.length; llamadas.push({ nodo: n, madre: n.madre ?? null, orden: n.orden ?? 0, txt: escribe(n).txt }); }
+      const por = pon(e.e, env); madre = null;
+      cambia(n, por); return r;
     }
     const antes = escribe(n).txt, res = PRIM[f.n].f(...n.a.map(d), f.tipo);
     cambia(n, res); return { tipo: "cuenta", nombre: f.n, antes, despues: escribe(n).txt };
@@ -667,7 +671,7 @@ export function evalua(fuente, opciones = {}) {
     const mem = memoria(), antes = pasos[pasos.length - 1];
     // una cuenta de la biblioteca que no se ve escrita en ningún sitio (la guarda de take, p. ej.) no es un paso
     if (antes && antes.s === sent && antes.expr === txt && !regla.mia && ["cuenta", "ecuacion"].includes(regla.tipo) && JSON.stringify(antes.mem) === JSON.stringify(mem)) { antes.marcas = antes.marcas.filter(m => m[0] === "nuevo").concat(marcas.filter(m => m[0] !== "nuevo")); return; }
-    pasos.push({ s: sent, expr: txt, marcas, regla, mem });
+    pasos.push({ s: sent, expr: txt, marcas, regla, mem, ...(opciones.arbol ? { ar: llamadas.map(c => (hecho(c.nodo) ? escribe(c.nodo, true).txt : null)) } : {}) });
   }
   function ejecuta(a) {
     let n = a;
@@ -696,6 +700,8 @@ export function evalua(fuente, opciones = {}) {
       let regla; try { regla = reescribe(q); } catch (e) { if (!(e instanceof FalloHaskell)) throw e; pasos.push({ ...pasos[pasos.length - 1], regla: { tipo: "falla", texto: e.message, dec: pasos[pasos.length - 1].regla.dec }, marcas: pasos[pasos.length - 1].marcas }); throw e; }
       const hecho_ = q;
       try { q = falta(); } catch (e) { if (!(e instanceof FalloHaskell)) throw e; anota(n, regla, hecho_, null); pasos.push({ ...pasos[pasos.length - 1], regla: { tipo: "falla", texto: e.message } }); throw e; }
+      // (con {"calla":["-"]}) las restas de dos números ya sabidos no se cuentan: salen hechas en el paso anterior
+      while (q && (opciones.calla || []).includes(d(q.f || q).n) && q.a.length === 2 && q.a.every(x => d(x).t === "num")) { reescribe(q); q = falta(); }
       anota(n, regla, hecho_, q);
     }
     const x = d(n);
@@ -711,5 +717,11 @@ export function evalua(fuente, opciones = {}) {
   let fallo = null;
   const g = G.get("main"); if (!g) throw new Error("no hay main");
   try { ejecuta(pon(g.ecs[0].e, local(g.ecs[0].donde, null))); } catch (e) { if (!(e instanceof FalloHaskell)) throw e; fallo = e.message; }
-  return { pasos, salida, fallo };
+  // el árbol de llamadas: en qué paso aparece cada una, y en cuál se sabe cuánto vale
+  const arbol = opciones.arbol ? llamadas.map((c, i) => {
+    const vale = pasos.findIndex(p => p.ar && p.ar[i]);
+    return { madre: c.madre, orden: c.orden, txt: c.txt, nace: pasos.findIndex(p => p.ar && p.ar.length > i), ...(vale >= 0 ? { vale, v: pasos[vale].ar[i] } : {}) };
+  }) : undefined;
+  pasos.forEach(p => delete p.ar);
+  return { pasos, salida, fallo, arbol };
 }
