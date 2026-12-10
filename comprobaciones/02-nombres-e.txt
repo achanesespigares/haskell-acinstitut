@@ -1,0 +1,8 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+programa.hs:1:14: error: [GHC-88464] Variable not in scope: iva
+  |
+1 | main = print iva
+  |              ^^^
+
+(no compila)

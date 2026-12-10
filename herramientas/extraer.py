@@ -23,6 +23,11 @@ BLOQUE = re.compile(r"^(`{3,})\s*(haskell|\{anywidget\}\s*\S*traza-haskell\.mjs)
 EXTENSION = {"haskell": ".hs"}
 
 
+def directiva(datos):
+    """Lo que el visualizador le pide al evaluador («"evaluador":{"nombres":true}»), como primera línea."""
+    return "-- visualizador: " + json.dumps(datos["evaluador"]) + "\n" if "evaluador" in datos else ""
+
+
 def bloques(texto):
     """Los bloques de código del capítulo, en orden: (clase, contenido)."""
     lineas, i, out = texto.split("\n"), 0, []
@@ -55,7 +60,7 @@ def main(archivos):
             if previo is None:
                 sys.exit(f"{ruta}: el visualizador {datos['archivo']} no tiene un programa encima")
             nombre = pathlib.Path(datos["archivo"]).stem
-            (destino / f"{nombre}{EXTENSION[lengua]}").write_text(previo.rstrip("\n") + "\n", encoding="utf-8")
+            (destino / f"{nombre}{EXTENSION[lengua]}").write_text(directiva(datos) + previo.rstrip("\n") + "\n", encoding="utf-8")
             escritos.append(nombre)
             previo = None
     print("Programas:", ", ".join(escritos) if escritos else "ninguno")

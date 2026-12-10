@@ -154,12 +154,12 @@ unidades = 3
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/01-ghci-3.json","config":{"etiqueta":"orden","idea":"Cada nombre tiene una casilla en la memoria. Mira cuándo se llena cada una.","titulo":"La hoja de cálculo"}}
+{"archivo":"datos/trazas/01-ghci-3.json","config":{"etiqueta":"orden","idea":"Cada nombre tiene una casilla en la memoria. Mira cuándo se llena la de total.","titulo":"La hoja de cálculo"}}
 ```
 
 Funciona. Una lista de igualdades no se lee de arriba abajo: es verdad entera. Cuando a Haskell le hace falta el precio, busca qué es el precio, esté donde esté.
 
-Mira también la memoria. Al principio, las tres casillas están **pendientes**. Cada una se llena cuando alguien pregunta por ella, y ni un momento antes.
+Mira también la memoria. `precio` y `unidades` ya son números: ahí no hay nada que calcular. `total`, en cambio, empieza **pendiente**. Haskell sabe cómo calcularlo, pero espera a que alguien pregunte.
 
 ### 4 · Un programa que se ejecuta solo
 

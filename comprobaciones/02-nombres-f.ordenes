@@ -1,0 +1,3 @@
+printf '2 ^ 100\n2 ^ 100 :: Int\n' | ghci -v0
+printf 'c = 0\ndef s():\n    global c\n    c = c + 1\n    return c\nprint(s() + s())\nc = 0\nprint(2 * s())\nx = 5\nx = x + 1\nprint(x)\n' > s.py && python3 s.py
+printf 'f :: Int -> Int\nf n = f (n + 1)\nmain = print (f 0)\n' > inf.hs && ghc -v0 inf.hs && timeout 3 ./inf; echo "código $?"

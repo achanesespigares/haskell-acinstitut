@@ -45,6 +45,7 @@ pre.th-codigo{ font:400 14px/1.85 var(--mono); background:var(--fondo); color:va
 .th-mem{ padding:12px; display:flex; flex-direction:column; gap:10px; }
 .th-nom{ display:grid; grid-template-columns:minmax(64px,max-content) minmax(0,1fr); gap:6px 14px; align-items:center; }
 .th-nom > b{ font:700 14px/1.2 var(--mono); }
+.th-nom small{ display:block; font:400 12px/1.4 var(--texto); color:#5E5E5E; }
 .th-cel{ display:flex; flex-wrap:wrap; gap:6px; align-items:stretch; }
 .th-v{ min-width:54px; min-height:42px; padding:5px 12px; border-radius:6px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
   font:700 16px/1.2 var(--mono); background:var(--sisuave); border:2px solid var(--si); color:#1E4033; overflow-wrap:anywhere; }
@@ -182,6 +183,7 @@ function dibuja(el, C, D) {
   // ── la memoria ──
   const casilla = (r, antes) => {
     const nueva = antes !== undefined && JSON.stringify(antes) !== JSON.stringify(r) && !r.p;
+    if (r.r !== undefined) return '<span class="th-v fin">↺ vuelve a ' + esc(r.r) + "</span>";
     if (r.p) return '<span class="th-v p"><i>pendiente</i>' + esc(r.txt) + "</span>";
     if (r.l) return r.l.map((x, i) => casilla(x, antes ? (antes.l || [])[i] || { p: 1 } : undefined)).join("") + (r.cola ? casilla(r.cola) : '<span class="th-v fin">fin</span>');
     if (r.a) return '<span class="th-v par">' + (r.c ? esc(r.c) : "") + r.a.map((x, i) => casilla(x, antes && antes.a ? antes.a[i] : antes ? { p: 1 } : undefined)).join("") + "</span>";
@@ -191,7 +193,7 @@ function dibuja(el, C, D) {
     const n = Math.min(k, pasos.length - 1), a = n ? pasos[n - 1] : null;
     q(".th-mem").innerHTML = pasos[n].mem.map(r => {
       const w = a && a.mem.find(x => x.nombre === r.nombre);
-      return '<div class="th-nom"><b>' + esc(r.nombre) + '</b><div class="th-cel">' + casilla(r, k >= pasos.length ? undefined : w || undefined) + "</div></div>";
+      return '<div class="th-nom"><b>' + esc(r.nombre) + (r.de ? "<small>dentro de " + esc(r.de) + "</small>" : "") + '</b><div class="th-cel">' + casilla(r, k >= pasos.length ? undefined : w || undefined) + "</div></div>";
     }).join("") || '<span style="color:#5E5E5E;font-style:italic">Todavía no hay ningún nombre.</span>';
   }
 
@@ -236,24 +238,25 @@ function dibuja(el, C, D) {
         const m = p.expr.match(/^(print|putStrLn|putStr) (.*)$/s);
         const que = m ? (m[1] === "print" ? "pide escribir cuánto vale " + cod(m[2].replace(/^\((.*)\)$/, "$1")) : "pide escribir un texto") + "." : "empieza por " + cod(p.expr) + ".";
         const t = trozo(p, "toca");
-        return (p.s === 0 ? "El programa empieza por " + cod("main") + ", que " : "Ahora, " + cod("main") + " ") + que + (!t ? (m && m[1] !== "print" && !sigue(p) ? " El texto ya está: no hay nada que calcular." : sigue(p)) : m && m[2].replace(/^\((.*)\)$/, "$1") === t ? "" : sigue(p));
+        return (p.s === 0 ? "El programa empieza por " + cod("main") + ", que " : "Ahora, " + cod("main") + " ") + que + (a && pasos[k + 1] && pasos[k + 1].regla.tipo === "sabido" ? "" : !t ? (m && m[1] !== "print" && !sigue(p) ? " El texto ya está: no hay nada que calcular." : sigue(p)) : m && m[2].replace(/^\((.*)\)$/, "$1") === t ? "" : sigue(p));
       }
       case "ecuacion": {
         const con = r.lig.filter(x => x.texto !== x.nombre).map(x => cod(x.nombre) + " = " + cod(x.texto));
         const una = !/\n/.test(r.texto);
         return (r.linea && a && D.codigo.includes(r.texto) ? "Línea " + r.linea + ": s" : "S") + "e usa la ecuación " + (una ? cod(r.texto) : "de " + cod(r.nombre)) + (D.codigo.includes(r.texto) ? "" : ", de la biblioteca") + (con.length ? ", con " + lista(con) : "") + "." + aviso() + sigue(p);
       }
-      case "nombre": return "Línea " + r.linea + ": " + cod(r.texto.replace(/\s+/g, " ")) + ". Se cambia el nombre por lo que vale." + aviso() + sigue(p);
+      case "nombre": return "Línea " + r.linea + ": " + cod(r.texto.replace(/\s+/g, " ")) + ". Se cambia el nombre por lo que es." + aviso() + sigue(p);
       case "cuenta": {
         const n = p.marcas.filter(m => m[0] === "nuevo").length;
         if (r.nombre === "enumFrom" || r.nombre === "enumFromTo") return cod(r.antes) + " entrega su primer elemento y deja el resto <b>pendiente</b>: " + cod(r.despues) + "." + sigue(p);
         return cod(r.antes) + " es " + cod(r.despues) + "." + (n > 1 ? " Se calcula <b>una sola vez</b>, y cambia en los " + (n === 2 ? "dos" : n) + " sitios a la vez." : "") + sigue(p);
       }
+      case "sabido": return lista(r.nombres.map(x => cod(x.nombre) + " ya se sabe: es " + cod(x.vale))) + ". No hay que volver a calcular" + (r.nombres.length > 1 ? "los" : "lo") + "." + sigue(p);
       case "si": return "La condición es " + cod(r.si ? "True" : "False") + ": queda lo que va detrás de " + cod(r.si ? "then" : "else") + "." + sigue(p);
       case "caso": return "Línea " + r.linea + ": este es el caso que encaja." + sigue(p);
       case "lambda": if (r.sec) return cod(r.antes) + " quiere decir " + cod(r.despues) + "." + aviso() + sigue(p); return "Se aplica la función" + (r.lig.length ? ", con " + lista(r.lig.map(x => cod(x.nombre) + " = " + cod(x.texto))) : "") + "." + aviso() + sigue(p);
       case "escribe": return (a && a.s === p.s && a.regla.tipo === "empieza" ? "" : "Ya no queda nada que calcular. ") + "Escribe " + cod(r.texto.replace(/\n$/, "")) + " en la terminal.";
-      case "falla": return cod(trozo(a || p, "toca") || p.expr) + " no se puede calcular. El programa se para aquí, y el motivo sale en la terminal: " + cod(r.texto) + ".";
+      case "falla": if (r.texto === "<<loop>>") { const b = a && a.regla.tipo === "nombre" ? cod(a.regla.nombre) : "ese nombre"; return "Para saber cuánto vale " + b + " hace falta saber cuánto vale… " + b + ". El cálculo <b>se muerde la cola</b>: el programa se da cuenta, se para y escribe " + cod(r.texto) + "."; } return cod(trozo(a || p, "toca") || p.expr) + " no se puede calcular. El programa se para aquí, y el motivo sale en la terminal: " + cod(r.texto) + ".";
     }
     return "";
   }

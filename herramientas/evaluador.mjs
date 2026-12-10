@@ -410,10 +410,11 @@ export function evalua(fuente, opciones = {}) {
     throw new Error("el evaluador aún no sabe de " + e.k);
   }
   function aplica(f, a) { if (f.t === "fn" && f.con && aridadCon(f.n) === a.length) return con(f.n, a); return { t: "app", f, a }; }
-  function local(decls, env, guarda = false) {
+  const recientes = [], locales = [];
+  function local(decls, env, guarda = !!opciones.nombres) {
     const v = new Map(), e2 = { v, mas: env };
     for (const x of decls) if (x.d === "fun") v.set(x.n, x.ecs[0].ps.length ? { t: "fn", n: x.n, g: { n: x.n, ecs: x.ecs, ar: x.ecs[0].ps.length, mia: true, env: e2 } } : { t: "ind", to: null, nombre: x.n, guarda });
-    for (const x of decls) if (x.d === "fun" && !x.ecs[0].ps.length) { if (x.ecs[0].ramas) throw new Error("guardas en un nombre local"); v.get(x.n).to = pon(x.ecs[0].e, local(x.ecs[0].donde, e2)); }
+    for (const x of decls) if (x.d === "fun" && !x.ecs[0].ps.length) { if (x.ecs[0].ramas) throw new Error("guardas en un nombre local"); v.get(x.n).to = pon(x.ecs[0].e, local(x.ecs[0].donde, e2)); if (guarda) recientes.push({ nombre: x.n, nodo: v.get(x.n) }); }
     return e2;
   }
 
@@ -439,19 +440,26 @@ export function evalua(fuente, opciones = {}) {
     return false;
   }
   // la siguiente reescritura que hace falta para calcular n por fuera; null si ya lo está
+  // (si para calcular n hace falta la propia n, el cálculo se muerde la cola: GHC lo llama <<loop>>)
+  const enCurso = new Set();
   function pide(n) {
     n = d(n);
     if (hecho(n)) return null;
+    if (enCurso.has(n)) throw new FalloHaskell("<<loop>>");
+    enCurso.add(n);
+    try { return pideDentro(n); } finally { enCurso.delete(n); }
+  }
+  function pideDentro(n) {
     if (n.t === "caf") return n;
     if (n.t === "if") return pide(n.c) || n;
     if (n.t === "case") { for (const alt of n.alts) { const r = encaja(alt.p, n.x, new Map()); if (r.falta) return pide(r.falta); if (r) return n; } return n; }
     if (n.t === "guarda") { for (const r of n.ramas) { if (r.no) continue; const q = pide(r.g); if (q) return q; if (d(r.g).n === "False") { r.no = true; continue; } return n; } return n; }
     // app
     const f = d(n.f);
-    if (f.t === "app" && hecho(f)) { n.a = [...f.a, ...n.a]; n.f = f.f; return pide(n); }
+    if (f.t === "app" && hecho(f)) { n.a = [...f.a, ...n.a]; n.f = f.f; return hecho(n) ? null : pideDentro(n); }
     if (f.t !== "fn" && f.t !== "lam") return pide(f);
     const ar = aridad(f);
-    if (n.a.length > ar) { n.f = { t: "app", f, a: n.a.slice(0, ar) }; n.a = n.a.slice(ar); return pide(n); }
+    if (n.a.length > ar) { n.f = { t: "app", f, a: n.a.slice(0, ar) }; n.a = n.a.slice(ar); return pideDentro(n); }
     if (f.con) { Object.assign(n, { t: "con", n: f.n }); return null; }
     if (f.t === "lam") { const v = new Map(); for (let i = 0; i < ar; i++) { const r = encaja(f.ps[i], n.a[i], v); if (r.falta) return pide(r.falta); } return n; }
     if (f.g) {
@@ -486,6 +494,14 @@ export function evalua(fuente, opciones = {}) {
   const cambia = (n, por) => { for (const k of Object.keys(n)) if (k !== "nombre" && k !== "guarda" && k !== "id") delete n[k]; n.t = "ind"; n.to = por; };
   // hace una reescritura y dice cuál ha sido
   function reescribe(n) {
+    const de = n.t === "app" && d(n.f).t === "fn" ? d(n.f).n : n.nombre;
+    recientes.length = 0;
+    const r = reescribeDentro(n);
+    // los nombres locales están en la memoria hasta que se calcula la expresión que los usa
+    recientes.splice(0).forEach(x => locales.push({ ...x, de, dueno: n }));
+    return r;
+  }
+  function reescribeDentro(n) {
     if (n.t === "caf") { const g = n.g, ec = g.ecs[0], r = { tipo: "nombre", nombre: g.n, linea: ec.lin, texto: ec.texto, rhs: span(ec) }; cambia(n, pon(ec.e, local(ec.donde, null))); return r; }
     if (n.t === "if") { const si = d(n.c).n === "True"; cambia(n, si ? n.s : n.n); return { tipo: "si", si }; }
     if (n.t === "case") {
@@ -511,16 +527,19 @@ export function evalua(fuente, opciones = {}) {
   // ── escribir la expresión, anotando dónde cae cada nodo
   const atomo = n => ["num", "chr", "str"].includes(n.t) || (n.t === "con" && !n.a.length);
   const simbolo = s => !/^[\p{L}_(\[]/u.test(s);
-  function escribe(raiz, sinNombre = false) {
-    let s = ""; const sitios = new Map();
+  // (con conNombres, lo que ya está calculado y tiene nombre se escribe por su nombre)
+  function escribe(raiz, sinNombre = false, conNombres = null) {
+    let s = ""; const sitios = new Map(), pila = new Set();
     const w = t => { s += t; };
     const ve = (n0, prec, primero) => {
       const de = s.length;
-      let n = n0, nombre = null;
-      while (n.t === "ind") { if (n.nombre && n.guarda) nombre = n.nombre; n = n.to; }
+      let n = n0, nombre = null, propio = null;
+      while (n.t === "ind") { if (n.nombre) propio = n.nombre; if (n.nombre && n.guarda) nombre = n.nombre; n = n.to; }
+      if (pila.has(n)) return w(propio || n.nombre || "…");      // lo que se contiene a sí mismo, por su nombre
       if (n.t === "caf") nombre = n.nombre;
-      if (nombre && !(primero && sinNombre) && !atomo(n)) w(nombre);
-      else cuerpo(n, prec);
+      if (conNombres && propio && hecho(n)) { conNombres.push([propio, de, de + propio.length, n]); w(propio); }
+      else if (nombre && !(primero && sinNombre) && !atomo(n)) w(nombre);
+      else { pila.add(n); cuerpo(n, prec); pila.delete(n); }
       const l = sitios.get(n) || []; l.push([de, s.length]); sitios.set(n, l);
       for (let m = n0; m.t === "ind"; m = m.to) { const q = sitios.get(m) || []; q.push([de, s.length]); sitios.set(m, q); }
     };
@@ -535,7 +554,7 @@ export function evalua(fuente, opciones = {}) {
         case "con": {
           if (esTupla(n.n)) { w("("); n.a.forEach((x, i) => { if (i) w(", "); ve(x, 0); }); return w(")"); }
           if (n.n === ":") {
-            const xs = []; let t = n; while (t.t === "con" && t.n === ":" && !(t !== n && false)) { xs.push(t.a[0]); t = d(t.a[1]); if (t.t === "ind") break; }
+            const xs = [], vistos = new Set(); let t = n; while (t.t === "con" && t.n === ":" && !vistos.has(t)) { vistos.add(t); xs.push(t.a[0]); t = d(t.a[1]); }
             if (t.t === "str" || (t.t === "con" && t.n === "[]" && xs.every(x => d(x).t === "chr"))) { if (xs.every(x => d(x).t === "chr")) return w('"' + xs.map(x => d(x).v).join("") + (t.t === "str" ? t.v : "") + '"'); }
             if (t.t === "con" && t.n === "[]") { w("["); xs.forEach((x, i) => { if (i) w(", "); ve(x, 0); }); return w("]"); }
             return par(prec > 5, () => { ve(n.a[0], 6); w(" : "); ve(n.a[1], 5); });
@@ -575,11 +594,13 @@ export function evalua(fuente, opciones = {}) {
   }
 
   // ── la memoria: qué hay calculado de cada nombre, y qué no
-  function retrato(n, hondura = 0) {
+  const literal = e => e && (e.k === "lit" || (e.k === "neg" && e.e.k === "lit"));
+  function retrato(n, hondura = 0, fila = "") {
     let x = n, quieto = n; while (x.t === "ind") x = x.to;
+    if (x.t === "caf" && literal(x.g.ecs[0].e)) return { v: escribe(pon(x.g.ecs[0].e, null)).txt };      // un 5 ya es un 5: no hay nada que calcular
     if (x.t === "caf") return { p: 1, txt: x.g.ecs[0].e ? x.g.ecs[0].texto.replace(/^[^=]*=\s*/, "") : "" };
     if (!hecho(x)) return { p: 1, txt: escribe(quieto, true).txt };
-    if (x.t === "con" && x.n === ":" && !x.texto) { const xs = []; let t = x; while (t.t === "con" && t.n === ":" && xs.length < 12) { xs.push(retrato(t.a[0], hondura + 1)); t = d(t.a[1]); } return { l: xs, cola: t.t === "con" && t.n === "[]" ? null : retrato(t, hondura + 1) }; }
+    if (x.t === "con" && x.n === ":" && !x.texto) { const xs = [], vistos = new Set(); let t = x; while (t.t === "con" && t.n === ":" && xs.length < 12 && !vistos.has(t)) { vistos.add(t); xs.push(retrato(t.a[0], hondura + 1)); t = d(t.a[1]); } if (vistos.has(t)) return { l: xs, cola: { r: fila } }; return { l: xs, cola: t.t === "con" && t.n === "[]" ? null : retrato(t, hondura + 1) }; }
     if (x.t === "con" && x.a.length && hondura < 4) return { c: esTupla(x.n) ? "" : x.n, a: x.a.map(y => retrato(y, hondura + 1)) };
     return { v: escribe(x, true).txt };
   }
@@ -587,7 +608,7 @@ export function evalua(fuente, opciones = {}) {
   // ───────────── ejecutar main ─────────────
   const pasos = []; let salida = "", sent = -1; const nombres = new Map();
   for (const x of ds) if (x.d === "fun" && x.ecs[0].ps.length === 0 && x.n !== "main") nombres.set(x.n, () => caf(G.get(x.n)));
-  const memoria = () => [...nombres].map(([n, f]) => ({ nombre: n, ...retrato(f()) }));
+  const memoria = () => [...nombres].map(([n, f]) => ({ nombre: n, ...retrato(f(), 0, n) })).concat(locales.filter(x => !hecho(x.dueno)).map(x => ({ nombre: x.nombre, de: x.de, ...retrato(x.nodo, 0, x.nombre) })));
   // deja constancia: cómo queda la expresión, qué ha cambiado y qué es lo siguiente que se va a mirar
   function anota(accion, regla, cambiado, sig) {
     if (pasos.length > limite) throw new Error("más de " + limite + " pasos");
@@ -611,7 +632,7 @@ export function evalua(fuente, opciones = {}) {
     if (x0.t === "do") {
       let env = x0.env;
       for (const st of x0.st) {
-        if (st.s === "let") { env = local(st.ds, env, true); for (const y of st.ds) if (y.d === "fun" && !y.ecs[0].ps.length) { const v = env.v.get(y.n); nombres.set(y.n, () => v); } continue; }
+        if (st.s === "let") { env = local(st.ds, env, true); recientes.length = 0; for (const y of st.ds) if (y.d === "fun" && !y.ecs[0].ps.length) { const v = env.v.get(y.n); nombres.set(y.n, () => v); } continue; }
         const r = ejecuta(pon(st.e, env));
         if (st.s === "<-") { const v = new Map(); encaja(st.p, r, v); env = { v, mas: env }; for (const [k, y] of v) nombres.set(k, () => y); }
       }
@@ -620,10 +641,16 @@ export function evalua(fuente, opciones = {}) {
     sent++;
     const falta = () => { const q = prepara(); if (q) return q; const x = d(n); if (x.t === "app") { const f = d(x.f); if (["print", "putStrLn", "putStr"].includes(f.n)) return pideTodo(x.a[0]); } return null; };
     let q = falta();
-    anota(n, { tipo: "empieza" }, null, q);
+    // lo que ya se calculó en una línea anterior de main: primero, por su nombre
+    const sabidos = [], txt = escribe(n, false, sabidos).txt;
+    if (sabidos.length && txt !== escribe(n).txt) {
+      pasos.push({ s: sent, expr: txt, marcas: sabidos.map(([, a, b]) => ["toca", a, b]), regla: { tipo: "empieza" }, mem: memoria() });
+      anota(n, { tipo: "sabido", nombres: [...new Map(sabidos.map(([k, , , x]) => [k, escribe(x, true).txt]))].map(([nombre, vale]) => ({ nombre, vale })) }, null, q);
+    } else anota(n, { tipo: "empieza" }, null, q);
     while (q) {
       let regla; try { regla = reescribe(q); } catch (e) { if (!(e instanceof FalloHaskell)) throw e; pasos.push({ ...pasos[pasos.length - 1], regla: { tipo: "falla", texto: e.message }, marcas: pasos[pasos.length - 1].marcas }); throw e; }
-      const hecho_ = q; q = falta();
+      const hecho_ = q;
+      try { q = falta(); } catch (e) { if (!(e instanceof FalloHaskell)) throw e; anota(n, regla, hecho_, null); pasos.push({ ...pasos[pasos.length - 1], regla: { tipo: "falla", texto: e.message } }); throw e; }
       anota(n, regla, hecho_, q);
     }
     const x = d(n);

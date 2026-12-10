@@ -13,6 +13,8 @@ Para cada programas/NN-nombre-k.hs:
      Si algo no coincide, se para: ninguna traza sale de un evaluador que no hace lo que GHC.
 
 Si el programa lleva una línea «-- visualizador: sin pasos», no se evalúa (solo se compila y se ejecuta).
+Con «-- visualizador: {"nombres":true}», los nombres de where y de let salen en la memoria. Esa línea la
+pone herramientas/extraer.py, a partir de la clave "evaluador" del visualizador, y no llega al lector.
 
 Uso:  python3 herramientas/trazar.py [programas/NOMBRE.hs ...]
 """
@@ -87,10 +89,11 @@ def ejecuta(entrada, programa="./programa"):
     return out
 
 
-def paradas(n):
+def paradas(n, acaba=True):
     """Dónde se va parando el depurador de GHCi: [(lin, col, lin, col), …]"""
     ordenes = ":step main\n" + ":step\n" * n
-    r = subprocess.run(["ghci", "-v1", "-ignore-dot-ghci", "programa.hs"], cwd=RUTA, input=ordenes, capture_output=True, text=True, env=ENTORNO, timeout=120)
+    # (con un cálculo que no acaba nunca, GHCi se queda esperando: se le corta y se mira hasta dónde ha llegado)
+    r = subprocess.run(["timeout", "25" if acaba else "5", "ghci", "-v1", "-ignore-dot-ghci", "programa.hs"], cwd=RUTA, input=ordenes, capture_output=True, text=True, env=ENTORNO, timeout=120)
     out = []
     for m in re.finditer(r"Stopped in [\w.']+, programa\.hs:(?:\((\d+),(\d+)\)-\((\d+),(\d+)\)|(\d+):(\d+)(?:-(\d+))?)", r.stdout):
         g = m.groups()
@@ -111,7 +114,7 @@ def evalua(ruta, opciones, ejecucion):
         sys.exit(f"{ruta.name}: el evaluador falla con {e['fallo']!r} y GHC da {real!r}")
     # 2 · las ecuaciones, en el mismo orden que GHCi
     mias = [tuple(p["regla"]["rhs"]) for p in e["pasos"] if p["regla"].get("rhs") and p["regla"].get("mia", True) and p["regla"]["tipo"] != "caso"]
-    suyas = paradas(len(e["pasos"]) * 8 + 60)
+    suyas = paradas(len(e["pasos"]) * 8 + 60, e["fallo"] != "<<loop>>")
     conoce = set(suyas)
     mias2 = [s for s in mias if s in conoce]
     suyas2 = [s for s in suyas if s in set(mias)]
@@ -137,6 +140,8 @@ def traza(ruta):
     nota = "(no compila)"
     if ok:
         t["ejecucion"] = ejecuta(None)
+        if m and m.group(1).startswith("{"):
+            opciones = json.loads(m.group(1))
         if m and m.group(1).strip() == "sin pasos":
             nota = "(sin pasos)"
         else:
