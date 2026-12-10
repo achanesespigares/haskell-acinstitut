@@ -1,0 +1,28 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+programa.hs:6:7: error: [GHC-39999]
+    • No instance for ‘Ord a’ arising from a use of ‘<’
+      Possible fix:
+        add (Ord a) to the context of
+          the type signature for:
+            inserta :: forall a. a -> Arbol a -> Arbol a
+    • In the expression: x < y
+      In a stmt of a pattern guard for
+                     an equation for ‘inserta’:
+        x < y
+      In an equation for ‘inserta’:
+          inserta x (Nodo i y d)
+            | x < y = Nodo (inserta x i) y d
+            | x > y = Nodo i y (inserta x d)
+            | otherwise = Nodo i y d
+  |
+6 |   | x < y     = Nodo (inserta x i) y d
+  |       ^
+
+(no compila)
+$ printf 'data Arbol a = Vacio | Nodo (Arbol a) a (Arbol a) deriving Show\n:type Nodo\n:type Nodo Vacio 7\nNodo (Nodo Vacio 10 Vacio) 20 Vacio\n' | ghci -v0 2>&1
+Nodo :: Arbol a -> a -> Arbol a -> Arbol a
+Nodo Vacio 7 :: Num a => Arbol a -> Arbol a
+Nodo (Nodo Vacio 10 Vacio) 20 Vacio
+$ printf 'class Nodo:\n    def __init__(self, izq, valor, der):\n        self.izq, self.valor, self.der = izq, valor, der\n\ndef inserta(x, nodo):\n    if nodo is None:\n        return Nodo(None, x, None)\n    if x < nodo.valor:\n        nodo.izq = inserta(x, nodo.izq)\n    elif x > nodo.valor:\n        nodo.der = inserta(x, nodo.der)\n    return nodo\n\ndef en_orden(n):\n    return [] if n is None else en_orden(n.izq) + [n.valor] + en_orden(n.der)\n\nviejo = Nodo(Nodo(None, 10, None), 20, Nodo(None, 30, None))\nnuevo = inserta(25, viejo)\nprint(en_orden(nuevo), en_orden(viejo), nuevo is viejo)\n' > t.py && python3 t.py
+[10, 20, 25, 30] [10, 20, 25, 30] True

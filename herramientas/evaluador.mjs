@@ -675,7 +675,11 @@ export function evalua(fuente, opciones = {}) {
       if (dueños && !hondura && xs.length && dueños.has(t) && dueños.get(t)[0] !== fila) { const [de, desde] = dueños.get(t); return { l: xs, cola: { comparte: de, desde } }; }
       if (dueños && !hondura && !dueños.has(t)) dueños.set(t, [fila, xs.length]);
       vistos.add(t); xs.push(retrato(t.a[0], hondura + 1)); t = d(t.a[1]); } if (vistos.has(t)) return { l: xs, cola: { r: fila } }; return { l: xs, cola: t.t === "con" && t.n === "[]" ? null : retrato(t, hondura + 1) }; }
-    if (x.t === "con" && x.a.length && hondura < 4) return { c: esTupla(x.n) ? "" : x.n, a: x.a.map(y => retrato(y, hondura + 1)) };
+    if (x.t === "con" && x.a.length && hondura < 4) {
+      // (con {"comparte":true}) una rama que ya es de otro nombre (un árbol que comparte un trozo con otro): se para y dice de quién es
+      if (dueños && !esTupla(x.n)) { if (hondura && dueños.has(x) && dueños.get(x)[0] !== fila) return { comparte: dueños.get(x)[0], desde: 0, rama: true }; if (!dueños.has(x)) dueños.set(x, [fila, 0]); }
+      return { c: esTupla(x.n) ? "" : x.n, a: x.a.map(y => retrato(y, hondura + 1, dueños && !esTupla(x.n) ? fila : "")) };
+    }
     return { v: escribe(x.t === "num" ? { ...x, lit: undefined } : x, true).txt };
   }
 
