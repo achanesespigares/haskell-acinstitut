@@ -1,0 +1,22 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+["S","L","XL"]
+[0,5,6,9]
+para
+frena
+pasa
+llama al técnico
+[1,-1,0]
+(4,6)
+5.0
+True
+[True,False,True,False]
+True
+8
+["sobresaliente","aprobado","suspenso"]
+programa: Uncaught exception ghc-internal:GHC.Internal.Exception.Type.ArithException:
+
+divide by zero
+(código de salida 1)

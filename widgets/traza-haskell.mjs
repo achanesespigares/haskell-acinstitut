@@ -2,6 +2,7 @@
 // Dos vistas de lo mismo. La pizarra: la expresión, que se va cambiando por otra igual hasta que no
 // queda nada que cambiar. La memoria: qué se ha calculado de cada nombre y qué sigue pendiente.
 // Si el programa no compila, enseña lo que ha visto GHC sobre la línea en la que lo ha visto.
+// Si la traza cuenta las preguntas (regla.dec), enseña las ecuaciones o guardas que se van probando.
 // Y si la traza trae tipos (D.tipos), enseña cómo se juntan los tipos de los trozos de una definición.
 // Todo sale de datos/trazas/NOMBRE.json, que escribe herramientas/trazar.py (y que comprueba contra
 // GHC y contra el depurador de GHCi): el visualizador no calcula nada, solo lo cuenta.
@@ -55,6 +56,17 @@ pre.th-codigo{ font:400 14px/1.85 var(--mono); background:var(--fondo); color:va
 .th-tip .t-Bool{ background:#EFE6F5; border-color:#5E3A7D; color:#4A2C63; }
 .th-tip .fl2{ color:var(--filete); padding:0 5px; font:600 16px/1 var(--texto); }
 .th-tip .mal{ color:var(--acento); font:700 13px/1.2 var(--titulo); padding:0 8px; }
+.th-dec{ padding:10px 12px 12px; overflow-x:auto; }
+.th-dec .de{ font:600 14px/1.4 var(--mono); padding:0 0 8px; white-space:pre; }
+.th-dec .p{ display:grid; grid-template-columns:26px minmax(max-content,auto) minmax(max-content,1fr); gap:0 12px; align-items:center; padding:5px 8px; border-left:4px solid transparent; min-width:max-content; font:500 14px/1.35 var(--mono); white-space:pre; color:#767676; }
+.th-dec .p i{ font:700 14px/1 var(--titulo); font-style:normal; text-align:center; }
+.th-dec .p.no, .th-dec .p.si{ color:var(--tinta); }
+.th-dec .p.no i{ color:var(--acento); } .th-dec .p.si i{ color:var(--si); }
+.th-dec .p.ya{ border-left-color:var(--acento); background:var(--toca); }
+.th-dec .p.ya.si{ border-left-color:var(--si); background:var(--sisuave); }
+.th-dec .p small{ font:400 13px/1.3 var(--texto); color:var(--sub); }
+.th-dec .p small code{ font:500 13px/1 var(--mono); }
+.th-dec .nada{ color:#5E5E5E; font-style:italic; }
 .th-mem{ padding:12px; display:flex; flex-direction:column; gap:10px; }
 .th-nom{ display:grid; grid-template-columns:minmax(64px,max-content) minmax(0,1fr); gap:6px 14px; align-items:center; }
 .th-nom > b{ font:700 14px/1.2 var(--mono); }
@@ -77,7 +89,7 @@ pre.th-term .prompt{ color:#9A9A9A; } pre.th-term .err{ color:#F2A7B6; } pre.th-
 .th-mandos button:disabled{ opacity:.4; cursor:default; }
 .th-mandos button:focus-visible{ outline:3px solid var(--acento); outline-offset:2px; }
 .th-cuenta{ font:500 12.5px/1 var(--mono); color:var(--banda); margin-left:auto; }
-@media (max-width:480px){ .th{ padding:12px; } .th-piz .r{ font-size:13.5px; } .th-piz .r.ya{ font-size:15px; } .th-tip .r, .th-tip .r.ya{ font-size:14px; } .th-nom{ grid-template-columns:minmax(0,1fr); } }
+@media (max-width:480px){ .th{ padding:12px; } .th-piz .r{ font-size:13.5px; } .th-piz .r.ya{ font-size:15px; } .th-tip .r, .th-tip .r.ya{ font-size:14px; } .th-nom{ grid-template-columns:minmax(0,1fr); } .th-dec .p{ gap:2px 8px; padding:5px 4px; grid-template-columns:20px minmax(max-content,1fr); } .th-dec .p small{ grid-column:2; } .th-dec .p small:empty{ display:none; } }
 `;
 
 const PLANTILLA = `
@@ -85,6 +97,7 @@ const PLANTILLA = `
 <p class="th-idea"></p>
 <div class="th-caja"><div class="th-barra vino"><span>Programa</span><span class="th-donde"></span></div><pre class="th-codigo"></pre></div>
 <div class="th-caja c-piz"><div class="th-barra"><span class="th-piz-tit">Pizarra</span><span class="th-piz-nota"></span></div><div class="th-piz"></div></div>
+<div class="th-caja c-dec"><div class="th-barra"><span>Preguntas</span><span>de arriba abajo, hasta el primer sí</span></div><div class="th-dec"></div></div>
 <div class="th-caja c-mem"><div class="th-barra"><span>Memoria</span><span>lo calculado y lo pendiente</span></div><div class="th-mem"></div></div>
 <p class="th-narr" aria-live="polite"></p>
 <div class="th-caja"><div class="th-barra"><span>Terminal</span><span>ghc y el programa</span></div><pre class="th-term"></pre></div>
@@ -149,6 +162,9 @@ function dibuja(el, C, D) {
   const total = T ? T.filas.length + (compila ? 2 : 1) : compila ? pasos.length + 1 : errores.length + 1;
   const hayMem = compila && pasos.some(p => p.mem.length);
   if (T) { q(".th-piz-tit").textContent = "Tipos"; q(".th-piz").classList.add("th-tip"); q(".th-piz-nota").textContent = "antes de ejecutar nada"; }
+  // las preguntas: la caja guarda siempre el mismo alto, el de la lista más larga
+  const largas = pasos.map(p => p.regla.dec ? p.regla.dec.filas.length : 0), hayDec = Math.max(0, ...largas) > 0;
+  q(".c-dec").hidden = !hayDec; q(".th-dec").style.minHeight = 52 + Math.max(0, ...largas) * 29 + "px";
   q(".c-piz").hidden = !compila && !T; q(".c-mem").hidden = !hayMem;
   let k = 0, timer = null;
 
@@ -193,6 +209,18 @@ function dibuja(el, C, D) {
         tinta(p.expr, ya ? (acabado ? [] : p.marcas) : p.marcas.filter(m => m[0] === "toca")) + "</span></div>";
     }).join("");
     q(".th-piz-nota").textContent = acabado ? "no queda nada que calcular" : pasos[n].marcas.some(m => m[0] === "comp") ? "punteado: un solo cálculo, en varios sitios" : "";
+  }
+
+  // ── las preguntas ──
+  function pintaPreguntas() {
+    const dec = k < pasos.length && pasos[k].regla.dec;
+    if (!dec) { q(".th-dec").innerHTML = '<span class="nada">' + (k < pasos.length && pasos[k].regla.tipo === "empieza" ? "Todavía no se ha preguntado nada." : "En este paso no se pregunta nada.") + "</span>"; return; }
+    const elegida = dec.filas.some(f => f.es === "si"), ult = dec.filas.map(f => !!f.es).lastIndexOf(true), parado = pasos[k].regla.tipo === "falla";
+    q(".th-dec").innerHTML = '<div class="de">' + esc(dec.de) + "</div>" + dec.filas.map((f, i) => {
+      const dice = f.es === "no" ? (f.patron !== undefined ? cod(f.con) + " no es " + cod(f.patron) : cod(f.con) + " es falso")
+        : f.es === "si" ? (f.con ? cod(f.con) + " es verdad" : /otherwise$/.test(f.preg) ? "vale siempre" : "encaja") : elegida && i > ult ? "ya no se mira" : "";
+      return '<div class="p ' + (f.es || "") + (i === ult && !parado ? " ya" : "") + '"><i>' + (f.es === "no" ? "✗" : f.es === "si" ? "✓" : "·") + "</i><span>" + esc(f.preg) + "</span><small>" + dice + "</small></div>";
+    }).join("");
   }
 
   // ── los tipos ──
@@ -280,9 +308,19 @@ function dibuja(el, C, D) {
         const m = p.expr.match(/^(print|putStrLn|putStr) (.*)$/s);
         const que = m ? (m[1] === "print" ? "pide escribir cuánto vale " + cod(m[2].replace(/^\((.*)\)$/, "$1")) : "pide escribir un texto") + "." : "empieza por " + cod(p.expr) + ".";
         const t = trozo(p, "toca");
-        return (p.s === 0 ? "El programa empieza por " + cod("main") + ", que " : "Ahora, " + cod("main") + " ") + que + (a && pasos[k + 1] && pasos[k + 1].regla.tipo === "sabido" ? "" : !t ? (m && m[1] !== "print" && !sigue(p) ? " El texto ya está: no hay nada que calcular." : sigue(p)) : m && m[2].replace(/^\((.*)\)$/, "$1") === t ? "" : sigue(p));
+        return (p.s === 0 ? "El programa empieza por " + cod("main") + ", que " : "Ahora, " + cod("main") + " ") + que + (a && pasos[k + 1] && pasos[k + 1].regla.tipo === "sabido" ? "" : !t ? (m && m[1] !== "print" && !sigue(p) ? " El texto ya está: no hay nada que calcular." : sigue(p)) : m && m[1] === "print" && m[2].replace(/^\((.*)\)$/, "$1") === t ? "" : sigue(p));
+      }
+      case "prueba": {
+        const fs = r.dec.filas, f = fs[fs.map(x => x.es === "no").lastIndexOf(true)], queda = fs.some(x => !x.es);
+        return (f.patron !== undefined ? "¿Encaja " + cod(f.preg.replace(/\s+/g, " ")) + "? No: " + cod(f.con) + " no es " + cod(f.patron) + "." : "¿Es verdad " + cod(f.con) + "? No.") + (queda ? " Se prueba la siguiente." : " Y ya no queda ninguna por probar.");
       }
       case "ecuacion": {
+        if (r.dec) {
+          const fs = r.dec.filas, i = fs.findIndex(x => x.es === "si"), f = fs[i];
+          const con = r.lig.filter(x => x.texto !== x.nombre).map(x => cod(x.nombre) + " = " + cod(x.texto));
+          return (f.con ? "¿Es verdad " + cod(f.con) + "? <b>Sí</b>." : /otherwise$/.test(f.preg) ? cod("otherwise") + " quiere decir «en cualquier otro caso»: <b>vale siempre</b>." : "¿Encaja " + cod(f.preg.replace(/\s+/g, " ")) + "? <b>Sí</b>" + (con.length ? ", con " + lista(con) : "") + ".") +
+            " Se usa la línea " + r.linea + (i < fs.length - 1 ? ", y las de debajo ya no se miran." : ".") + aviso() + sigue(p);
+        }
         const con = r.lig.filter(x => x.texto !== x.nombre).map(x => cod(x.nombre) + " = " + cod(x.texto));
         const una = !/\n/.test(r.texto);
         return (r.linea && a && D.codigo.includes(r.texto) ? "Línea " + r.linea + ": s" : "S") + "e usa la ecuación " + (una ? cod(r.texto) : "de " + cod(r.nombre)) + (D.codigo.includes(r.texto) ? "" : ", de la biblioteca") + (con.length ? ", con " + lista(con) : "") + "." + aviso() + sigue(p);
@@ -298,7 +336,8 @@ function dibuja(el, C, D) {
       case "caso": return "Línea " + r.linea + ": este es el caso que encaja." + sigue(p);
       case "lambda": if (r.sec) return cod(r.antes) + " quiere decir " + cod(r.despues) + "." + aviso() + sigue(p); return "Se aplica la función" + (r.lig.length ? ", con " + lista(r.lig.map(x => cod(x.nombre) + " = " + cod(x.texto))) : "") + "." + aviso() + sigue(p);
       case "escribe": return (a && a.s === p.s && a.regla.tipo === "empieza" ? "" : "Ya no queda nada que calcular. ") + "Escribe " + cod(r.texto.replace(/\n$/, "")) + " en la terminal.";
-      case "falla": if (r.texto === "<<loop>>") { const b = a && a.regla.tipo === "nombre" ? cod(a.regla.nombre) : "ese nombre"; return "Para saber cuánto vale " + b + " hace falta saber cuánto vale… " + b + ". El cálculo <b>se muerde la cola</b>: el programa se da cuenta, se para y escribe " + cod(r.texto) + "."; } return cod(trozo(a || p, "toca") || p.expr) + " no se puede calcular. El programa se para aquí, y el motivo sale en la terminal: " + cod(r.texto) + ".";
+      case "falla": if (/^Non-exhaustive/.test(r.texto)) return "Se han probado todas, y <b>ninguna vale</b>. Para " + cod(r.dec ? r.dec.de : trozo(p, "toca")) + " no hay respuesta, así que el programa se para.";
+        if (r.texto === "<<loop>>") { const b = a && a.regla.tipo === "nombre" ? cod(a.regla.nombre) : "ese nombre"; return "Para saber cuánto vale " + b + " hace falta saber cuánto vale… " + b + ". El cálculo <b>se muerde la cola</b>: el programa se da cuenta, se para y escribe " + cod(r.texto) + "."; } return cod(trozo(a || p, "toca") || p.expr) + " no se puede calcular. El programa se para aquí, y el motivo sale en la terminal: " + cod(r.texto) + ".";
     }
     return "";
   }
@@ -310,7 +349,7 @@ function dibuja(el, C, D) {
       const fin = k === pasos.length, r = fin ? {} : pasos[k].regla;
       pintaCodigo(r.linea && D.codigo.includes(r.texto || "\u0000") ? r.linea : !fin && (k === 0 || r.tipo === "empieza" || r.tipo === "escribe") ? donde(pasos[k]) : null);
       q(".th-donde").textContent = fin ? (D.fallo ? "se ha parado" : "ha terminado") : "";
-      pintaPizarra(); if (hayMem) pintaMemoria();
+      pintaPizarra(); if (hayDec) pintaPreguntas(); if (hayMem) pintaMemoria();
     }
     pintaTerminal();
     q(".th-narr").innerHTML = narra() + (notas[k + 1] ? " " + notas[k + 1] : "");

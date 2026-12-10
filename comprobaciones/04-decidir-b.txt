@@ -1,0 +1,20 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+programa.hs:3:1: warning: [GHC-53633] [-Woverlapping-patterns]
+    Pattern match is redundant
+    In an equation for ‘dia’: dia 6 = ...
+  |
+3 | dia 6 = "sábado"
+  | ^^^^^^^^^^^^^^^^
+
+programa.hs:4:1: warning: [GHC-53633] [-Woverlapping-patterns]
+    Pattern match is redundant
+    In an equation for ‘dia’: dia 7 = ...
+  |
+4 | dia 7 = "domingo"
+  | ^^^^^^^^^^^^^^^^^
+
+[2 of 2] Linking programa
+$ ./programa
+laborable
+(código de salida 0)

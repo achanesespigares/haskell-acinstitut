@@ -1,0 +1,24 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+calor
+programa: Uncaught exception ghc-internal:GHC.Internal.Control.Exception.Base.PatternMatchFail:
+
+programa.hs:(2,1)-(4,25): Non-exhaustive patterns in function clima
+
+
+HasCallStack backtrace:
+  throw, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:434:30 in ghc-internal:GHC.Internal.Control.Exception.Base
+
+(código de salida 1)
+$ ghc -v0 -Wall -fno-code -fforce-recomp programa.hs
+programa.hs:2:1: warning: [GHC-62161] [-Wincomplete-patterns]
+    Pattern match(es) are non-exhaustive
+    In an equation for ‘clima’: Patterns of type ‘Int’ not matched: _
+  |
+2 | clima grados
+  | ^^^^^^^^^^^^...
+
+$ printf 'def f(n):\n    match n:\n        case 1: return "oro"\n        case 2: return "plata"\nprint(f(9))\n' > t.py && python3 t.py
+None

@@ -17,7 +17,7 @@ números, y los visualizadores de tipos lo enseñan.
 
 Si el programa lleva una línea «-- visualizador: sin pasos», no se evalúa (solo se compila y se ejecuta).
 Con «-- visualizador: {"nombres":true}», los nombres de where y de let salen en la memoria. Con
-{"tipos":"corto"}, la traza no cuenta la ejecución, sino los tipos de la definición de corto. Esa línea la
+{"decide":true}, se cuenta cada pregunta que se hace para elegir ecuación o guarda. Con {"tipos":"corto"}, la traza no cuenta la ejecución, sino los tipos de la definición de corto. Esa línea la
 pone herramientas/extraer.py, a partir de la clave "evaluador" del visualizador, y no llega al lector.
 
 Uso:  python3 herramientas/trazar.py [programas/NOMBRE.hs ...]

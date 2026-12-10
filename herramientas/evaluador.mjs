@@ -162,7 +162,7 @@ export function sintaxis(txt, fijas = { ...FIJAS }) {
   }
   function rhs(igual) {
     const out = { ramas: null, e: null, donde: [] };
-    if (es("|")) { out.ramas = []; while (es("|")) { p++; const gs = [exp()]; while (es(",")) { p++; gs.push(exp()); } come(igual); const d = p; const e = exp(); e.s0 = T[d]; e.s1 = T[p - 1]; out.ramas.push({ g: gs.reduce((a, b) => ({ k: "op", op: "&&", x: a, y: b })), e }); } }
+    if (es("|")) { out.ramas = []; while (es("|")) { const b = p; p++; const gs = [exp()]; while (es(",")) { p++; gs.push(exp()); } const gtxt = txt.slice(T[b].pos, T[p - 1].posfin), glin = T[b].lin; come(igual); const d = p; const e = exp(); e.s0 = T[d]; e.s1 = T[p - 1]; out.ramas.push({ g: gs.reduce((a, b) => ({ k: "op", op: "&&", x: a, y: b })), e, txt: gtxt, lin: glin }); } }
     else { come(igual); const d = p; out.e = exp(); out.s0 = T[d]; out.s1 = T[p - 1]; }
     if (es("where")) { p++; out.donde = agrupa(bloque(decl)); }
     return out;
@@ -183,9 +183,10 @@ export function sintaxis(txt, fijas = { ...FIJAS }) {
     else if (izq.k === "app" && izq.f.k === "var") { n = izq.f.n; ps = izq.a.map(aPatron); }
     else if (cab.k === "op" && cab.op[0] !== ":") { n = cab.op; ps = [aPatron(cab.x), aPatron(cab.y)].concat(cab !== izq ? izq.a.map(aPatron) : []); }
     else pat = aPatron(izq);
+    const izqtxt = txt.slice(T[de].pos, T[p - 1].posfin);
     const r = rhs("=");
     const fin = T[p - 1];
-    return { d: "ec", n, ps, pat, ...r, lin: T[de].lin, linfin: fin.lin, texto: txt.slice(T[de].pos, fin.posfin) };
+    return { d: "ec", n, ps, pat, izq: izqtxt, ...r, lin: T[de].lin, linfin: fin.lin, texto: txt.slice(T[de].pos, fin.posfin) };
   }
   function dataDecl() {
     p++; const nombre = T[p++].v; while (!es("=") && mira().k !== "fin") p++;
@@ -408,7 +409,7 @@ export function evalua(fuente, opciones = {}) {
       case "lit": return e.t === "int" ? { ...conTipo(num(BigInt(e.v)), e.tipo), lit: e.v } : e.t === "frac" ? num(+e.v) : e.t === "char" ? { t: "chr", v: e.v } : texto(e.v);
       case "var": { for (let s = env; s; s = s.mas) if (s.v.has(e.n)) return s.v.get(e.n); const g = opciones.deUnaVez && e.n === "length" ? null : G.get(e.n); if (g) return g.ar === 0 ? caf(g) : { t: "fn", n: e.n, g }; if (PRIM[e.n]) return PRIM[e.n].ar ? { t: "fn", n: e.n, tipo: e.tipo } : { t: "app", f: { t: "fn", n: e.n, tipo: e.tipo }, a: [] }; if (e.n in ACCIONES) return { t: "fn", n: e.n, acc: true }; if (e.n === "otherwise") return bool(true); if (e.n === "pi") return num(Math.PI); throw new Error("el evaluador no conoce " + e.n); }
       case "con": return aridadCon(e.n) === 0 ? con(e.n) : { t: "fn", n: e.n, con: true };
-      case "neg": { const x = pon(e.e, env); return x.t === "num" ? { ...num(-x.v, x.ty), lit: x.lit && "-" + x.lit } : { t: "app", f: { t: "fn", n: "negate" }, a: [x] }; }
+      case "neg": { const x = pon(e.e, env); return x.t === "num" && literal(e) ? { ...num(-x.v, x.ty), lit: x.lit && "-" + x.lit } : { t: "app", f: { t: "fn", n: "negate" }, a: [x] }; }
       case "op": return aplica(pon({ k: e.op[0] === ":" ? "con" : "var", n: e.op }, env), [pon(e.x, env), pon(e.y, env)]);
       case "app": return aplica(pon(e.f, env), e.a.map(x => pon(x, env)));
       case "tupla": return con("(" + ",".repeat(e.xs.length - 1) + ")", e.xs.map(x => pon(x, env)));
@@ -457,6 +458,7 @@ export function evalua(fuente, opciones = {}) {
   // la siguiente reescritura que hace falta para calcular n por fuera; null si ya lo está
   // (si para calcular n hace falta la propia n, el cálculo se muerde la cola: GHC lo llama <<loop>>)
   const enCurso = new Set();
+  let decidiendo = null;                  // (con {"decide":true}) la expresión por la que se están haciendo preguntas
   function pide(n) {
     n = d(n);
     if (hecho(n)) return null;
@@ -479,16 +481,20 @@ export function evalua(fuente, opciones = {}) {
     if (f.t === "lam") { const v = new Map(); for (let i = 0; i < ar; i++) { const r = encaja(f.ps[i], n.a[i], v); if (r.falta) return pide(r.falta); } return n; }
     if (f.g) {
       for (let k = n.k || 0; k < f.g.ecs.length; k++) {
-        const v = new Map(); let ok = true;
-        for (let i = 0; i < ar && ok === true; i++) { const r = encaja(f.g.ecs[k].ps[i], n.a[i], v); if (r.falta) return pide(r.falta); ok = r; }
-        if (ok !== true) continue;
+        const v = new Map(); let ok = true, i = 0;
+        for (; i < ar && ok === true; i++) { const r = encaja(f.g.ecs[k].ps[i], n.a[i], v); if (r.falta) return pide(r.falta); ok = r; }
+        if (ok !== true) { if (decide(f)) { n.k = k; n.rechaza = { i: i - 1 }; return n; } continue; }
         const ec = f.g.ecs[k]; n.k = k;
         if (!ec.ramas) return n;
         // guardas: se prueban en orden
-        if (!n.gu || n.gu.k !== k) { const env = local(ec.donde, { v, mas: f.g.env }); n.gu = { k, v, env, ramas: ec.ramas.map(r => ({ g: pon(r.g, env), e: r.e })) }; }
-        let sigue = false;
-        for (const r of n.gu.ramas) { const q = pide(r.g); if (q) return q; if (d(r.g).n === "True") return n; sigue = true; }
-        if (sigue) continue;
+        if (!n.gu || n.gu.k !== k) { const env = local(ec.donde, { v, mas: f.g.env }); n.gu = { k, v, env, ramas: ec.ramas.map(r => ({ g: pon(r.g, env), e: r.e, lin: r.lin })) }; }
+        for (const [j, r] of n.gu.ramas.entries()) {
+          if (r.no) continue;
+          if (!r.fijo) { r.con = escribe(r.g).txt; r.fijo = [...v.values()].every(hecho); }
+          const q = pide(r.g); if (q) { if (decide(f)) decidiendo = n; return q; }
+          if (d(r.g).n === "True") return n;
+          if (decide(f)) { n.rechaza = { j }; return n; }
+        }
       }
       n.k = f.g.ecs.length; return n;
     }
@@ -524,6 +530,12 @@ export function evalua(fuente, opciones = {}) {
       throw new FalloHaskell("Non-exhaustive patterns in case");
     }
     const f = d(n.f);
+    if (n.rechaza) {
+      const { i, j } = n.rechaza, ec = f.g.ecs[n.k]; delete n.rechaza; n.dec ||= [];
+      if (j !== undefined) { const r = n.gu.ramas[j]; r.no = true; n.dec.push({ k: n.k, j, con: r.con }); }
+      else { n.dec.push({ k: n.k, patron: patron(ec.ps[i], new Map()), con: escribe(n.a[i]).txt }); n.k++; }
+      const r = { tipo: "prueba", nombre: f.n, dec: preguntas(n, f) }; r.linea = r.dec.linea; return r;
+    }
     if (f.t === "lam") { const v = new Map(), lig = f.ps.map((p, i) => [p, n.a[i]]); lig.forEach(([p, x]) => encaja(p, x, v)); const r = { tipo: "lambda", sec: !!f.sec, lig: ligaduras(v), antes: escribe(n).txt }; cambia(n, pon(f.e, { v, mas: f.env })); r.despues = escribe(n).txt; return r; }
     if (f.g) {
       const ec = f.g.ecs[n.k]; if (!ec) throw new FalloHaskell("Non-exhaustive patterns in function " + f.n);
@@ -531,10 +543,25 @@ export function evalua(fuente, opciones = {}) {
       if (ec.ramas) { v = n.gu.v; env = n.gu.env; e = ec.ramas[n.gu.ramas.findIndex(r => d(r.g).n === "True")]; }
       else { ec.ps.forEach((p, i) => encaja(p, n.a[i], v)); env = local(ec.donde, { v, mas: f.g.env }); }
       const r = { tipo: "ecuacion", nombre: f.n, mia: f.g.mia, linea: ec.lin, linfin: ec.linfin, texto: ec.texto, lig: ligaduras(v), rhs: span(ec.ramas ? e.e : ec) };
+      if (decide(f)) { r.dec = preguntas(n, f, ec.ramas ? ec.ramas.indexOf(e) : 0); r.linea = r.dec.linea; }
       cambia(n, pon(e.e, env)); return r;
     }
     const antes = escribe(n).txt, res = PRIM[f.n].f(...n.a.map(d), f.tipo);
     cambia(n, res); return { tipo: "cuenta", nombre: f.n, antes, despues: escribe(n).txt };
+  }
+  // (con {"decide":true}) las preguntas que se hacen para elegir: cada ecuación, o cada guarda, con su respuesta
+  function decide(f) { return !!opciones.decide && !!f.g && f.g.mia && (f.g.ecs.length > 1 || !!f.g.ecs[0].ramas); }
+  function preguntas(n, f, elegida) {
+    const filas = []; let linea = null;
+    f.g.ecs.forEach((ec, k) => (ec.ramas || [null]).forEach((r, j) => {
+      const fila = { linea: r ? r.lin : ec.lin, preg: r ? (ec.ps.some(p => p.k !== "var") ? ec.izq + " " : "") + r.txt : ec.izq };
+      const no = (n.dec || []).find(x => x.k === k && (x.j === undefined || x.j === j));
+      if (no) Object.assign(fila, { es: "no", con: no.con, patron: no.patron });
+      else if (elegida !== undefined && k === n.k && j === elegida) { Object.assign(fila, { es: "si", con: r && !/^\| otherwise$/.test(r.txt) ? n.gu.ramas[j].con : undefined }); linea = fila.linea; }
+      filas.push(fila);
+    }));
+    if (linea === null) { const ult = n.dec[n.dec.length - 1], ec = f.g.ecs[ult.k]; linea = ult.j !== undefined ? ec.ramas[ult.j].lin : ec.lin; }
+    return { de: escribe(n).txt, linea, filas };
   }
   const span = x => (x.s0 ? [x.s0.lin, x.s0.col, x.s1.lin, x.s1.fin] : null);
   const ligaduras = v => [...v].filter(([k]) => k > "\u0002").map(([k, n]) => ({ nombre: k, texto: escribe(n).txt }));
@@ -602,7 +629,7 @@ export function evalua(fuente, opciones = {}) {
   }
   function patron(p, v, prec = 0) {
     if (p.k === "var") { v.set(p.n, { t: "libre", n: p.n }); return p.n; }
-    if (p.k === "_") return "_"; if (p.k === "lit") return p.t === "char" ? "'" + p.v + "'" : p.v;
+    if (p.k === "_") return "_"; if (p.k === "lit") return p.t === "char" ? "'" + p.v + "'" : p.t === "str" ? '"' + p.v + '"' : p.v;
     if (p.k === "como") return p.n + "@" + patron(p.p, v, 11);
     if (esTupla(p.n)) return "(" + p.ps.map(q => patron(q, v)).join(", ") + ")";
     if (p.n === ":") { const t = patron(p.ps[0], v, 6) + ":" + patron(p.ps[1], v, 5); return "(" + t + ")"; }
@@ -629,9 +656,11 @@ export function evalua(fuente, opciones = {}) {
   function anota(accion, regla, cambiado, sig) {
     if (pasos.length > limite) throw new Error("más de " + limite + " pasos");
     const { txt, sitios } = escribe(accion);
+    if (sig && decidiendo && !sitios.has(sig)) sig = decidiendo;     // se está calculando la respuesta a una pregunta
+    decidiendo = null;
     const marcas = [];
     const marca = (n, tipo) => (sitios.get(n) || []).forEach(([a, b]) => marcas.push([tipo, a, b]));
-    if (cambiado) marca(cambiado, "nuevo");
+    if (cambiado && regla.tipo !== "prueba") marca(cambiado, "nuevo");
     if (sig) marca(sig, "toca");
     // lo que aparece más de una vez y todavía está por calcular: es un solo cálculo
     for (const [n, l] of sitios) if (l.length > 1 && n.t !== "ind" && !atomo(n) && n.t !== "fn" && !hecho(n)) l.forEach(([a, b]) => marcas.push(["comp", a, b]));
@@ -664,7 +693,7 @@ export function evalua(fuente, opciones = {}) {
       anota(n, { tipo: "sabido", nombres: [...new Map(sabidos.map(([k, , , x]) => [k, escribe(x, true).txt]))].map(([nombre, vale]) => ({ nombre, vale })) }, null, q);
     } else anota(n, { tipo: "empieza" }, null, q);
     while (q) {
-      let regla; try { regla = reescribe(q); } catch (e) { if (!(e instanceof FalloHaskell)) throw e; pasos.push({ ...pasos[pasos.length - 1], regla: { tipo: "falla", texto: e.message }, marcas: pasos[pasos.length - 1].marcas }); throw e; }
+      let regla; try { regla = reescribe(q); } catch (e) { if (!(e instanceof FalloHaskell)) throw e; pasos.push({ ...pasos[pasos.length - 1], regla: { tipo: "falla", texto: e.message, dec: pasos[pasos.length - 1].regla.dec }, marcas: pasos[pasos.length - 1].marcas }); throw e; }
       const hecho_ = q;
       try { q = falta(); } catch (e) { if (!(e instanceof FalloHaskell)) throw e; anota(n, regla, hecho_, null); pasos.push({ ...pasos[pasos.length - 1], regla: { tipo: "falla", texto: e.message } }); throw e; }
       anota(n, regla, hecho_, q);
