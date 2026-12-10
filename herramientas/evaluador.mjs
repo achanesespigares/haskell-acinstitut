@@ -308,6 +308,7 @@ const num = (v, ty) => (typeof v !== "bigint" ? { t: "num", v, ty: "dbl" } : ty 
 const conTipo = (n, tipo, redondea = Math.trunc) => { const q = (/([A-Z]\w*)$/.exec(tipo || "") || [])[1]; if (q === "Double") return num(N(n)); const v = n.ty === "dbl" ? BigInt(redondea(n.v)) : n.v; return num(v, q === "Int" ? "Int" : q === "Integer" ? "int" : n.ty); };
 const alPar = x => { const f = Math.floor(x), r = x - f; return r < 0.5 ? f : r > 0.5 ? f + 1 : f % 2 ? f + 1 : f; };
 const con = (n, a = []) => ({ t: "con", n, a });
+const vacio = () => ({ t: "con", n: "[]", a: [], tx: true });      // el final de un texto: se escribe ""
 const bool = b => con(b ? "True" : "False");
 const N = x => (x.ty === "dbl" ? x.v : Number(x.v));
 const mezcla = (a, b) => (a.ty === "Int" || b.ty === "Int" ? "Int" : "int");
@@ -327,7 +328,7 @@ function orden(a, b) {   // −1, 0 o 1, con los dos ya calculados del todo
 }
 let ORDEN = new Map();
 // un texto es una lista de letras: se abre por la primera cuando alguien la mira
-const comoCon = n => { if (n.t !== "str") return n; const c = [...n.v]; return c.length ? con(":", [{ t: "chr", v: c[0] }, c.length > 1 ? { t: "str", v: c.slice(1).join("") } : con("[]")]) : con("[]"); };
+const comoCon = n => { if (n.t !== "str") return n; const c = [...n.v]; return c.length ? con(":", [{ t: "chr", v: c[0] }, c.length > 1 ? { t: "str", v: c.slice(1).join("") } : vacio()]) : vacio(); };
 const PRIM = {
   "+": { ar: 2, f: aritm((a, b) => a + b, (a, b) => a + b) }, "-": { ar: 2, f: aritm((a, b) => a - b, (a, b) => a - b) }, "*": { ar: 2, f: aritm((a, b) => a * b, (a, b) => a * b) },
   "/": { ar: 2, f: (a, b) => num(N(a) / N(b)) }, "**": { ar: 2, f: (a, b) => num(N(a) ** N(b)) }, "^": { ar: 2, f: (a, b) => (a.ty !== "dbl" ? num(a.v ** b.v, a.ty) : num(a.v ** N(b))) },
@@ -348,7 +349,7 @@ const PRIM = {
 };
 const mas1 = a => (a.t === "chr" ? { t: "chr", v: String.fromCodePoint(a.v.codePointAt(0) + 1) } : num(a.ty !== "dbl" ? a.v + 1n : a.v + 1, a.ty));
 const ACCIONES = { putStrLn: 1, putStr: 1, print: 1, return: 1, pure: 1, getLine: 0 };
-const texto = s => (s === "" ? con("[]") : { t: "str", v: s });
+const texto = s => (s === "" ? vacio() : { t: "str", v: s });
 const esTupla = n => /^\(,+\)$/.test(n);
 
 // lo que show escribe
@@ -367,7 +368,7 @@ export function muestra(n, prec = 0) {
   if (n.t === "chr") return "'" + letra(n.v, "'") + "'";
   if (n.t === "str") return citado(n.v);
   if (n.t !== "con") throw new FalloHaskell("no se puede enseñar una función");
-  if (n.n === "[]") return "[]";
+  if (n.n === "[]") return n.tx ? '""' : "[]";
   if (n.n === ":") { const xs = deLista(n); return d(xs[0]).t === "chr" ? citado(xs.map(x => d(x).v).join("")) : "[" + xs.map(x => muestra(x)).join(",") + "]"; }
   if (esTupla(n.n)) return "(" + n.a.map(x => muestra(x)).join(",") + ")";
   if (!n.a.length) return n.n;
@@ -605,7 +606,7 @@ export function evalua(fuente, opciones = {}) {
             if (t.t === "con" && t.n === "[]") { w("["); xs.forEach((x, i) => { if (i) w(", "); ve(x, 0); }); return w("]"); }
             return par(prec > 5, () => { ve(n.a[0], 6); w(" : "); ve(n.a[1], 5); });
           }
-          if (!n.a.length) return w(n.n);
+          if (!n.a.length) return w(n.tx ? '""' : n.n);
           if (n.n[0] === ":") return par(prec > 8, () => { ve(n.a[0], 9); w(" " + n.n + " "); ve(n.a[1], 9); });
           return par(prec > 10, () => { w(n.n); n.a.forEach(x => { w(" "); ve(x, 11); }); });
         }
@@ -642,12 +643,17 @@ export function evalua(fuente, opciones = {}) {
 
   // ── la memoria: qué hay calculado de cada nombre, y qué no
   const literal = e => e && (e.k === "lit" || (e.k === "neg" && e.e.k === "lit"));
+  // (con {"comparte":true}) los vagones de una lista que son los de otro nombre: ahí se para, y dice de quién son
+  let dueños = null;
   function retrato(n, hondura = 0, fila = "") {
     let x = n, quieto = n; while (x.t === "ind") x = x.to;
     if (x.t === "caf" && literal(x.g.ecs[0].e)) return { v: escribe({ ...pon(x.g.ecs[0].e, null), lit: undefined }).txt };      // un 5 ya es un 5: no hay nada que calcular
     if (x.t === "caf") return { p: 1, txt: x.g.ecs[0].e ? x.g.ecs[0].texto.replace(/^[^=]*=\s*/, "") : "" };
     if (!hecho(x)) return { p: 1, txt: escribe(quieto, true).txt };
-    if (x.t === "con" && x.n === ":" && !x.texto) { const xs = [], vistos = new Set(); let t = x; while (t.t === "con" && t.n === ":" && xs.length < 12 && !vistos.has(t)) { vistos.add(t); xs.push(retrato(t.a[0], hondura + 1)); t = d(t.a[1]); } if (vistos.has(t)) return { l: xs, cola: { r: fila } }; return { l: xs, cola: t.t === "con" && t.n === "[]" ? null : retrato(t, hondura + 1) }; }
+    if (x.t === "con" && x.n === ":" && !x.texto) { const xs = [], vistos = new Set(); let t = x; while (t.t === "con" && t.n === ":" && xs.length < 12 && !vistos.has(t)) {
+      if (dueños && !hondura && xs.length && dueños.has(t) && dueños.get(t)[0] !== fila) { const [de, desde] = dueños.get(t); return { l: xs, cola: { comparte: de, desde } }; }
+      if (dueños && !hondura && !dueños.has(t)) dueños.set(t, [fila, xs.length]);
+      vistos.add(t); xs.push(retrato(t.a[0], hondura + 1)); t = d(t.a[1]); } if (vistos.has(t)) return { l: xs, cola: { r: fila } }; return { l: xs, cola: t.t === "con" && t.n === "[]" ? null : retrato(t, hondura + 1) }; }
     if (x.t === "con" && x.a.length && hondura < 4) return { c: esTupla(x.n) ? "" : x.n, a: x.a.map(y => retrato(y, hondura + 1)) };
     return { v: escribe(x.t === "num" ? { ...x, lit: undefined } : x, true).txt };
   }
@@ -655,7 +661,8 @@ export function evalua(fuente, opciones = {}) {
   // ───────────── ejecutar main ─────────────
   const pasos = []; let salida = "", sent = -1; const nombres = new Map();
   for (const x of ds) if (x.d === "fun" && x.ecs[0].ps.length === 0 && x.n !== "main") nombres.set(x.n, () => caf(G.get(x.n)));
-  const memoria = () => [...nombres].map(([n, f]) => ({ nombre: n, ...retrato(f(), 0, n) })).concat(locales.filter(x => !hecho(x.dueno)).map(x => ({ nombre: x.nombre, de: x.de, ...retrato(x.nodo, 0, x.nombre) })));
+  const memoria = () => { if (opciones.comparte) { dueños = new Map(); for (const [n, f] of nombres) { const x = d(f()); if (x.t === "con" && x.n === ":") dueños.set(x, [n, 0]); } } const m = memoria_(); dueños = null; return m; };
+  const memoria_ = () => [...nombres].map(([n, f]) => ({ nombre: n, ...retrato(f(), 0, n) })).concat(locales.filter(x => !hecho(x.dueno)).map(x => ({ nombre: x.nombre, de: x.de, ...retrato(x.nodo, 0, x.nombre) })));
   // deja constancia: cómo queda la expresión, qué ha cambiado y qué es lo siguiente que se va a mirar
   function anota(accion, regla, cambiado, sig) {
     if (pasos.length > limite) throw new Error("más de " + limite + " pasos");

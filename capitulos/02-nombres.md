@@ -263,7 +263,7 @@ Comprobado con GHC 9.14.2, Python 3.13 y Lean 4.36. Lean lleva la idea de Haskel
 {"hilos":[
 {"libro":"rust","ruta":"/capitulos/variables","texto":"Allí un nombre tampoco cambia, salvo que lo pidas con `mut`. El término medio entre el marcador y el acta."},
 {"libro":"python","ruta":"/capitulos/variables-asignacion","texto":"El marcador: el mismo nombre va cambiando de valor, y hay que seguirle la pista."},
-{"libro":"go","texto":"Otro marcador, con dos signos: `:=` para estrenar un nombre y `=` para cambiarlo."}
+{"libro":"go","ruta":"/capitulos/variables","texto":"Otro marcador, con dos signos: `:=` para estrenar un nombre y `=` para cambiarlo."}
 ]}
 ```
 

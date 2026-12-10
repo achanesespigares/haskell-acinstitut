@@ -88,6 +88,7 @@ pre.th-codigo{ font:400 14px/1.85 var(--mono); background:var(--fondo); color:va
 .th-v.p i{ font:600 10px/1.3 var(--titulo); letter-spacing:.06em; text-transform:uppercase; font-style:normal; }
 .th-v.cambia{ box-shadow:0 0 0 3px #BFD9CB; }
 .th-v.fin{ background:var(--fondo); border-color:var(--fila); color:#5E5E5E; font-weight:500; }
+.th-v.comp{ background:#fff; border:2px solid var(--acento); color:var(--acento); font:600 13px/1.25 var(--titulo); }
 .th-v.par{ flex-direction:row; gap:6px; padding:5px 8px; background:#fff; border-color:var(--fila); }
 .th-narr{ min-height:4.4em; padding:10px 12px; background:var(--suave); border-left:4px solid var(--acento); }
 .th-narr code{ font:500 13px/1 var(--mono); background:#fff; color:var(--tinta); padding:2px 5px; border-radius:4px; }
@@ -282,6 +283,7 @@ function dibuja(el, C, D) {
   const casilla = (r, antes) => {
     const nueva = antes !== undefined && JSON.stringify(antes) !== JSON.stringify(r) && !r.p;
     if (r.r !== undefined) return '<span class="th-v fin">↺ vuelve a ' + esc(r.r) + "</span>";
+    if (r.comparte !== undefined) return '<span class="th-v comp">→ ' + (r.desde ? "los de " + esc(r.comparte) + ", desde el " + (r.desde + 1) + ".º" : "los de " + esc(r.comparte)) + "</span>";
     if (r.p) return '<span class="th-v p"><i>pendiente</i>' + esc(r.txt) + "</span>";
     if (r.l) return r.l.map((x, i) => casilla(x, antes ? (antes.l || [])[i] || { p: 1 } : undefined)).join("") + (r.cola ? casilla(r.cola) : '<span class="th-v fin">fin</span>');
     if (r.a) return '<span class="th-v par">' + (r.c ? esc(r.c) : "") + r.a.map((x, i) => casilla(x, antes && antes.a ? antes.a[i] : antes ? { p: 1 } : undefined)).join("") + "</span>";

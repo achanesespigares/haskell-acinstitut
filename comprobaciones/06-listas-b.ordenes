@@ -1,0 +1,3 @@
+ghc -v0 -Wall -fno-code -fforce-recomp programa.hs
+printf ':type [12, 7, 30, 5]\n:type "hola"\n12 : 7 : 30 : 5 : []\n[1, "dos"]\n' | ghci -v0
+printf 'tique = [7, 30]\nnuevo = tique\nnuevo.append(5)\nprint(tique)\nprint(list("hola"))\ntry:\n    print([1, "dos"])\nexcept Exception as e:\n    print(e)\n' > t.py && python3 t.py
