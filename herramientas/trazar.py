@@ -96,15 +96,31 @@ def ejecuta(entrada, programa="./programa"):
     return out
 
 
-def paradas(n, acaba=True):
+def conBuzon(lineas):
+    """Para el depurador, un programa con getLine no puede leer del teclado: GHCi lee de ahí las órdenes.
+    Se cambia cada getLine por buzon__ (del mismo largo), que da las líneas de la entrada una a una, y se pone una
+    línea de import delante: por eso las líneas del depurador se cuentan una menos."""
+    codigo = (RUTA / "programa.hs").read_text(encoding="utf-8")
+    codigo = ("import qualified Data.IORef as R__; import qualified System.IO.Unsafe as U__\n" + re.sub(r"\bgetLine\b", "buzon__", codigo)
+              + "\n\n{-# NOINLINE lineas__ #-}\nlineas__ :: R__.IORef [String]\nlineas__ = U__.unsafePerformIO (R__.newIORef " + json.dumps(lineas, ensure_ascii=False) + ")\n"
+              + "buzon__ :: IO String\nbuzon__ = do { (l : ls) <- R__.readIORef lineas__; R__.writeIORef lineas__ ls; return l }\n")
+    (RUTA / "buzon.hs").write_text(codigo, encoding="utf-8")
+
+
+def paradas(n, acaba=True, lineas=None):
     """Dónde se va parando el depurador de GHCi: [(lin, col, lin, col), …]"""
     ordenes = ":step main\n" + ":step\n" * n
+    fichero, menos = "programa.hs", 0
+    if lineas is not None:
+        conBuzon(lineas)
+        fichero, menos = "buzon.hs", 1
     # (con un cálculo que no acaba nunca, GHCi se queda esperando: se le corta y se mira hasta dónde ha llegado)
-    r = subprocess.run(["timeout", "25" if acaba else "5", "ghci", "-v1", "-ignore-dot-ghci", "programa.hs"], cwd=RUTA, input=ordenes, capture_output=True, text=True, env=ENTORNO, timeout=120)
+    r = subprocess.run(["timeout", "25" if acaba else "5", "ghci", "-v1", "-ignore-dot-ghci", fichero], cwd=RUTA, input=ordenes, capture_output=True, text=True, env=ENTORNO, timeout=120)
     out = []
-    for m in re.finditer(r"Stopped in [^,\s]+, programa\.hs:(?:\((\d+),(\d+)\)-\((\d+),(\d+)\)|(\d+):(\d+)(?:-(\d+))?)", r.stdout):
+    for m in re.finditer(r"Stopped in [^,\s]+, " + re.escape(fichero) + r":(?:\((\d+),(\d+)\)-\((\d+),(\d+)\)|(\d+):(\d+)(?:-(\d+))?)", r.stdout):
         g = m.groups()
-        out.append(tuple(int(x) for x in g[:4]) if g[0] else (int(g[4]), int(g[5]), int(g[4]), int(g[6] or g[5])))
+        t = tuple(int(x) for x in g[:4]) if g[0] else (int(g[4]), int(g[5]), int(g[4]), int(g[6] or g[5]))
+        out.append((t[0] - menos, t[1], t[2] - menos, t[3]))
     return out
 
 
@@ -164,7 +180,7 @@ def evalua(ruta, opciones, ejecucion):
         sys.exit(f"{ruta.name}: el evaluador falla con {e['fallo']!r} y GHC da {real!r}")
     # 2 · las ecuaciones, en el mismo orden que GHCi
     mias = [tuple(p["regla"]["rhs"]) for p in e["pasos"] if p["regla"].get("rhs") and p["regla"].get("mia", True) and p["regla"]["tipo"] != "caso"]
-    suyas = paradas(len(e["pasos"]) * 8 + 60, e["fallo"] != "<<loop>>")
+    suyas = paradas(len(e["pasos"]) * 8 + 60, e["fallo"] != "<<loop>>", None if "entrada" not in opciones else opciones["entrada"].rstrip("\n").split("\n"))
     conoce = set(suyas)
     mias2 = [s for s in mias if s in conoce]
     suyas2 = [s for s in suyas if s in set(mias)]
@@ -181,6 +197,9 @@ def traza(ruta):
     ruta = pathlib.Path(ruta)
     fuente = ruta.read_text(encoding="utf-8")
     opciones = {}
+    # lo que se teclea para getLine, si el programa lo necesita
+    teclado = ruta.with_suffix(".entrada")
+    entrada = teclado.read_text(encoding="utf-8") if teclado.exists() else None
     m = re.search(r"^-- visualizador: (.*)\n", fuente, re.M)
     codigo = re.sub(r"^-- visualizador: .*\n", "", fuente, flags=re.M)
     limpio = RUTA.parent / (RUTA.name + "-fuente.hs")
@@ -198,7 +217,10 @@ def traza(ruta):
         t.update(pasos=[], fallo=None)
         nota = f"{len(t['tipos']['filas'])} tipos"
     elif ok:
-        t["ejecucion"] = ejecuta(None)
+        t["ejecucion"] = ejecuta(teclado if entrada is not None else None)
+        if entrada is not None:
+            t["entrada"] = entrada
+            opciones["entrada"] = entrada
         if m and m.group(1).strip() == "sin pasos":
             nota = "(sin pasos)"
         else:

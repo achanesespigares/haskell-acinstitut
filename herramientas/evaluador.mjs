@@ -331,6 +331,11 @@ and [] = True
 and (x:xs) = x && and xs
 or [] = False
 or (x:xs) = x || or xs
+mapM_ _ [] = return ()
+mapM_ f (x:xs) = do
+  f x
+  mapM_ f xs
+forM_ xs f = mapM_ f xs
 all p xs = and (map p xs)
 any p xs = or (map p xs)
 elem _ [] = False
@@ -792,6 +797,7 @@ export function evalua(fuente, opciones = {}) {
 
   // ───────────── ejecutar main ─────────────
   const pasos = []; let salida = "", sent = -1; const nombres = new Map();
+  const entrada = opciones.entrada === undefined ? [] : opciones.entrada.replace(/\n$/, "").split("\n");
   for (const x of ds) if (x.d === "fun" && x.ecs[0].ps.length === 0 && x.n !== "main") nombres.set(x.n, () => caf(G.get(x.n)));
   const memoria = () => { if (opciones.comparte) { dueños = new Map(); for (const [n, f] of nombres) { const x = d(f()); if (x.t === "con" && x.n === ":") dueños.set(x, [n, 0]); } } const m = memoria_(); dueños = null; return m; };
   const memoria_ = () => [...nombres].map(([n, f]) => ({ nombre: n, ...retrato(f(), 0, n) })).concat(locales.filter(x => !hecho(x.dueno)).map(x => ({ nombre: x.nombre, de: x.de, ...retrato(x.nodo, 0, x.nombre) })));
@@ -848,7 +854,13 @@ export function evalua(fuente, opciones = {}) {
     const x = d(n);
     if (x.t === "do") return ejecuta(x);
     const f = x.t === "app" ? d(x.f) : x;
-    if (f.n === "getLine") throw new Error("getLine: aún no");
+    // getLine: la línea siguiente de la entrada (la del .entrada del programa), como si alguien la escribiera
+    if (f.n === "getLine") {
+      if (!entrada.length) throw new FalloHaskell("Prelude.getLine: end of file");
+      const l = entrada.shift();
+      pasos.push({ s: sent, expr: escribe(n).txt, marcas: [], regla: { tipo: "lee", texto: l }, mem: memoria(), lee: l + "\n" });
+      return { t: "str", v: l };
+    }
     if (f.n === "return" || f.n === "pure") return x.a[0];
     const s = f.n === "print" ? muestra(x.a[0]) + "\n" : deTexto(x.a[0]) + (f.n === "putStrLn" ? "\n" : "");
     salida += s;

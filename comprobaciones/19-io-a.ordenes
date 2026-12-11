@@ -1,0 +1,9 @@
+printf 'main :: IO ()\nmain = do\n  let x = putStrLn "uno"\n  putStrLn "dos"\n' > e1.hs && ghc -v0 e1.hs && ./e1 && ghc -v0 -Wall -fforce-recomp e1.hs 2>&1 | grep -o 'GHC-[0-9]*.*\|Defined but not used.*'
+printf 'main = print (length getLine)\n' > e2.hs && ghc -v0 e2.hs 2>&1 | grep -E 'error|No instance'
+printf 'main :: IO ()\nmain = map putStrLn ["a", "b"]\n' > e4.hs && ghc -v0 e4.hs 2>&1 | grep -E 'error|Couldn|with actual'
+printf 'main :: IO ()\nmain = mapM_ putStrLn ["a", "b"]\n' > e4b.hs && ghc -v0 e4b.hs && ./e4b
+printf 'import Data.Char (toUpper)\n\nmain :: IO ()\nmain = interact (map toUpper)\n' > e6.hs && ghc -v0 e6.hs && echo hola | ./e6
+printf 'acciones :: [IO ()]\nacciones = [putStrLn "a", putStrLn "b"]\n\nmain :: IO ()\nmain = sequence_ (reverse acciones)\n' > e8.hs && ghc -v0 e8.hs && ./e8
+printf 'linea 1\n' > notas.txt && printf 'main :: IO ()\nmain = do\n  texto <- readFile "notas.txt"\n  writeFile "notas.txt" (texto ++ "otra línea\\n")\n' > f1.hs && ghc -v0 f1.hs && (./f1 2>&1 | grep -o 'notas.txt: .*'; cat notas.txt)
+printf 'import System.IO (readFile%s)\n\nmain :: IO ()\nmain = do\n  texto <- readFile%s "notas.txt"\n  writeFile "notas.txt" (texto ++ "otra línea\\n")\n' "'" "'" > f2.hs && ghc -v0 f2.hs && ./f2 && cat notas.txt
+printf 'x = print("uno")\nprint(x)\n' > t.py && python3 t.py

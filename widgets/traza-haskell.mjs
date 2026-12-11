@@ -95,7 +95,7 @@ pre.th-codigo{ font:400 14px/1.85 var(--mono); background:var(--fondo); color:va
 .th-narr{ min-height:4.4em; padding:10px 12px; background:var(--suave); border-left:4px solid var(--acento); }
 .th-narr code{ font:500 13px/1 var(--mono); background:#fff; color:var(--tinta); padding:2px 5px; border-radius:4px; }
 pre.th-term{ padding:10px 12px; font:400 13px/1.45 var(--mono); background:#1B1B1B; color:#EDEDED; min-height:3em; white-space:pre; }
-pre.th-term .prompt{ color:#9A9A9A; } pre.th-term .err{ color:#F2A7B6; } pre.th-term .fin{ color:#9A9A9A; font-style:italic; } pre.th-term .nuevo{ background:#3A4A40; }
+pre.th-term .prompt{ color:#9A9A9A; } pre.th-term .lee{ color:#F2D48F; } pre.th-term .err{ color:#F2A7B6; } pre.th-term .fin{ color:#9A9A9A; font-style:italic; } pre.th-term .nuevo{ background:#3A4A40; }
 .th-mandos{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
 .th-mandos button{ font:600 14px/1 var(--titulo); min-height:40px; padding:0 14px; border:2px solid var(--tinta); background:#fff; color:var(--tinta); border-radius:6px; cursor:pointer; }
 .th-mandos button.pri{ background:var(--acento); border-color:var(--acento); color:#fff; }
@@ -315,7 +315,10 @@ function dibuja(el, C, D) {
     h += '<span class="prompt">$ </span>./programa\n';
     if (T) { q(".th-term").innerHTML = h + '<span class="nuevo">' + esc(D.ejecucion.salida) + '</span><span class="fin">(el programa ha terminado)</span>'; return; }
     let escrito = "";
-    pasos.slice(0, k + 1).forEach((p, i) => { if (p.escribe === undefined) return; escrito += p.escribe; h += i === k ? '<span class="nuevo">' + esc(p.escribe) + "</span>" : esc(p.escribe); });
+    pasos.slice(0, k + 1).forEach((p, i) => {
+      // lo que alguien teclea para getLine: en la terminal se ve, aunque no lo escriba el programa
+      if (p.lee !== undefined) { h += '<span class="lee' + (i === k ? " nuevo" : "") + '">' + esc(p.lee) + "</span>"; return; }
+      if (p.escribe === undefined) return; escrito += p.escribe; h += i === k ? '<span class="nuevo">' + esc(p.escribe) + "</span>" : esc(p.escribe); });
     const fin = k >= pasos.length || (pasos[k].regla.tipo === "falla");
     if (fin && D.fallo) h += '<span class="err">' + esc(D.ejecucion.salida.slice(escrito.length)) + "</span>";
     if (k >= pasos.length) h += '<span class="fin">(' + (D.fallo ? "el programa se ha parado; código de salida " + D.ejecucion.codigo_salida : "el programa ha terminado") + ")</span>";
@@ -349,7 +352,7 @@ function dibuja(el, C, D) {
     switch (r.tipo) {
       case "empieza": {
         const m = p.expr.match(/^(print|putStrLn|putStr) (.*)$/s);
-        const que = m ? (m[1] === "print" ? "pide escribir cuánto vale " + cod(m[2].replace(/^\((.*)\)$/, "$1")) : "pide escribir un texto") + "." : "empieza por " + cod(p.expr) + ".";
+        const que = m ? (m[1] === "print" ? "pide escribir cuánto vale " + cod(m[2].replace(/^\((.*)\)$/, "$1")) : "pide escribir un texto") + "." : p.expr === "getLine" ? "pide una línea al teclado, con " + cod("getLine") + "." : "tiene que hacer " + cod(p.expr) + ".";
         const t = trozo(p, "toca");
         return (p.s === 0 ? "El programa empieza por " + cod("main") + ", que " : "Ahora, " + cod("main") + " ") + que + (a && pasos[k + 1] && pasos[k + 1].regla.tipo === "sabido" ? "" : !t ? (m && m[1] !== "print" && !sigue(p) ? " El texto ya está: no hay nada que calcular." : sigue(p)) : m && m[1] === "print" && m[2].replace(/^\((.*)\)$/, "$1") === t ? "" : sigue(p));
       }
@@ -380,6 +383,7 @@ function dibuja(el, C, D) {
       case "si": return "La condición es " + cod(r.si ? "True" : "False") + ": queda lo que va detrás de " + cod(r.si ? "then" : "else") + "." + sigue(p);
       case "caso": return "Línea " + r.linea + ": este es el caso que encaja." + sigue(p);
       case "lambda": if (r.sec) return cod(r.antes) + " quiere decir " + cod(r.despues) + "." + aviso() + sigue(p); return "Se aplica la función" + (r.lig.length ? ", con " + lista(r.lig.map(x => cod(x.nombre) + " = " + cod(x.texto))) : "") + "." + aviso() + sigue(p);
+      case "lee": return cod("getLine") + " espera a que alguien escriba una línea y pulse Intro. Aquí se escribe " + cod(r.texto) + ", y eso es lo que da: un " + cod("String") + ".";
       case "escribe": return (a && a.s === p.s && a.regla.tipo === "empieza" ? "" : "Ya no queda nada que calcular. ") + "Escribe " + cod(r.texto.replace(/\n$/, "")) + " en la terminal.";
       case "falla": if (/^Non-exhaustive/.test(r.texto)) return "Se han probado todas, y <b>ninguna vale</b>. Para " + cod(r.dec ? r.dec.de : trozo(p, "toca")) + " no hay respuesta, así que el programa se para.";
         if (r.texto === "<<loop>>") { const b = a && a.regla.tipo === "nombre" ? cod(a.regla.nombre) : "ese nombre"; return "Para saber cuánto vale " + b + " hace falta saber cuánto vale… " + b + ". El cálculo <b>se muerde la cola</b>: el programa se da cuenta, se para y escribe " + cod(r.texto) + "."; } return cod(trozo(a || p, "toca") || p.expr) + " no se puede calcular. El programa se para aquí, y el motivo sale en la terminal: " + cod(r.texto) + ".";
