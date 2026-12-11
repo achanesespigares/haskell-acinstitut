@@ -362,11 +362,14 @@ instance Functor IO where
     return (f x)
 f <$> x = fmap f x
 instance Applicative [] where
+  pure x = [x]
   fs <*> xs = concatMap (\\f -> map f xs) fs
 instance Applicative Maybe where
+  pure x = Just x
   Just f <*> m = fmap f m
   Nothing <*> _ = Nothing
 instance Applicative (Either e) where
+  pure x = Right x
   Left e <*> _ = Left e
   Right f <*> r = fmap f r
 instance Applicative IO where
@@ -374,6 +377,23 @@ instance Applicative IO where
     f <- af
     x <- ax
     return (f x)
+instance Monad Maybe where
+  return x = Just x
+  Nothing >>= _ = Nothing
+  Just x >>= f = f x
+instance Monad (Either e) where
+  return x = Right x
+  Left e >>= _ = Left e
+  Right x >>= f = f x
+instance Monad [] where
+  return x = [x]
+  xs >>= f = concatMap f xs
+instance Monad IO where
+  a >>= f = do
+    x <- a
+    f x
+m >> k = m >>= \\_ -> k
+join mm = mm >>= id
 `;
 
 // ───────────────────────────── el grafo ─────────────────────────────
@@ -504,7 +524,7 @@ export function evalua(fuente, opciones = {}) {
   const tipos = opciones.tipos || {};
   (function anotaTipos(x) {
     if (!x || typeof x !== "object") return;
-    if (["lit", "var"].includes(x.k) && x.s0) x.tipo = tipos[[x.s0.lin, x.s0.col, x.s1.lin, x.s1.fin].join()];
+    if (["lit", "var", "do"].includes(x.k) && x.s0) x.tipo = tipos[[x.s0.lin, x.s0.col, x.s1.lin, x.s1.fin].join()];
     for (const [k, y] of Object.entries(x)) if (k !== "s0" && k !== "s1") anotaTipos(y);
   })(ds);
   const G = new Map(), CONS = new Map([["True", 0], ["False", 0], ["[]", 0], [":", 2], ["()", 0], ["Nothing", 0], ["Just", 1], ["Left", 1], ["Right", 1], ["LT", 0], ["EQ", 0], ["GT", 0]]);
@@ -523,11 +543,25 @@ export function evalua(fuente, opciones = {}) {
   const esAccion = x => x.t === "do" || (x.t === "fn" && !!x.acc && ACCIONES[x.n] === 0) || (x.t === "app" && !!d(x.f).acc && x.a.length === ACCIONES[d(x.f).n]);
   const claveTipo = x => (x.t === "num" ? { Int: "Int", int: "Integer", dbl: "Double" }[x.ty] : x.t === "chr" ? "Char" : x.t === "str" ? "[]" : x.t === "con" ? (esTupla(x.n) ? x.n : DUENO.get(x.n)) : esAccion(x) ? "IO" : "->");
   const INSTS = new Map();                // clase → tipos que tienen instancia
+  const RET = new Map();                  // «return Maybe» → la ecuación return x = Just x de la instancia
   const partesTipo = t => { const s = t.includes("=>") ? t.slice(t.indexOf("=>") + 2) : t, out = []; let n = 0, a = ""; for (let i = 0; i < s.length; i++) { const c = s[i]; if ("([".includes(c)) n++; if (")]".includes(c)) n--; if (!n && s.startsWith("->", i)) { out.push(a.trim()); a = ""; i++; continue; } a += c; } out.push(a.trim()); return out; };
+  // la cabeza de un tipo: «Maybe String» → Maybe, «[Int]» → [], «(Int, Char)» → (,)
+  const cabeza = t => { t = (t || "").trim(); while (/^\(.*\)$/.test(t) && !/,/.test(t.slice(1, -1).replace(/\([^()]*\)|\[[^\[\]]*\]/g, ""))) t = t.slice(1, -1).trim(); return t[0] === "[" ? "[]" : t[0] === "(" ? "(,)" : t.split(/\s+/)[0]; };
+  // do { x <- e; resto }  =  e >>= \x -> do { resto }   ·   do { e; resto }  =  e >> do { resto }   ·   do { e }  =  e
+  const sinDo = (st, tipo) => {
+    const [a, ...resto] = st;
+    if (!resto.length) return a.e;
+    const sigue = { k: "do", st: resto, tipo };
+    if (a.s === "let") return { k: "let", ds: a.ds, e: sigue };
+    if (a.s === "<-") return { k: "op", op: ">>=", x: a.e, y: { k: "lam", ps: [a.p], e: sigue } };
+    return { k: "op", op: ">>", x: a.e, y: sigue };
+  };
   const CONOCIDAS = { Show: { show: [1, 0] }, Eq: { "==": [2, 0], "/=": [2, 0] }, Ord: { compare: [2, 0], "<": [2, 0], "<=": [2, 0], ">": [2, 0], ">=": [2, 0] },
     Foldable: { foldr: [3, 2], sum: [1, 0], product: [1, 0], length: [1, 0], elem: [2, 1], toList: [1, 0] },
     // fmap mira el recipiente, que es el segundo dato; <*>, el primero (pure no se puede: depende del tipo del resultado)
-    Functor: { fmap: [2, 1] }, Applicative: { "<*>": [2, 0] } };
+    Functor: { fmap: [2, 1] }, Applicative: { "<*>": [2, 0] },
+    // >>= mira el primero; return no se despacha por los datos, sino por el tipo que dice GHC (RET)
+    Monad: { ">>=": [2, 0] } };
   const { ds: defectos } = sintaxis(DEFECTOS, fijas), DEF = new Map(defectos.filter(x => x.d === "fun").map(x => [x.n, x]));
   const metodo = (n, clase, ar, pos, def) => {
     if (G.get(n) && G.get(n).metodo) return G.get(n);
@@ -546,7 +580,8 @@ export function evalua(fuente, opciones = {}) {
     if (!INSTS.has(ins.clase)) INSTS.set(ins.clase, new Set()); INSTS.get(ins.clase).add(ins.tipo);
     const con_ = CONOCIDAS[ins.clase];
     if (con_) for (const [n, [ar, pos]] of Object.entries(con_)) metodo(n, ins.clase, ar, pos, DEF.has(n) ? grupo(DEF.get(n), false) : null);
-    for (const x of ins.ds) if (x.d === "fun") { const M = G.get(x.n); if (!M || !M.metodo) throw new Error("línea " + ins.lin + ": " + x.n + " no es un método de " + ins.clase); M.inst.set(ins.tipo, grupo(x, mia, ins.clase + " " + ins.tipo)); }
+    for (const x of ins.ds) if (x.d === "fun" && (x.n === "return" || x.n === "pure")) RET.set(x.n + " " + ins.tipo, grupo(x, mia, ins.clase + " " + ins.tipo));
+    for (const x of ins.ds) if (x.d === "fun" && x.n !== "return" && x.n !== "pure") { const M = G.get(x.n); if (!M || !M.metodo) throw new Error("línea " + ins.lin + ": " + x.n + " no es un método de " + ins.clase); M.inst.set(ins.tipo, grupo(x, mia, ins.clase + " " + ins.tipo)); }
   }
   const CAF = new Map();                  // los nombres sin argumentos del programa: se calculan una vez
   const caf = g => { if (!CAF.has(g.n)) CAF.set(g.n, { t: "caf", g, nombre: g.n }); return CAF.get(g.n); };
@@ -557,7 +592,7 @@ export function evalua(fuente, opciones = {}) {
       case "par": return pon(e.e, env);
       case "sig": return pon(e.e, env);
       case "lit": return e.t === "int" ? { ...conTipo(num(BigInt(e.v)), e.tipo), lit: e.v } : e.t === "frac" ? num(+e.v) : e.t === "char" ? { t: "chr", v: e.v } : texto(e.v);
-      case "var": { for (let s = env; s; s = s.mas) if (s.v.has(e.n)) return s.v.get(e.n); const g = opciones.deUnaVez && e.n === "length" ? null : G.get(e.n); if (g) return g.ar === 0 ? caf(g) : { t: "fn", n: e.n, g }; if (PRIM[e.n]) return PRIM[e.n].ar ? { t: "fn", n: e.n, tipo: e.tipo } : { t: "app", f: { t: "fn", n: e.n, tipo: e.tipo }, a: [] }; if (e.n in ACCIONES) return { t: "fn", n: e.n, acc: true }; if (e.n === "otherwise") return bool(true); throw new Error("el evaluador no conoce " + e.n); }
+      case "var": { for (let s = env; s; s = s.mas) if (s.v.has(e.n)) return s.v.get(e.n); const g = opciones.deUnaVez && e.n === "length" ? null : G.get(e.n); if (g) return g.ar === 0 ? caf(g) : { t: "fn", n: e.n, g }; if (PRIM[e.n]) return PRIM[e.n].ar ? { t: "fn", n: e.n, tipo: e.tipo } : { t: "app", f: { t: "fn", n: e.n, tipo: e.tipo }, a: [] }; if ((e.n === "return" || e.n === "pure") && e.tipo) { const t = cabeza(partesTipo(e.tipo).at(-1)), g = RET.get(e.n + " " + t) || RET.get("return " + t); if (g) return { t: "fn", n: e.n, g }; } if (e.n in ACCIONES) return { t: "fn", n: e.n, acc: true }; if (e.n === "otherwise") return bool(true); throw new Error("el evaluador no conoce " + e.n); }
       case "con": return aridadCon(e.n) === 0 ? con(e.n) : { t: "fn", n: e.n, con: true };
       case "neg": { const x = pon(e.e, env); return x.t === "num" && literal(e) ? { ...num(-x.v, x.ty), lit: x.lit && "-" + x.lit } : { t: "app", f: { t: "fn", n: "negate" }, a: [x] }; }
       case "op": return aplica(pon({ k: e.op[0] === ":" ? "con" : "var", n: e.op }, env), [pon(e.x, env), pon(e.y, env)]);
@@ -571,7 +606,9 @@ export function evalua(fuente, opciones = {}) {
       case "if": return { t: "if", c: pon(e.c, env), s: pon(e.t, env), n: pon(e.e, env) };
       case "let": return pon(e.e, local(e.ds, env));
       case "case": return { t: "case", x: pon(e.e, env), alts: e.alts, env };
-      case "do": return { t: "do", st: e.st, env, ...(e.deLib ? { lib: true } : {}) };
+      // un do que no es de IO (GHC dice su tipo: Maybe, Either, una lista) es otra forma de escribir >>=
+      case "do": if (e.tipo && !e.deLib && cabeza(e.tipo) !== "IO") return pon(sinDo(e.st, e.tipo), env);
+        return { t: "do", st: e.st, env, ...(e.deLib ? { lib: true } : {}) };
     }
     throw new Error("el evaluador aún no sabe de " + e.k);
   }

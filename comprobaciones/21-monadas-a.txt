@@ -1,0 +1,25 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+Just (Just "600 333 444")
+(Just 5,Nothing)
+Just "600 333 444"
+(Just 4,Just 4)
+[(1,'a'),(1,'b'),(2,'a'),(2,'b')]
+[(1,'a'),(1,'b'),(2,'a'),(2,'b')]
+(Just 4,Nothing)
+(Nothing,Just 5)
+Just 6
+[1,10,2,20,3,30]
+[1,10,2,20,3,30]
+(Just "600 333 444",Nothing)
+[1,2,3]
+(Just [3,1,2],Nothing)
+(código de salida 0)
+$ printf 'apodos :: [(String, String)]\napodos = [("Lu", "Luis")]\n\nmain :: IO ()\nmain = do\n  nombre <- lookup "Lu" apodos\n  putStrLn nombre\n' > e4.hs && ghc -v0 e4.hs 2>&1 | grep -E 'error|match'
+e4.hs:6:13: error: [GHC-83865]
+    • Couldn't match type ‘Maybe’ with ‘IO’
+$ printf 'apodos = {"Lu": "Luis"}\nagenda = {"Luis": "600 333 444"}\ndef telefono(a):\n    n = apodos.get(a)\n    if n is None:\n        return None\n    return agenda.get(n)\nprint(telefono("Lu"), telefono("Pepe"))\nprint([(n, c) for n in [1, 2] for c in "ab"])\n' > t.py && python3 t.py
+600 333 444 None
+[(1, 'a'), (1, 'b'), (2, 'a'), (2, 'b')]

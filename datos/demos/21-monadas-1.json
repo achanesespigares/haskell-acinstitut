@@ -1,0 +1,49 @@
+{
+ "id": "21-monadas-1",
+ "titulo": "return al final no hace nada",
+ "enunciado": "m >>= return = m",
+ "para": "para cualquier m :: Maybe a",
+ "induccion": null,
+ "casos_de": "m",
+ "cierre": "un `Maybe` es `Nothing` o es `Just x`. Así que poner `return` al final de una cadena **nunca** cambia nada.",
+ "casos": [
+  {
+   "titulo": "Si m es Nothing",
+   "pasos": [
+    {
+     "e": "Nothing >>= return",
+     "dice": "Primer caso: la gincana ya ha terminado antes de empezar."
+    },
+    {
+     "e": "Nothing",
+     "por": "definición de >>=",
+     "dice": "`Nothing >>= _ = Nothing`: la función, que aquí es `return`, ni se usa. Es el lado derecho."
+    }
+   ]
+  },
+  {
+   "titulo": "Si m es Just x",
+   "pasos": [
+    {
+     "e": "Just x >>= return",
+     "dice": "Segundo caso: hay algo dentro, que se llama `x`."
+    },
+    {
+     "e": "return x",
+     "por": "definición de >>=",
+     "dice": "`Just x >>= f = f x`, con `f = return`."
+    },
+    {
+     "e": "Just x",
+     "por": "definición de return",
+     "dice": "En `Maybe`, `return x = Just x`. Ha llegado al lado derecho."
+    }
+   ]
+  }
+ ],
+ "comprobado": {
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "fuente": "21-monadas.json",
+  "huella": "87801f943a6ab694"
+ }
+}

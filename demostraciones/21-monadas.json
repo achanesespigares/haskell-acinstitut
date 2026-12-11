@@ -1,0 +1,66 @@
+{
+ "lean_defs": "-- El >>= y el return de Maybe, escritos en Lean con las mismas ecuaciones que en Haskell.\n-- enlazaM es >>= para Option (el Maybe de Lean) y devuelveM es return.\ndef enlazaM : Option α → (α → Option β) → Option β\n  | none, _ => none\n  | some x, f => f x\ndef devuelveM (x : α) : Option α := some x",
+ "demos": [
+  {
+   "id": "21-monadas-1",
+   "titulo": "return al final no hace nada",
+   "enunciado": "m >>= return = m",
+   "para": "para cualquier m :: Maybe a",
+   "lean_vars": "(m : Option α)",
+   "lean_enunciado": "enlazaM m devuelveM = m",
+   "induccion": null,
+   "casos_de": "m",
+   "lean_casos": ["none", "some x"],
+   "cierre": "un `Maybe` es `Nothing` o es `Just x`. Así que poner `return` al final de una cadena **nunca** cambia nada.",
+   "casos": [
+    {
+     "titulo": "Si m es Nothing",
+     "pasos": [
+      {"e": "Nothing >>= return", "l": "enlazaM none devuelveM", "dice": "Primer caso: la gincana ya ha terminado antes de empezar."},
+      {"e": "Nothing", "l": "none", "por": "definición de >>=", "dice": "`Nothing >>= _ = Nothing`: la función, que aquí es `return`, ni se usa. Es el lado derecho."}
+     ]
+    },
+    {
+     "titulo": "Si m es Just x",
+     "pasos": [
+      {"e": "Just x >>= return", "l": "enlazaM (some x) devuelveM", "dice": "Segundo caso: hay algo dentro, que se llama `x`."},
+      {"e": "return x", "l": "devuelveM x", "por": "definición de >>=", "dice": "`Just x >>= f = f x`, con `f = return`."},
+      {"e": "Just x", "l": "some x", "por": "definición de return", "dice": "En `Maybe`, `return x = Just x`. Ha llegado al lado derecho."}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "21-monadas-2",
+   "titulo": "Agrupar los pasos da igual",
+   "enunciado": "(m >>= f) >>= g = m >>= (\\x -> f x >>= g)",
+   "para": "para cualquier m :: Maybe a y cualesquiera f y g",
+   "lean_vars": "(m : Option α) (f : α → Option β) (g : β → Option γ)",
+   "lean_enunciado": "enlazaM (enlazaM m f) g = enlazaM m (fun x => enlazaM (f x) g)",
+   "induccion": null,
+   "casos_de": "m",
+   "lean_casos": ["none", "some x"],
+   "cierre": "un `Maybe` es `Nothing` o es `Just x`. Así que da igual hacer primero `m >>= f` y luego `>>= g`, o meter el segundo paso dentro del primero: los paréntesis de una cadena de `>>=` **no importan**.",
+   "casos": [
+    {
+     "titulo": "Si m es Nothing",
+     "pasos": [
+      {"e": "(Nothing >>= f) >>= g", "l": "enlazaM (enlazaM none f) g", "dice": "Se empieza por el lado izquierdo: primero `f`, y después `g`."},
+      {"e": "Nothing >>= g", "l": "enlazaM none g", "por": "definición de >>=", "dice": "El `Nothing` de dentro no deja pasar a `f`."},
+      {"e": "Nothing", "l": "none", "por": "definición de >>=", "dice": "Ni a `g`."},
+      {"e": "Nothing >>= (\\x -> f x >>= g)", "l": "enlazaM none (fun x => enlazaM (f x) g)", "por": "definición de >>=, al revés", "dice": "La misma ecuación, leída de derecha a izquierda: `Nothing` es `Nothing >>= cualquier cosa`. Es el lado derecho."}
+     ]
+    },
+    {
+     "titulo": "Si m es Just x",
+     "pasos": [
+      {"e": "(Just x >>= f) >>= g", "l": "enlazaM (enlazaM (some x) f) g", "dice": "Ahora hay algo dentro."},
+      {"e": "f x >>= g", "l": "enlazaM (f x) g", "por": "definición de >>=", "dice": "`Just x >>= f = f x`, en el paréntesis de dentro. No se sabe qué da `f x`, y no hace falta."},
+      {"e": "(\\x -> f x >>= g) x", "l": "(fun y => enlazaM (f y) g) x", "por": "aplicar una lambda, al revés", "dice": "Aplicar la lambda `\\x -> f x >>= g` a `x` da `f x >>= g`. Leído al revés, `f x >>= g` es esa lambda aplicada a `x`."},
+      {"e": "Just x >>= (\\x -> f x >>= g)", "l": "enlazaM (some x) (fun y => enlazaM (f y) g)", "por": "definición de >>=, al revés", "dice": "Y `Just x >>= h` es `h x`, al revés. Es el lado derecho."}
+     ]
+    }
+   ]
+  }
+ ]
+}
