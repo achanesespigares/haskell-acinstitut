@@ -1,0 +1,3 @@
+rm -rf prueba/dist-newstyle && cd prueba && cabal run -v0 prueba
+cd lib && rm -f entorno && cabal install -v0 --lib QuickCheck --package-env ./entorno && ghc -package-env ./entorno conmap.hs 2>&1 | grep -E "error|hidden package ‘containers-0.8.1’"
+cd lib && rm -f entorno2 conmap && cabal install -v0 --lib QuickCheck containers --package-env ./entorno2 && ghc -v0 -package-env ./entorno2 conmap.hs && ./conmap

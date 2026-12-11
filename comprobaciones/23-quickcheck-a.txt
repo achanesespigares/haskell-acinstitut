@@ -1,0 +1,53 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+-- 1 · La primera propiedad
+prop_dosVeces: 50 OK, 0 fallan, 0 se rinden, de 50
+-- 2 · Un contraejemplo, encogido
+prop_girar: 0 OK, 50 fallan, 0 se rinden, de 50
+  contraejemplos: [["[0]","[1]"],["[1]","[0]"]]
+([1,0],[0,1],False)
+prop_girarBien: 50 OK, 0 fallan, 0 se rinden, de 50
+-- 3 · Lo que no ve
+prop_euler: 0 OK, 50 fallan, 0 se rinden, de 50
+  contraejemplos: [["40"],["44"],["49"]]
+(1681,1681,2491,2491)
+n < 1000, con 10000 pruebas: 5 OK, 0 fallan, 0 se rinden, de 5
+|n| <= 99, con 10000 pruebas: 5 OK, 0 fallan, 0 se rinden, de 5
+-- 4 · Las leyes, a prueba
+prop_fmapId (sin shrink): 0 OK, 50 fallan, 0 se rinden, de 50
+  con dos números distintos: 50 de 50
+  encogidas: 0
+(Par 1 0,False)
+prop_trans: 0 OK, 43 fallan, 7 se rinden, de 50
+  con la fracción del medio de denominador 0: 43 de 43
+-- 5 · La grieta del 22
+prop_igual: 0 OK, 50 fallan, 0 se rinden, de 50
+  un solo carácter, letra y no ASCII: 50 de 50
+(["el","\241u"],["el","u"])
+("\"\\15034\"",True,'\15034',' ')
+(128,'\DEL')
+-- 6 · Dentro de QuickCheck
+transitiva con pequena: 0 OK, 50 fallan, 0 se rinden, de 50
+  con la fracción del medio de denominador 0: 50 de 50
+prop_fmapId con el shrink de las parejas: 0 OK, 50 fallan, 0 se rinden, de 50
+  contraejemplos: [["ParA (Par 0 1)"],["ParA (Par 1 0)"]]
+-- Conexiones
+(61917364224,61917364224)
+-- Ejercicios
+1 · alReves xs == xs: 0 OK, 50 fallan, 0 se rinden, de 50
+  contraejemplos: [["[0,1]"],["[1,0]"]]
+2 · longitudes: 50 OK, 0 fallan, 0 se rinden, de 50
+3 · ordenada (sort xs): 50 OK, 0 fallan, 0 se rinden, de 50
+3 · ordenada ((\_ -> []) xs): 50 OK, 0 fallan, 0 se rinden, de 50
+(["a\241o","nuevo"],["a","o","nuevo"])
+5 · n * n >= 0: 50 OK, 0 fallan, 0 se rinden, de 50
+-9223372036709301616
+6 · segunda ley con el Par tramposo: 0 OK, 50 fallan, 0 se rinden, de 50
+  con dos números distintos: 50 de 50
+(Par 3 1,Par 1 3)
+7 · prop_fmapId con el shrink de dos listas: 0 OK, 50 fallan, 0 se rinden, de 50
+  contraejemplos: [["ParB (Par 0 1)"],["ParB (Par 1 0)"]]
+8 · transitiva con positiva: 0 OK, 0 fallan, 50 se rinden, de 50
+(código de salida 0)

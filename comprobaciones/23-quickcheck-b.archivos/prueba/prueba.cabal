@@ -1,0 +1,9 @@
+cabal-version:      3.18
+name:               prueba
+version:            0.1.0.0
+
+executable prueba
+    main-is:          Main.hs
+    build-depends:    base ^>=4.22, containers ^>=0.8, QuickCheck ^>=2.19
+    hs-source-dirs:   app
+    default-language: GHC2021

@@ -288,6 +288,13 @@ takeWhile _ [] = []
 takeWhile p (x:xs)
   | p x = x : takeWhile p xs
   | otherwise = []
+dropWhile _ [] = []
+dropWhile p (x:xs)
+  | p x = dropWhile p xs
+  | otherwise = x : xs
+words s = words' (dropWhile isSpace s)
+words' [] = []
+words' t = takeWhile (not . isSpace) t : words (dropWhile (not . isSpace) t)
 (x:_) !! 0 = x
 (_:xs) !! n = xs !! (n - 1)
 length [] = 0
