@@ -1,0 +1,13 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+(4,54,(1,9))
+5. Data.Map: size (fromList [(a, roto)]): 1
+5. Data.Map.Strict: size (fromList [(a, roto)]): se para (divide by zero)
+seq [roto] 5: 5
+force [roto] `seq` 5: se para (divide by zero)
+6. seq (Just roto) 5: 5
+6. force (Just roto) `seq` 5: se para (divide by zero)
+6. force (3, [1, 2]) `seq` 5: 5
+(código de salida 0)

@@ -71,7 +71,9 @@ export function sintaxis(txt, fijas = { ...FIJAS }) {
   const hecho = (e, de) => { e.s0 = T[de]; e.s1 = T[p - 1]; return e; };
 
   function exp() { const de = p; const e = opexp(); if (es("::")) { p++; const t = tipo(); return hecho({ k: "sig", e, tipo: t }, de); } return e; }
-  function esOp() { const t = mira(); if (t.k === "vop" || t.k === "cop") return t.v; if (t.v === "~" && t.k === "rop") return null; if (es("`")) return T[p + 1].v; return null; }
+  // un patrón con ! delante (BangPatterns, que GHC2021 trae puesto): «!» pegado a lo que sigue, y detrás de un espacio, un paréntesis, un corchete o una coma
+  function bang(j = 0) { const t = mira(j), s = T[p + j + 1], a = T[p + j - 1]; return t.k === "vop" && t.v === "!" && !!s && s.pos === t.posfin && (!a || a.posfin < t.pos || ["(", "[", ","].includes(a.v)); }
+  function esOp() { const t = mira(); if (bang()) return null; if (t.k === "vop" || t.k === "cop") return t.v; if (t.v === "~" && t.k === "rop") return null; if (es("`")) return T[p + 1].v; return null; }
   function comeOp() { if (es("`")) { p++; const t = T[p++]; come("`"); return t.v; } return T[p++].v; }
   function opexp() {
     const de = p, xs = [], ops = [], des = [];
@@ -119,9 +121,10 @@ export function sintaxis(txt, fijas = { ...FIJAS }) {
     if (es("<-")) { p++; return hecho({ s: "<-", p: aPatron(e), e: exp() }, de); }
     return hecho({ s: "e", e }, de);
   }
-  const empiezaAexp = () => { const t = mira(); return ["vid", "cid", "int", "frac", "char", "str"].includes(t.k) || es("(") || es("[") || es("_"); };
+  const empiezaAexp = () => { const t = mira(); return ["vid", "cid", "int", "frac", "char", "str"].includes(t.k) || es("(") || es("[") || es("_") || bang(); };
   function aexp() {
     const de = p, t = mira();
+    if (bang()) { p++; return hecho({ k: "bang", e: aexp() }, de); }
     if (t.k === "vid") { p++; if (es("@") && T[p].pos === t.posfin) { p++; return hecho({ k: "como", n: t.v, e: aexp() }, de); } return hecho({ k: "var", n: t.v }, de); }
     if (t.k === "cid") { p++; return hecho({ k: "con", n: t.v }, de); }
     if (t.k === "int" || t.k === "frac" || t.k === "char" || t.k === "str") { p++; return hecho({ k: "lit", t: t.k, v: t.v }, de); }
@@ -156,7 +159,7 @@ export function sintaxis(txt, fijas = { ...FIJAS }) {
       case "op": if (e.op[0] === ":") return { k: "con", n: e.op, ps: [aPatron(e.x), aPatron(e.y)] }; break;
       case "tupla": return { k: "con", n: "(" + ",".repeat(e.xs.length - 1) + ")", ps: e.xs.map(aPatron) };
       case "lista": return e.xs.reduceRight((r, x) => ({ k: "con", n: ":", ps: [aPatron(x), r] }), { k: "con", n: "[]", ps: [] });
-      case "como": return { k: "como", n: e.n, p: aPatron(e.e) };
+      case "como": return { k: "como", n: e.n, p: aPatron(e.e) }; case "bang": return { k: "bang", p: aPatron(e.e) };
     }
     falla("eso no es un patrón");
   }
@@ -544,6 +547,8 @@ export function evalua(fuente, opciones = {}) {
     if (p.k === "_") return true;
     if (p.k === "var") { v.set(p.n, n); return true; }
     if (p.k === "como") { v.set(p.n, n); return encaja(p.p, n, v); }
+    // !x: antes de seguir, lo que llega se calcula por fuera, como con seq
+    if (p.k === "bang") { const y = d(n); if (!hecho(y)) return { falta: y }; return encaja(p.p, n, v); }
     let x = d(n); if (!hecho(x)) return { falta: x };
     if (p.k === "lit") { if (p.t === "str") { return encaja([...p.v].reduceRight((r, c) => ({ k: "con", n: ":", ps: [{ k: "lit", t: "char", v: c }, r] }), { k: "con", n: "[]", ps: [] }), x, v); } return p.t === "char" ? x.v === p.v : x.ty !== "dbl" ? x.v === BigInt(p.v) : x.v === +p.v; }
     if (x.t === "str") { const c = comoCon(x); delete x.v; Object.assign(x, c); x.texto = true; }
@@ -758,6 +763,7 @@ export function evalua(fuente, opciones = {}) {
     if (p.k === "var") { v.set(p.n, { t: "libre", n: p.n }); return p.n; }
     if (p.k === "_") return "_"; if (p.k === "lit") return p.t === "char" ? "'" + p.v + "'" : p.t === "str" ? '"' + p.v + '"' : p.v;
     if (p.k === "como") return p.n + "@" + patron(p.p, v, 11);
+    if (p.k === "bang") return "!" + patron(p.p, v, 11);
     if (esTupla(p.n)) return "(" + p.ps.map(q => patron(q, v)).join(", ") + ")";
     if (p.n === ":") { const t = patron(p.ps[0], v, 6) + ":" + patron(p.ps[1], v, 5); return "(" + t + ")"; }
     return p.ps.length ? (prec > 10 ? "(" : "") + p.n + " " + p.ps.map(q => patron(q, v, 11)).join(" ") + (prec > 10 ? ")" : "") : p.n;

@@ -1,0 +1,28 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+(54,54,6.0,6.0)
+(código de salida 0)
+$ ghc -v0 -rtsopts -fforce-recomp programa.hs && for c in suma sumaBang sumaX mediaDos mediaUna mapa mapaStrict; do printf '%s: ' $c; ./programa $c +RTS -s 2>&1 | grep -E 'maximum residency' | sed 's/^ *\([0-9,]*\) bytes maximum residency.*/~\1 bytes/'; done
+suma: ~604,113,160 bytes
+sumaBang: ~44,328 bytes
+sumaX: ~604,113,160 bytes
+mediaDos: ~256,925,400 bytes
+mediaUna: ~44,328 bytes
+mapa: ~44,104,176 bytes
+mapaStrict: ~44,328 bytes
+$ ghc -v0 -O -rtsopts -fforce-recomp programa.hs -o optimizado && for c in suma sumaBang mediaDos mediaUna mapa mapaStrict; do printf 'con -O, %s: ' $c; ./optimizado $c +RTS -s 2>&1 | grep -E 'maximum residency' | sed 's/^ *\([0-9,]*\) bytes maximum residency.*/~\1 bytes/'; done
+con -O, suma: ~44,328 bytes
+con -O, sumaBang: ~44,328 bytes
+con -O, mediaDos: ~234,642,656 bytes
+con -O, mediaUna: ~44,328 bytes
+con -O, mapa: ~24,773,416 bytes
+con -O, mapaStrict: ~44,328 bytes
+$ for c in mediaDos mapa; do rm -f programa.hp; ./programa $c +RTS -hT -i0.02 > /dev/null; printf 'import sys\nm=[s for s in open("programa.hp").read().split("BEGIN_SAMPLE")[1:]]\nf=lambda s:[l.split("\\t") for l in s.splitlines()[1:] if "\\t" in l]\nb=max(m,key=lambda s:sum(int(v) for _,v in f(s)))\nt=sum(int(v) for _,v in f(b))\nprint("~"+sys.argv[1], ", ".join("%%s %%.1f%%%%"%%(n.split(".")[-1],100*int(v)/t) for n,v in sorted(f(b),key=lambda x:-int(x[1]))[:2]))\n' > top.py && python3 top.py $c; done
+~mediaDos : 60.0%, D# 40.0%
+~mapa THUNK 95.0%, STACK 3.4%
+$ printf 'import tracemalloc\ntracemalloc.start()\nxs = [float(i) for i in range(1, 10**7 + 1)]\nprint(sum(xs) / len(xs))\nprint("~lista: pico de %%.0f MB" %% (tracemalloc.get_traced_memory()[1] / 1e6))\ng = (float(i) for i in range(1, 6))\nprint(sum(g), len(list(g)))\n' > t.py && python3 t.py
+5000000.5
+~lista: pico de 329 MB
+15.0 0
