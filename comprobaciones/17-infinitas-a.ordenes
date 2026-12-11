@@ -1,0 +1,4 @@
+printf 'takeWhile (< 30) (map (^ 2) [1 ..])\n' | ghci -v0 2>&1
+(printf 'filter (< 30) (map (^ 2) [1 ..])\n' | timeout 5 ghci -v0 2>&1; echo " código $?") | sed 's/\*\*\* Exception.*//'
+(printf 'filter (< 5) [1 ..]\n' | timeout 5 ghci -v0 2>&1; echo " código $?") | sed 's/\*\*\* Exception.*//'
+printf 'from itertools import count, islice, takewhile, cycle, repeat\nprint(list(islice((n for n in count(1) if n %% 2 == 0), 3)))\nprint(list(takewhile(lambda x: x < 30, (n * n for n in count(1)))))\nprint(list(zip(count(1), "hola")))\nprint(list(islice(cycle([1, 2, 3]), 7)), list(repeat("a", 3)))\ng = (n * n for n in count(1))\nprint(list(islice(g, 3)), list(islice(g, 3)))\n' > t.py && python3 t.py
