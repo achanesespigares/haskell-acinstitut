@@ -87,10 +87,7 @@ main = print (dobel 4)
 
 ## Probar tu propio código
 
-Tienes dos formas, y las dos usan el compilador de verdad:
-
-- **En el navegador, sin instalar nada**: el [Haskell Playground](https://play.haskell.org/), la página oficial para probar Haskell. Necesitas conexión: el programa se compila en su servidor.
-- **En tu ordenador**: instala Haskell con [GHCup](https://www.haskell.org/ghcup/). Trae GHC, el compilador, y GHCi, que verás en el capítulo 1.
+Para eso está el [Laboratorio](laboratorio.md). Allí escribes tu programa, o empiezas por uno del libro, y lo ves paso a paso con el mismo visualizador de los capítulos, comprobado con GHC de verdad. También explica cómo usar el [Haskell Playground](https://play.haskell.org/), la página oficial para probar Haskell, y cómo instalar Haskell en tu ordenador con [GHCup](https://www.haskell.org/ghcup/).
 
 ## Comprobado con el compilador
 

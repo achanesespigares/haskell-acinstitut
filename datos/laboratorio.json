@@ -1,0 +1,825 @@
+[
+{
+"nombre": "00-como-leer-1",
+"capitulo": "Cómo leer este libro",
+"titulo": "El doble de una suma",
+"codigo": "doble :: Int -> Int\ndoble x = x + x\n\nmain :: IO ()\nmain = print (doble (3 + 4))\n"
+},
+{
+"nombre": "00-como-leer-2",
+"capitulo": "Cómo leer este libro",
+"titulo": "Una lista sin final",
+"codigo": "main :: IO ()\nmain = do\n  let lista = [10 ..]\n  print (take 2 lista)\n"
+},
+{
+"nombre": "00-como-leer-3",
+"capitulo": "Cómo leer este libro",
+"titulo": "Un nombre mal escrito",
+"codigo": "doble :: Int -> Int\ndoble x = x + x\n\nmain :: IO ()\nmain = print (dobel 4)\n"
+},
+{
+"nombre": "01-ghci-1",
+"capitulo": "Capítulo 1 · GHC y GHCi",
+"titulo": "El mayor de dos números",
+"codigo": "main :: IO ()\nmain = print (max (2 + 3) 4)\n"
+},
+{
+"nombre": "01-ghci-2",
+"capitulo": "Capítulo 1 · GHC y GHCi",
+"titulo": "El doble del doble",
+"codigo": "doble :: Int -> Int\ndoble x = x + x\n\nmain :: IO ()\nmain = print (doble (doble 3))\n"
+},
+{
+"nombre": "01-ghci-3",
+"capitulo": "Capítulo 1 · GHC y GHCi",
+"titulo": "La hoja de cálculo",
+"codigo": "main :: IO ()\nmain = print total\n\ntotal :: Int\ntotal = precio * unidades\n\nprecio :: Int\nprecio = 5\n\nunidades :: Int\nunidades = 3\n"
+},
+{
+"nombre": "01-ghci-4",
+"capitulo": "Capítulo 1 · GHC y GHCi",
+"titulo": "Hola, mundo",
+"codigo": "main :: IO ()\nmain = putStrLn \"Hola, mundo\"\n"
+},
+{
+"nombre": "01-ghci-5",
+"capitulo": "Capítulo 1 · GHC y GHCi",
+"titulo": "Una promesa incumplida",
+"codigo": "doble :: Int -> Int\ndoble x = putStrLn \"Hola\"\n\nmain :: IO ()\nmain = print (doble 4)\n"
+},
+{
+"nombre": "01-ghci-6",
+"capitulo": "Capítulo 1 · GHC y GHCi",
+"titulo": "El doble de «tres»",
+"codigo": "doble :: Int -> Int\ndoble x = x + x\n\nmain :: IO ()\nmain = print (doble \"tres\")\n"
+},
+{
+"nombre": "01-ghci-7",
+"capitulo": "Capítulo 1 · GHC y GHCi",
+"titulo": "Una división imposible",
+"codigo": "main :: IO ()\nmain = print bueno\n\nbueno :: Int\nbueno = 7 `div` 2\n\nroto :: Int\nroto = 7 `div` 0\n"
+},
+{
+"nombre": "01-ghci-8",
+"capitulo": "Capítulo 1 · GHC y GHCi",
+"titulo": "Ahora alguien pregunta",
+"codigo": "main :: IO ()\nmain = print roto\n\nroto :: Int\nroto = 7 `div` 0\n"
+},
+{
+"nombre": "02-nombres-1",
+"capitulo": "Capítulo 2 · Nombres que no cambian",
+"titulo": "x es x + 1",
+"codigo": "main :: IO ()\nmain = print x\n\nx :: Int\nx = x + 1\n"
+},
+{
+"nombre": "02-nombres-2",
+"capitulo": "Capítulo 2 · Nombres que no cambian",
+"titulo": "Un nombre, dos valores",
+"codigo": "main :: IO ()\nmain = print precio\n\nprecio :: Int\nprecio = 5\n\nprecio :: Int\nprecio = 7\n"
+},
+{
+"nombre": "02-nombres-3",
+"capitulo": "Capítulo 2 · Nombres que no cambian",
+"titulo": "Dos canastas",
+"codigo": "canasta :: Int -> Int\ncanasta puntos = puntos + 2\n\ndescanso :: Int\ndescanso = 40\n\nminuto21 :: Int\nminuto21 = canasta descanso\n\nminuto22 :: Int\nminuto22 = canasta minuto21\n\nmain :: IO ()\nmain = do\n  print minuto22\n  print descanso\n"
+},
+{
+"nombre": "02-nombres-4",
+"capitulo": "Capítulo 2 · Nombres que no cambian",
+"titulo": "Tres con descuento",
+"codigo": "pagar :: Int -> Int\npagar precio = total - descuento\n  where\n    total = precio * 3\n    descuento = total `div` 10\n\nmain :: IO ()\nmain = print (pagar 20)\n",
+"opciones": {
+"nombres": true
+}
+},
+{
+"nombre": "02-nombres-5",
+"capitulo": "Capítulo 2 · Nombres que no cambian",
+"titulo": "Dos que se llaman igual",
+"codigo": "precio :: Int\nprecio = 100\n\ndoble :: Int -> Int\ndoble precio = precio + precio\n\nmain :: IO ()\nmain = do\n  print (doble 7)\n  print precio\n"
+},
+{
+"nombre": "02-nombres-6",
+"capitulo": "Capítulo 2 · Nombres que no cambian",
+"titulo": "Una lista de unos",
+"codigo": "main :: IO ()\nmain = print (take 3 unos)\n\nunos :: [Int]\nunos = 1 : unos\n"
+},
+{
+"nombre": "03-tipos-3",
+"capitulo": "Capítulo 3 · Tipos y números",
+"titulo": "La mitad, con conversión",
+"codigo": "mitad :: Double\nmitad = fromIntegral (length \"sol\") / 2\n\nmain :: IO ()\nmain = print mitad\n",
+"opciones": {
+"deUnaVez": true
+}
+},
+{
+"nombre": "03-tipos-4",
+"capitulo": "Capítulo 3 · Tipos y números",
+"titulo": "El reloj da la vuelta",
+"codigo": "tope :: Int\ntope = maxBound\n\nmain :: IO ()\nmain = do\n  print tope\n  print (tope + 1)\n"
+},
+{
+"nombre": "03-tipos-5",
+"capitulo": "Capítulo 3 · Tipos y números",
+"titulo": "Doscientos minutos",
+"codigo": "horas :: Int -> Int\nhoras minutos = minutos `div` 60\n\nresto :: Int -> Int\nresto minutos = minutos `mod` 60\n\nmain :: IO ()\nmain = do\n  print (horas 200)\n  print (resto 200)\n  print (200 / 60)\n"
+},
+{
+"nombre": "03-tipos-6",
+"capitulo": "Capítulo 3 · Tipos y números",
+"titulo": "Un doble para todos",
+"codigo": "doble :: Num a => a -> a\ndoble x = x + x\n\nmain :: IO ()\nmain = do\n  print (doble 3)\n  print (doble 1.5)\n"
+},
+{
+"nombre": "04-decidir-1",
+"capitulo": "Capítulo 4 · Decidir: guardas y patrones",
+"titulo": "El valor absoluto",
+"codigo": "valorAbsoluto :: Int -> Int\nvalorAbsoluto x\n  | x >= 0    = x\n  | otherwise = -x\n\nmain :: IO ()\nmain = do\n  print (valorAbsoluto (-5))\n  print (valorAbsoluto 3)\n",
+"opciones": {
+"decide": true
+}
+},
+{
+"nombre": "04-decidir-2",
+"capitulo": "Capítulo 4 · Decidir: guardas y patrones",
+"titulo": "¿Aprobado o sobresaliente?",
+"codigo": "nota :: Double -> String\nnota n\n  | n >= 5    = \"aprobado\"\n  | n >= 9    = \"sobresaliente\"\n  | otherwise = \"suspenso\"\n\nmain :: IO ()\nmain = putStrLn (nota 9.5)\n",
+"opciones": {
+"decide": true
+}
+},
+{
+"nombre": "04-decidir-3",
+"capitulo": "Capítulo 4 · Decidir: guardas y patrones",
+"titulo": "Ni frío ni calor",
+"codigo": "clima :: Int -> String\nclima grados\n  | grados < 10 = \"frío\"\n  | grados > 25 = \"calor\"\n\nmain :: IO ()\nmain = do\n  putStrLn (clima 30)\n  putStrLn (clima 18)\n",
+"opciones": {
+"decide": true
+}
+},
+{
+"nombre": "04-decidir-4",
+"capitulo": "Capítulo 4 · Decidir: guardas y patrones",
+"titulo": "El podio",
+"codigo": "medalla :: Int -> String\nmedalla 1 = \"oro\"\nmedalla 2 = \"plata\"\nmedalla 3 = \"bronce\"\nmedalla _ = \"nada\"\n\nmain :: IO ()\nmain = do\n  putStrLn (medalla 2)\n  putStrLn (medalla 7)\n",
+"opciones": {
+"decide": true
+}
+},
+{
+"nombre": "04-decidir-5",
+"capitulo": "Capítulo 4 · Decidir: guardas y patrones",
+"titulo": "Piedra, papel o tijera",
+"codigo": "gana :: String -> String -> Bool\ngana \"piedra\" \"tijera\" = True\ngana \"tijera\" \"papel\"  = True\ngana \"papel\"  \"piedra\" = True\ngana _        _        = False\n\nmain :: IO ()\nmain = do\n  print (gana \"tijera\" \"papel\")\n  print (gana \"papel\" \"papel\")\n",
+"opciones": {
+"decide": true
+}
+},
+{
+"nombre": "04-decidir-6",
+"capitulo": "Capítulo 4 · Decidir: guardas y patrones",
+"titulo": "Un «y» hecho en casa",
+"codigo": "y :: Bool -> Bool -> Bool\ny False _ = False\ny True  b = b\n\nmain :: IO ()\nmain = do\n  print (y (3 > 2) (2 > 5))\n  print (y False (1 `div` 0 == 1))\n",
+"opciones": {
+"decide": true
+}
+},
+{
+"nombre": "05-recursion-1",
+"capitulo": "Capítulo 5 · Repetir sin bucles: la recursión",
+"titulo": "La suma hasta 4",
+"codigo": "suma :: Int -> Int\nsuma 0 = 0\nsuma n = n + suma (n - 1)\n\nmain :: IO ()\nmain = print (suma 4)\n",
+"opciones": {
+"calla": [
+"-"
+]
+}
+},
+{
+"nombre": "05-recursion-2",
+"capitulo": "Capítulo 5 · Repetir sin bucles: la recursión",
+"titulo": "¿Cuántas cifras tiene 2026?",
+"codigo": "cifras :: Int -> Int\ncifras n\n  | n < 10    = 1\n  | otherwise = 1 + cifras (n `div` 10)\n\nmain :: IO ()\nmain = print (cifras 2026)\n",
+"opciones": {
+"calla": [
+"div"
+]
+}
+},
+{
+"nombre": "05-recursion-3",
+"capitulo": "Capítulo 5 · Repetir sin bucles: la recursión",
+"titulo": "El máximo común divisor",
+"codigo": "mcd :: Int -> Int -> Int\nmcd a 0 = a\nmcd a b = mcd b (a `mod` b)\n\nmain :: IO ()\nmain = print (mcd 48 18)\n"
+},
+{
+"nombre": "05-recursion-4",
+"capitulo": "Capítulo 5 · Repetir sin bucles: la recursión",
+"titulo": "Fibonacci",
+"codigo": "fib :: Int -> Int\nfib 0 = 0\nfib 1 = 1\nfib n = fib (n - 1) + fib (n - 2)\n\nmain :: IO ()\nmain = print (fib 4)\n",
+"opciones": {
+"arbol": "fib",
+"calla": [
+"-"
+]
+}
+},
+{
+"nombre": "05-recursion-5",
+"capitulo": "Capítulo 5 · Repetir sin bucles: la recursión",
+"titulo": "La suma, con acumulador",
+"codigo": "sumaCon :: Int -> Int -> Int\nsumaCon total 0 = total\nsumaCon total n = sumaCon (total + n) (n - 1)\n\nmain :: IO ()\nmain = print (sumaCon 0 4)\n",
+"opciones": {
+"calla": [
+"-"
+]
+}
+},
+{
+"nombre": "06-listas-1",
+"capitulo": "Capítulo 6 · Listas",
+"titulo": "El total del tique",
+"codigo": "total :: [Int] -> Int\ntotal []       = 0\ntotal (x : xs) = x + total xs\n\nmain :: IO ()\nmain = print (total [12, 7, 30, 5])\n",
+"opciones": {
+"decide": true
+}
+},
+{
+"nombre": "06-listas-2",
+"capitulo": "Capítulo 6 · Listas",
+"titulo": "Todo por dos",
+"codigo": "dobla :: [Int] -> [Int]\ndobla []       = []\ndobla (x : xs) = 2 * x : dobla xs\n\ntique :: [Int]\ntique = [12, 7, 30]\n\ndoble :: [Int]\ndoble = dobla tique\n\nmain :: IO ()\nmain = do\n  print doble\n  print tique\n",
+"opciones": {
+"comparte": true
+}
+},
+{
+"nombre": "06-listas-3",
+"capitulo": "Capítulo 6 · Listas",
+"titulo": "Delante y detrás",
+"codigo": "tique :: [Int]\ntique = [7, 30]\n\nnuevo :: [Int]\nnuevo = 12 : tique\n\nlargo :: [Int]\nlargo = tique ++ [5]\n\nmain :: IO ()\nmain = do\n  print nuevo\n  print largo\n",
+"opciones": {
+"comparte": true
+}
+},
+{
+"nombre": "06-listas-4",
+"capitulo": "Capítulo 6 · Listas",
+"titulo": "El tercer vagón",
+"codigo": "main :: IO ()\nmain = print ([12, 7, 30, 5] !! 2)\n"
+},
+{
+"nombre": "06-listas-5",
+"capitulo": "Capítulo 6 · Listas",
+"titulo": "Las aes de «casa»",
+"codigo": "cuentaA :: String -> Int\ncuentaA [] = 0\ncuentaA (letra : resto)\n  | letra == 'a' = 1 + cuentaA resto\n  | otherwise    = cuentaA resto\n\nmain :: IO ()\nmain = print (cuentaA \"casa\")\n"
+},
+{
+"nombre": "06-listas-6",
+"capitulo": "Capítulo 6 · Listas",
+"titulo": "El primero de nada",
+"codigo": "primero :: [Int] -> Int\nprimero (x : _) = x\n\nmain :: IO ()\nmain = do\n  print (primero [4, 5])\n  print (primero [])\n",
+"opciones": {
+"decide": true
+}
+},
+{
+"nombre": "07-map-filter-1",
+"capitulo": "Capítulo 7 · Funciones que reciben funciones: map y filter",
+"titulo": "El brazo con la herramienta doble",
+"codigo": "doble :: Int -> Int\ndoble x = 2 * x\n\naplica :: (Int -> Int) -> [Int] -> [Int]\naplica _ []       = []\naplica f (x : xs) = f x : aplica f xs\n\nmain :: IO ()\nmain = print (aplica doble [12, 7, 30, 5])\n"
+},
+{
+"nombre": "07-map-filter-3",
+"capitulo": "Capítulo 7 · Funciones que reciben funciones: map y filter",
+"titulo": "El IVA, con una lambda",
+"codigo": "masIva :: [Double] -> [Double]\nmasIva precios = map (\\p -> p * 1.21) precios\n\nmain :: IO ()\nmain = print (masIva [10, 4])\n"
+},
+{
+"nombre": "07-map-filter-4",
+"capitulo": "Capítulo 7 · Funciones que reciben funciones: map y filter",
+"titulo": "La compuerta: quitar los ceros",
+"codigo": "quedan :: (Int -> Bool) -> [Int] -> [Int]\nquedan _ [] = []\nquedan p (x : xs)\n  | p x       = x : quedan p xs\n  | otherwise = quedan p xs\n\nmain :: IO ()\nmain = print (quedan (/= 0) [3, 0, 5, 0])\n",
+"opciones": {
+"decide": true
+}
+},
+{
+"nombre": "07-map-filter-5",
+"capitulo": "Capítulo 7 · Funciones que reciben funciones: map y filter",
+"titulo": "Los caros, con IVA",
+"codigo": "precios :: [Double]\nprecios = [12, 7, 30, 5]\n\ncaros :: [Double]\ncaros = map (* 1.21) (filter (> 10) precios)\n\nmain :: IO ()\nmain = print caros\n",
+"opciones": {
+"nombres": true
+}
+},
+{
+"nombre": "07-map-filter-6",
+"capitulo": "Capítulo 7 · Funciones que reciben funciones: map y filter",
+"titulo": "Dos vagones de un tren infinito",
+"codigo": "main :: IO ()\nmain = print (take 2 (map (* 10) [1 ..]))\n"
+},
+{
+"nombre": "08-plegar-1",
+"capitulo": "Capítulo 8 · Plegar: foldr y foldl",
+"titulo": "Juntar los tiques",
+"codigo": "junta :: (Int -> Int -> Int) -> Int -> [Int] -> Int\njunta _ z []       = z\njunta f z (x : xs) = f x (junta f z xs)\n\nmain :: IO ()\nmain = print (junta (+) 0 [12, 7, 30, 5])\n"
+},
+{
+"nombre": "08-plegar-3",
+"capitulo": "Capítulo 8 · Plegar: foldr y foldl",
+"titulo": "La calculadora que no calcula",
+"codigo": "main :: IO ()\nmain = print (foldl (+) 0 [12, 7, 30, 5])\n"
+},
+{
+"nombre": "08-plegar-4",
+"capitulo": "Capítulo 8 · Plegar: foldr y foldl",
+"titulo": "Restar por la derecha y por la izquierda",
+"codigo": "main :: IO ()\nmain = print (foldr (-) 0 [1, 2, 3], foldl (-) 0 [1, 2, 3])\n"
+},
+{
+"nombre": "08-plegar-5",
+"capitulo": "Capítulo 8 · Plegar: foldr y foldl",
+"titulo": "La calculadora que suma de verdad",
+"codigo": "import Data.List (foldl')\n\nmain :: IO ()\nmain = print (foldl' (+) 0 [12, 7, 30, 5])\n"
+},
+{
+"nombre": "08-plegar-6",
+"capitulo": "Capítulo 8 · Plegar: foldr y foldl",
+"titulo": "Todos menores que 3",
+"codigo": "todas :: [Bool] -> Bool\ntodas bs = foldr (&&) True bs\n\nmain :: IO ()\nmain = print (todas (map (< 3) [1 ..]))\n"
+},
+{
+"nombre": "09-a-medias-2",
+"capitulo": "Capítulo 9 · Aplicar a medias y componer",
+"titulo": "Sumar 10 a cada uno",
+"codigo": "suma :: Int -> Int -> Int\nsuma x y = x + y\n\nmain :: IO ()\nmain = print (map (suma 10) [1, 2, 3])\n"
+},
+{
+"nombre": "09-a-medias-3",
+"capitulo": "Capítulo 9 · Aplicar a medias y componer",
+"titulo": "todas, sin bs",
+"codigo": "todas :: [Bool] -> Bool\ntodas = foldr (&&) True\n\nmain :: IO ()\nmain = print (todas [True, False])\n"
+},
+{
+"nombre": "09-a-medias-4",
+"capitulo": "Capítulo 9 · Aplicar a medias y componer",
+"titulo": "Primero sumar, después doblar",
+"codigo": "doble :: Int -> Int\ndoble x = 2 * x\n\nmain :: IO ()\nmain = print ((doble . (+ 1)) 5)\n"
+},
+{
+"nombre": "09-a-medias-5",
+"capitulo": "Capítulo 9 · Aplicar a medias y componer",
+"titulo": "Sumar y doblar, de una pasada",
+"codigo": "doble :: Int -> Int\ndoble x = 2 * x\n\nmain :: IO ()\nmain = print (map (doble . (+ 1)) [12, 7])\n"
+},
+{
+"nombre": "09-a-medias-6",
+"capitulo": "Capítulo 9 · Aplicar a medias y componer",
+"titulo": "alReves, sin datos",
+"codigo": "alReves :: [Int] -> [Int]\nalReves = foldl (flip (:)) []\n\nmain :: IO ()\nmain = print (alReves [1, 2, 3])\n"
+},
+{
+"nombre": "10-demostrar-1",
+"capitulo": "Capítulo 10 · Demostrar con igualdades",
+"titulo": "Girar y enganchar, o enganchar y girar",
+"codigo": "alReves :: [Int] -> [Int]\nalReves []       = []\nalReves (x : xs) = alReves xs ++ [x]\n\nmain :: IO ()\nmain = print (alReves ([1, 2] ++ [3]), alReves [1, 2] ++ alReves [3])\n"
+},
+{
+"nombre": "10-demostrar-2",
+"capitulo": "Capítulo 10 · Demostrar con igualdades",
+"titulo": "Tres vagones, de dos maneras",
+"codigo": "main :: IO ()\nmain = print (length ([1, 2] ++ [3]), length [1, 2] + length [3])\n"
+},
+{
+"nombre": "10-demostrar-3",
+"capitulo": "Capítulo 10 · Demostrar con igualdades",
+"titulo": "La ley, en un tren infinito",
+"codigo": "doble :: Int -> Int\ndoble x = 2 * x\n\nmain :: IO ()\nmain = print (take 2 (map doble (map (+ 1) [1 ..])), take 2 (map (doble . (+ 1)) [1 ..]))\n"
+},
+{
+"nombre": "11-data-2",
+"capitulo": "Capítulo 11 · data: sumas y productos",
+"titulo": "El área de un rectángulo",
+"codigo": "data Figura = Circulo Double | Rectangulo Double Double\n\narea :: Figura -> Double\narea (Circulo r)      = pi * r * r\narea (Rectangulo b h) = b * h\n\nmain :: IO ()\nmain = print (area (Rectangulo 3 4))\n",
+"opciones": {
+"decide": true
+}
+},
+{
+"nombre": "11-data-3",
+"capitulo": "Capítulo 11 · data: sumas y productos",
+"titulo": "Las áreas de dos figuras",
+"codigo": "data Figura = Circulo Double | Rectangulo Double Double\n\narea :: Figura -> Double\narea (Circulo r)      = pi * r * r\narea (Rectangulo b h) = b * h\n\nmain :: IO ()\nmain = print (map area [Circulo 1, Rectangulo 2 3])\n"
+},
+{
+"nombre": "11-data-4",
+"capitulo": "Capítulo 11 · data: sumas y productos",
+"titulo": "Mover un punto",
+"codigo": "data Punto = Punto Double Double\n  deriving (Show, Eq)\n\nmueve :: Double -> Punto -> Punto\nmueve d (Punto x y) = Punto (x + d) y\n\nmain :: IO ()\nmain = do\n  print (mueve 1 (Punto 2 3))\n  print (Punto 1 2 == Punto 2 1)\n"
+},
+{
+"nombre": "11-data-5",
+"capitulo": "Capítulo 11 · data: sumas y productos",
+"titulo": "Después del rojo",
+"codigo": "data Semaforo = Rojo | Ambar | Verde\n\nsiguiente :: Semaforo -> Semaforo\nsiguiente s = case s of\n  Rojo  -> Verde\n  Verde -> Ambar\n  Ambar -> Rojo\n\nnombre :: Semaforo -> String\nnombre Rojo  = \"rojo\"\nnombre Ambar = \"ámbar\"\nnombre Verde = \"verde\"\n\nmain :: IO ()\nmain = putStrLn (nombre (siguiente Rojo))\n"
+},
+{
+"nombre": "11-data-6",
+"capitulo": "Capítulo 11 · data: sumas y productos",
+"titulo": "Una lista hecha a mano",
+"codigo": "data Lista = Vacia | Vagon Int Lista\n\nlongitud :: Lista -> Int\nlongitud Vacia           = 0\nlongitud (Vagon _ resto) = 1 + longitud resto\n\nmain :: IO ()\nmain = print (longitud (Vagon 12 (Vagon 7 Vacia)))\n"
+},
+{
+"nombre": "12-maybe-either-2",
+"capitulo": "Capítulo 12 · Maybe y Either",
+"titulo": "Buscar a Eva",
+"codigo": "agenda :: [(String, String)]\nagenda = [(\"Ana\", \"600 111 222\"), (\"Luis\", \"600 333 444\")]\n\ntelefono :: String -> [(String, String)] -> Maybe String\ntelefono _ [] = Nothing\ntelefono n ((nombre, tel) : resto)\n  | n == nombre = Just tel\n  | otherwise   = telefono n resto\n\nmain :: IO ()\nmain = print (telefono \"Eva\" agenda)\n",
+"opciones": {
+"decide": true
+}
+},
+{
+"nombre": "12-maybe-either-3",
+"capitulo": "Capítulo 12 · Maybe y Either",
+"titulo": "Usar la respuesta",
+"codigo": "import Data.Maybe (fromMaybe)\n\nagenda :: [(String, String)]\nagenda = [(\"Ana\", \"600 111 222\"), (\"Luis\", \"600 333 444\")]\n\naviso :: Maybe String -> String\naviso Nothing  = \"no está en la agenda\"\naviso (Just t) = t\n\nmain :: IO ()\nmain = do\n  putStrLn (aviso (lookup \"Luis\" agenda))\n  putStrLn (fromMaybe \"no está\" (lookup \"Eva\" agenda))\n"
+},
+{
+"nombre": "12-maybe-either-4",
+"capitulo": "Capítulo 12 · Maybe y Either",
+"titulo": "El primero de cada lista",
+"codigo": "primero :: [Int] -> Maybe Int\nprimero []      = Nothing\nprimero (x : _) = Just x\n\nmain :: IO ()\nmain = print (map primero [[3, 1], [], [7]])\n"
+},
+{
+"nombre": "12-maybe-either-5",
+"capitulo": "Capítulo 12 · Maybe y Either",
+"titulo": "Dividir 12",
+"codigo": "divide :: Int -> Int -> Either String Int\ndivide _ 0 = Left \"no se divide entre 0\"\ndivide a b = Right (a `div` b)\n\nmain :: IO ()\nmain = print (map (divide 12) [4, 0, 5])\n"
+},
+{
+"nombre": "12-maybe-either-6",
+"capitulo": "Capítulo 12 · Maybe y Either",
+"titulo": "El teléfono de Lu",
+"codigo": "apodos :: [(String, String)]\napodos = [(\"Lu\", \"Luis\"), (\"Anita\", \"Ana\")]\n\nagenda :: [(String, String)]\nagenda = [(\"Ana\", \"600 111 222\"), (\"Luis\", \"600 333 444\")]\n\ntelefonoDe :: String -> Maybe String\ntelefonoDe apodo = case lookup apodo apodos of\n  Nothing     -> Nothing\n  Just nombre -> lookup nombre agenda\n\nmain :: IO ()\nmain = print (telefonoDe \"Lu\")\n"
+},
+{
+"nombre": "13-arboles-2",
+"capitulo": "Capítulo 13 · Árboles",
+"titulo": "Contar los nodos",
+"codigo": "data Arbol a = Vacio | Nodo (Arbol a) a (Arbol a)\n\ntamano :: Arbol a -> Int\ntamano Vacio        = 0\ntamano (Nodo i _ d) = tamano i + 1 + tamano d\n\nmain :: IO ()\nmain = print (tamano (Nodo (Nodo Vacio 10 Vacio) 20 (Nodo Vacio 30 Vacio)))\n",
+"opciones": {
+"arbol": "tamano"
+}
+},
+{
+"nombre": "13-arboles-3",
+"capitulo": "Capítulo 13 · Árboles",
+"titulo": "De árbol a lista",
+"codigo": "data Arbol a = Vacio | Nodo (Arbol a) a (Arbol a)\n\nenOrden :: Arbol a -> [a]\nenOrden Vacio        = []\nenOrden (Nodo i x d) = enOrden i ++ [x] ++ enOrden d\n\nmain :: IO ()\nmain = print (enOrden (Nodo (Nodo Vacio 10 Vacio) 20 (Nodo Vacio 30 Vacio)))\n"
+},
+{
+"nombre": "13-arboles-4",
+"capitulo": "Capítulo 13 · Árboles",
+"titulo": "¿Es socio el 50?",
+"codigo": "data Arbol a = Vacio | Nodo (Arbol a) a (Arbol a)\n\nsocios :: Arbol Int\nsocios = Nodo (Nodo (Nodo Vacio 10 Vacio) 20 (Nodo Vacio 30 Vacio))\n              40\n              (Nodo (Nodo Vacio 50 Vacio) 60 (Nodo Vacio 70 Vacio))\n\nesta :: Int -> Arbol Int -> Bool\nesta _ Vacio = False\nesta x (Nodo i y d)\n  | x < y     = esta x i\n  | x > y     = esta x d\n  | otherwise = True\n\nmain :: IO ()\nmain = print (esta 50 socios)\n",
+"opciones": {
+"decide": true
+}
+},
+{
+"nombre": "13-arboles-5",
+"capitulo": "Capítulo 13 · Árboles",
+"titulo": "Meter el 25",
+"codigo": "data Arbol a = Vacio | Nodo (Arbol a) a (Arbol a)\n  deriving Show\n\ninserta :: Int -> Arbol Int -> Arbol Int\ninserta x Vacio = Nodo Vacio x Vacio\ninserta x (Nodo i y d)\n  | x < y     = Nodo (inserta x i) y d\n  | x > y     = Nodo i y (inserta x d)\n  | otherwise = Nodo i y d\n\nviejo :: Arbol Int\nviejo = Nodo (Nodo Vacio 10 Vacio) 20 (Nodo Vacio 30 Vacio)\n\nnuevo :: Arbol Int\nnuevo = inserta 25 viejo\n\nmain :: IO ()\nmain = do\n  print nuevo\n  print viejo\n",
+"opciones": {
+"comparte": true
+}
+},
+{
+"nombre": "13-arboles-6",
+"capitulo": "Capítulo 13 · Árboles",
+"titulo": "Buscar en un árbol torcido",
+"codigo": "data Arbol a = Vacio | Nodo (Arbol a) a (Arbol a)\n\ntorcido :: Arbol Int\ntorcido = Nodo Vacio 1 (Nodo Vacio 2 (Nodo Vacio 3 (Nodo Vacio 4 Vacio)))\n\nesta :: Int -> Arbol Int -> Bool\nesta _ Vacio = False\nesta x (Nodo i y d)\n  | x < y     = esta x i\n  | x > y     = esta x d\n  | otherwise = True\n\nmain :: IO ()\nmain = print (esta 4 torcido)\n",
+"opciones": {
+"decide": true
+}
+},
+{
+"nombre": "14-clases-1",
+"capitulo": "Capítulo 14 · Clases de tipos",
+"titulo": "Meter a Eva",
+"codigo": "data Arbol a = Vacio | Nodo (Arbol a) a (Arbol a)\n\ninserta :: Ord a => a -> Arbol a -> Arbol a\ninserta x Vacio = Nodo Vacio x Vacio\ninserta x (Nodo i y d)\n  | x < y     = Nodo (inserta x i) y d\n  | x > y     = Nodo i y (inserta x d)\n  | otherwise = Nodo i y d\n\nenOrden :: Arbol a -> [a]\nenOrden Vacio        = []\nenOrden (Nodo i x d) = enOrden i ++ [x] ++ enOrden d\n\nmain :: IO ()\nmain = print (enOrden (inserta \"Eva\" (Nodo Vacio \"Luis\" Vacio)))\n"
+},
+{
+"nombre": "14-clases-2",
+"capitulo": "Capítulo 14 · Clases de tipos",
+"titulo": "1/2 y 2/4, con deriving",
+"codigo": "data Fraccion = Fraccion Int Int\n  deriving Eq\n\nmain :: IO ()\nmain = print (Fraccion 1 2 == Fraccion 2 4)\n"
+},
+{
+"nombre": "14-clases-3",
+"capitulo": "Capítulo 14 · Clases de tipos",
+"titulo": "1/2 y 2/4, con instancia",
+"codigo": "data Fraccion = Fraccion Int Int\n\ninstance Eq Fraccion where\n  Fraccion a b == Fraccion c d = a * d == b * c\n\nmain :: IO ()\nmain = print (Fraccion 1 2 == Fraccion 2 4, Fraccion 1 2 /= Fraccion 2 4)\n"
+},
+{
+"nombre": "14-clases-4",
+"capitulo": "Capítulo 14 · Clases de tipos",
+"titulo": "Escribir 3/4",
+"codigo": "data Fraccion = Fraccion Int Int\n\ninstance Show Fraccion where\n  show (Fraccion a b) = show a ++ \"/\" ++ show b\n\nmain :: IO ()\nmain = print (Fraccion 3 4)\n"
+},
+{
+"nombre": "14-clases-5",
+"capitulo": "Capítulo 14 · Clases de tipos",
+"titulo": "¿Es grande?",
+"codigo": "data Figura = Circulo Double | Rectangulo Double Double\n\ndata Segmento = Segmento Double Double\n\nclass Medible a where\n  medida :: a -> Double\n  grande :: a -> Bool\n  grande x = medida x > 10\n\ninstance Medible Figura where\n  medida (Circulo r)      = pi * r * r\n  medida (Rectangulo b h) = b * h\n\ninstance Medible Segmento where\n  medida (Segmento a b) = abs (b - a)\n\nmain :: IO ()\nmain = print (grande (Rectangulo 3 4), grande (Segmento 2 5))\n"
+},
+{
+"nombre": "14-clases-6",
+"capitulo": "Capítulo 14 · Clases de tipos",
+"titulo": "Sumar un árbol",
+"codigo": "data Arbol a = Vacio | Nodo (Arbol a) a (Arbol a)\n\ninstance Foldable Arbol where\n  foldr _ z Vacio        = z\n  foldr f z (Nodo i x d) = foldr f (f x (foldr f z d)) i\n\nsocios :: Arbol Int\nsocios = Nodo (Nodo Vacio 10 Vacio) 20 (Nodo Vacio 30 Vacio)\n\nmain :: IO ()\nmain = print (sum socios)\n"
+},
+{
+"nombre": "15-map-set-1",
+"capitulo": "Capítulo 15 · Map y Set",
+"titulo": "La agenda, en un mapa",
+"codigo": "import qualified Data.Map as Map\n\nagenda :: Map.Map String String\nagenda = Map.fromList [(\"Luis\", \"600 333 444\"), (\"Ana\", \"600 111 222\")]\n\nmain :: IO ()\nmain = do\n  print (Map.lookup \"Ana\" agenda)\n  print (Map.lookup \"Eva\" agenda)\n"
+},
+{
+"nombre": "15-map-set-2",
+"capitulo": "Capítulo 15 · Map y Set",
+"titulo": "Dar de alta a Eva",
+"codigo": "import qualified Data.Map as Map\n\nagenda :: Map.Map String String\nagenda = Map.fromList [(\"Ana\", \"600 111 222\"), (\"Luis\", \"600 333 444\")]\n\nnueva :: Map.Map String String\nnueva = Map.insert \"Eva\" \"600 555 666\" agenda\n\nmain :: IO ()\nmain = do\n  print nueva\n  print (Map.size agenda, Map.size nueva)\n"
+},
+{
+"nombre": "15-map-set-3",
+"capitulo": "Capítulo 15 · Map y Set",
+"titulo": "Contar palabras",
+"codigo": "import qualified Data.Map as Map\n\ncuenta :: [String] -> Map.Map String Int\ncuenta []       = Map.empty\ncuenta (p : ps) = Map.insertWith (+) p 1 (cuenta ps)\n\nmain :: IO ()\nmain = print (cuenta [\"la\", \"casa\", \"la\", \"luz\"])\n"
+},
+{
+"nombre": "15-map-set-4",
+"capitulo": "Capítulo 15 · Map y Set",
+"titulo": "Las letras de dos palabras",
+"codigo": "import qualified Data.Set as Set\n\na :: Set.Set Char\na = Set.fromList \"mississippi\"\n\nb :: Set.Set Char\nb = Set.fromList \"missouri\"\n\nmain :: IO ()\nmain = do\n  print a\n  print (Set.intersection a b, Set.member 'p' b)\n"
+},
+{
+"nombre": "15-map-set-5",
+"capitulo": "Capítulo 15 · Map y Set",
+"titulo": "Las letras de «pala»",
+"codigo": "import qualified Data.Map as Map\n\nletras :: String -> Map.Map Char Int\nletras = foldr (\\c m -> Map.insertWith (+) c 1 m) Map.empty\n\nmain :: IO ()\nmain = print (letras \"pala\")\n"
+},
+{
+"nombre": "16-pereza-1",
+"capitulo": "Capítulo 16 · La pereza",
+"titulo": "Una caja que nadie abre",
+"codigo": "main :: IO ()\nmain = print (fst (3, roto))\n\nroto :: Int\nroto = 7 `div` 0\n"
+},
+{
+"nombre": "16-pereza-2",
+"capitulo": "Capítulo 16 · La pereza",
+"titulo": "Contar sin abrir",
+"codigo": "main :: IO ()\nmain = print (length [roto, 2])\n\nroto :: Int\nroto = 7 `div` 0\n"
+},
+{
+"nombre": "16-pereza-3",
+"capitulo": "Capítulo 16 · La pereza",
+"titulo": "La cadena de las preguntas",
+"codigo": "doble :: Int -> Int\ndoble x = 2 * x\n\nprimero :: [Int] -> Int\nprimero (x : _) = x\n\nmain :: IO ()\nmain = print (primero (map doble [1, 2, 3]))\n"
+},
+{
+"nombre": "16-pereza-4",
+"capitulo": "Capítulo 16 · La pereza",
+"titulo": "Un if que es una función",
+"codigo": "si :: Bool -> a -> a -> a\nsi True  a _ = a\nsi False _ b = b\n\nmain :: IO ()\nmain = print (si (3 > 2) 10 roto)\n\nroto :: Int\nroto = 7 `div` 0\n"
+},
+{
+"nombre": "16-pereza-5",
+"capitulo": "Capítulo 16 · La pereza",
+"titulo": "Abrir solo por fuera",
+"codigo": "caja :: Maybe Int\ncaja = if 3 > 2 then Just roto else Nothing\n\nmain :: IO ()\nmain = print (seq caja 5)\n\nroto :: Int\nroto = 7 `div` 0\n"
+},
+{
+"nombre": "16-pereza-6",
+"capitulo": "Capítulo 16 · La pereza",
+"titulo": "Abierta una vez, abierta para siempre",
+"codigo": "doble :: Int -> Int\ndoble x = 2 * x\n\nxs :: [Int]\nxs = map doble [1, 2, 3]\n\nmain :: IO ()\nmain = do\n  print (length xs)\n  print (sum xs)\n"
+},
+{
+"nombre": "17-infinitas-1",
+"capitulo": "Capítulo 17 · Listas infinitas",
+"titulo": "Tres pares de un rollo sin final",
+"codigo": "main :: IO ()\nmain = print (take 3 (filter even [1 ..]))\n"
+},
+{
+"nombre": "17-infinitas-2",
+"capitulo": "Capítulo 17 · Listas infinitas",
+"titulo": "Los cuadrados menores que 30",
+"codigo": "cuadrados :: [Int]\ncuadrados = map (^ 2) [1 ..]\n\nmain :: IO ()\nmain = print (takeWhile (< 30) cuadrados)\n"
+},
+{
+"nombre": "17-infinitas-3",
+"capitulo": "Capítulo 17 · Listas infinitas",
+"titulo": "Numerar sin contar",
+"codigo": "main :: IO ()\nmain = print (zip [1 ..] \"hola\")\n"
+},
+{
+"nombre": "17-infinitas-4",
+"capitulo": "Capítulo 17 · Listas infinitas",
+"titulo": "La raíz de 2, aproximación a aproximación",
+"codigo": "siguiente :: Double -> Double -> Double\nsiguiente n x = (x + n / x) / 2\n\ndentroDe :: Double -> [Double] -> Double\ndentroDe eps (a : b : resto)\n  | abs (a - b) <= eps = b\n  | otherwise          = dentroDe eps (b : resto)\n\nmain :: IO ()\nmain = print (dentroDe 0.001 (iterate (siguiente 2) 1))\n"
+},
+{
+"nombre": "17-infinitas-5",
+"capitulo": "Capítulo 17 · Listas infinitas",
+"titulo": "Una torre de filtros",
+"codigo": "noMultiplo :: Int -> Int -> Bool\nnoMultiplo p x = x `mod` p /= 0\n\ncriba :: [Int] -> [Int]\ncriba (p : xs) = p : criba (filter (noMultiplo p) xs)\n\nprimos :: [Int]\nprimos = criba [2 ..]\n\nmain :: IO ()\nmain = print (take 4 primos)\n"
+},
+{
+"nombre": "17-infinitas-6",
+"capitulo": "Capítulo 17 · Listas infinitas",
+"titulo": "Fibonacci, mordiéndose la cola",
+"codigo": "fibs :: [Integer]\nfibs = 0 : 1 : zipWith (+) fibs (drop 1 fibs)\n\nmain :: IO ()\nmain = print (take 6 fibs)\n",
+"opciones": {
+"comparte": true
+}
+},
+{
+"nombre": "18-cara-1",
+"capitulo": "Capítulo 18 · Cuando la pereza sale cara",
+"titulo": "El acumulador que no acumula",
+"codigo": "suma :: Int -> [Int] -> Int\nsuma acc []       = acc\nsuma acc (x : xs) = suma (acc + x) xs\n\nmain :: IO ()\nmain = print (suma 0 [12, 7, 30, 5])\n"
+},
+{
+"nombre": "18-cara-2",
+"capitulo": "Capítulo 18 · Cuando la pereza sale cara",
+"titulo": "Fregar sobre la marcha",
+"codigo": "suma :: Int -> [Int] -> Int\nsuma !acc []       = acc\nsuma !acc (x : xs) = suma (acc + x) xs\n\nmain :: IO ()\nmain = print (suma 0 [12, 7, 30, 5])\n"
+},
+{
+"nombre": "18-cara-3",
+"capitulo": "Capítulo 18 · Cuando la pereza sale cara",
+"titulo": "Una pareja de platos sin fregar",
+"codigo": "import Data.List (foldl')\n\npaso :: (Double, Double) -> Double -> (Double, Double)\npaso (s, n) x = (s + x, n + 1)\n\ndividir :: (Double, Double) -> Double\ndividir (s, n) = s / n\n\nmedia :: [Double] -> Double\nmedia xs = dividir (foldl' paso (0, 0) xs)\n\nmain :: IO ()\nmain = print (media [4, 6, 8])\n"
+},
+{
+"nombre": "18-cara-4",
+"capitulo": "Capítulo 18 · Cuando la pereza sale cara",
+"titulo": "La pareja, fregada",
+"codigo": "import Data.List (foldl')\n\npaso :: (Double, Double) -> Double -> (Double, Double)\npaso (!s, !n) x = (s + x, n + 1)\n\ndividir :: (Double, Double) -> Double\ndividir (s, n) = s / n\n\nmedia :: [Double] -> Double\nmedia xs = dividir (foldl' paso (0, 0) xs)\n\nmain :: IO ()\nmain = print (media [4, 6, 8])\n"
+},
+{
+"nombre": "19-io-1",
+"capitulo": "Capítulo 19 · Hablar con el mundo: IO",
+"titulo": "Una conversación con el teclado",
+"codigo": "main :: IO ()\nmain = do\n  putStrLn \"¿Cómo te llamas?\"\n  nombre <- getLine\n  putStr \"Hola, \"\n  putStrLn nombre\n",
+"entrada": "Ana\n"
+},
+{
+"nombre": "19-io-2",
+"capitulo": "Capítulo 19 · Hablar con el mundo: IO",
+"titulo": "Una acción, dos veces",
+"codigo": "saluda :: IO ()\nsaluda = putStrLn \"hola\"\n\nmain :: IO ()\nmain = do\n  saluda\n  saluda\n"
+},
+{
+"nombre": "19-io-3",
+"capitulo": "Capítulo 19 · Hablar con el mundo: IO",
+"titulo": "Antes, durante y nunca",
+"codigo": "roto :: Int\nroto = 7 `div` 0\n\nmain :: IO ()\nmain = do\n  putStrLn \"antes\"\n  print roto\n  putStrLn \"después\"\n"
+},
+{
+"nombre": "19-io-4",
+"capitulo": "Capítulo 19 · Hablar con el mundo: IO",
+"titulo": "Leer, calcular, escribir",
+"codigo": "capicua :: String -> Bool\ncapicua p = p == reverse p\n\nmain :: IO ()\nmain = do\n  palabra <- getLine\n  print (capicua palabra)\n",
+"entrada": "oso\n"
+},
+{
+"nombre": "19-io-5",
+"capitulo": "Capítulo 19 · Hablar con el mundo: IO",
+"titulo": "Una acción por vagón",
+"codigo": "main :: IO ()\nmain = mapM_ print [1, 2, 3]\n"
+},
+{
+"nombre": "20-functor-1",
+"capitulo": "Capítulo 20 · Functor y Applicative",
+"titulo": "Doblar lo que hay en la bolsa",
+"codigo": "main :: IO ()\nmain = do\n  print (fmap (* 2) (Just 3))\n  print (fmap (* 2) Nothing)\n"
+},
+{
+"nombre": "20-functor-2",
+"capitulo": "Capítulo 20 · Functor y Applicative",
+"titulo": "Un perchero de números",
+"codigo": "data Arbol a = Vacio | Nodo (Arbol a) a (Arbol a)\n  deriving Show\n\ninstance Functor Arbol where\n  fmap _ Vacio        = Vacio\n  fmap f (Nodo i x d) = Nodo (fmap f i) (f x) (fmap f d)\n\nsocios :: Arbol Int\nsocios = Nodo (Nodo Vacio 10 Vacio) 20 (Nodo Vacio 30 Vacio)\n\nmain :: IO ()\nmain = print (fmap (> 15) socios)\n"
+},
+{
+"nombre": "20-functor-3",
+"capitulo": "Capítulo 20 · Functor y Applicative",
+"titulo": "Contar lo que se teclee",
+"codigo": "main :: IO ()\nmain = do\n  n <- fmap length getLine\n  print n\n",
+"opciones": {
+"deUnaVez": true
+},
+"entrada": "Ana\n"
+},
+{
+"nombre": "20-functor-4",
+"capitulo": "Capítulo 20 · Functor y Applicative",
+"titulo": "Sumar dos bolsas",
+"codigo": "main :: IO ()\nmain = do\n  print ((+) <$> Just 3 <*> Just 4)\n  print ((+) <$> Just 3 <*> Nothing)\n"
+},
+{
+"nombre": "20-functor-5",
+"capitulo": "Capítulo 20 · Functor y Applicative",
+"titulo": "Comprobar una ficha",
+"codigo": "data Persona = Persona String Int\n  deriving Show\n\nnombre :: String -> Either String String\nnombre s\n  | null s    = Left \"falta el nombre\"\n  | otherwise = Right s\n\nedad :: Int -> Either String Int\nedad n\n  | n < 0     = Left \"edad negativa\"\n  | otherwise = Right n\n\nmain :: IO ()\nmain = do\n  print (Persona <$> nombre \"Ana\" <*> edad 30)\n  print (Persona <$> nombre \"\" <*> edad (-1))\n"
+},
+{
+"nombre": "21-monadas-1",
+"capitulo": "Capítulo 21 · Mónadas",
+"titulo": "El teléfono de Lu, sin escalera",
+"codigo": "apodos :: [(String, String)]\napodos = [(\"Lu\", \"Luis\"), (\"Anita\", \"Ana\")]\n\nagenda :: [(String, String)]\nagenda = [(\"Ana\", \"600 111 222\"), (\"Luis\", \"600 333 444\")]\n\ntelefonoDe :: String -> Maybe String\ntelefonoDe apodo = lookup apodo apodos >>= \\nombre -> lookup nombre agenda\n\nmain :: IO ()\nmain = do\n  print (telefonoDe \"Lu\")\n  print (telefonoDe \"Pepe\")\n"
+},
+{
+"nombre": "21-monadas-2",
+"capitulo": "Capítulo 21 · Mónadas",
+"titulo": "Tres pruebas seguidas",
+"codigo": "apodos :: [(String, String)]\napodos = [(\"Lu\", \"Luis\"), (\"Anita\", \"Ana\")]\n\nagenda :: [(String, String)]\nagenda = [(\"Ana\", \"600 111 222\"), (\"Luis\", \"600 333 444\")]\n\npaises :: [(String, String)]\npaises = [(\"Luis\", \"+351\")]\n\nllamarA :: String -> Maybe (String, String)\nllamarA apodo = do\n  nombre   <- lookup apodo apodos\n  telefono <- lookup nombre agenda\n  prefijo  <- lookup nombre paises\n  return (prefijo, telefono)\n\nmain :: IO ()\nmain = do\n  print (llamarA \"Lu\")\n  print (llamarA \"Anita\")\n"
+},
+{
+"nombre": "21-monadas-3",
+"capitulo": "Capítulo 21 · Mónadas",
+"titulo": "Tres retiradas",
+"codigo": "retira :: Int -> Int -> Either String Int\nretira saldo c\n  | c > saldo = Left \"no llega\"\n  | otherwise = Right (saldo - c)\n\ntres :: Int -> Either String Int\ntres saldo = do\n  s1 <- retira saldo 30\n  s2 <- retira s1 50\n  retira s2 40\n\nmain :: IO ()\nmain = do\n  print (tres 120)\n  print (tres 100)\n"
+},
+{
+"nombre": "21-monadas-4",
+"capitulo": "Capítulo 21 · Mónadas",
+"titulo": "Leer y repetir",
+"codigo": "main :: IO ()\nmain = getLine >>= putStrLn\n",
+"entrada": "eco\n"
+},
+{
+"nombre": "23-quickcheck-1",
+"capitulo": "Capítulo 23 · Probar con QuickCheck",
+"titulo": "Girar dos veces",
+"codigo": "alReves :: [Int] -> [Int]\nalReves []       = []\nalReves (x : xs) = alReves xs ++ [x]\n\nprop_dosVeces :: [Int] -> Bool\nprop_dosVeces xs = alReves (alReves xs) == xs\n\nmain :: IO ()\nmain = print (prop_dosVeces [1, 2])\n"
+},
+{
+"nombre": "23-quickcheck-2",
+"capitulo": "Capítulo 23 · Probar con QuickCheck",
+"titulo": "[0] y [1]",
+"codigo": "alReves :: [Int] -> [Int]\nalReves []       = []\nalReves (x : xs) = alReves xs ++ [x]\n\nmain :: IO ()\nmain = print (alReves ([0] ++ [1]), alReves [0] ++ alReves [1])\n"
+},
+{
+"nombre": "23-quickcheck-3",
+"capitulo": "Capítulo 23 · Probar con QuickCheck",
+"titulo": "fmap id con el par tramposo",
+"codigo": "data Par a = Par a a deriving (Show, Eq)\n\ninstance Functor Par where\n  fmap f (Par x y) = Par (f y) (f x)\n\nprop_fmapId :: Par Int -> Bool\nprop_fmapId p = fmap id p == p\n\nmain :: IO ()\nmain = print (fmap id (Par 0 1), prop_fmapId (Par 0 1))\n"
+},
+{
+"nombre": "23-quickcheck-4",
+"capitulo": "Capítulo 23 · Probar con QuickCheck",
+"titulo": "El ñu, con las dos limpias",
+"codigo": "import Data.Char (isAlpha, toLower)\n\nlimpia :: Char -> Char\nlimpia c\n  | isAlpha c = toLower c\n  | otherwise = ' '\n\npalabras :: String -> [String]\npalabras texto = words (map limpia texto)\n\nlimpia2 :: Char -> Char\nlimpia2 c\n  | c >= 'a' && c <= 'z' = c\n  | c >= 'A' && c <= 'Z' = toLower c\n  | otherwise            = ' '\n\npalabras2 :: String -> [String]\npalabras2 texto = words (map limpia2 texto)\n\nmain :: IO ()\nmain = print (palabras \"ñu\", palabras2 \"ñu\")\n"
+},
+{
+"nombre": "24-stm-1",
+"capitulo": "Capítulo 24 · Varias cosas a la vez: STM",
+"titulo": "Marta y Joan meten diez euros",
+"codigo": "data Paso = MartaLee | MartaEscribe | JoanLee | JoanEscribe\n\n-- el pósit, lo que ha leído Marta y lo que ha leído Joan\npaso :: (Int, Int, Int) -> Paso -> (Int, Int, Int)\npaso (p, m, j) MartaLee     = (p, p, j)\npaso (p, m, j) JoanLee      = (p, m, p)\npaso (p, m, j) MartaEscribe = (m + 10, m, j)\npaso (p, m, j) JoanEscribe  = (j + 10, m, j)\n\nposit :: [Paso] -> Int\nposit pasos = primero (foldl paso (30, 0, 0) pasos)\n\nprimero :: (Int, Int, Int) -> Int\nprimero (p, _, _) = p\n\nmain :: IO ()\nmain = print (posit [MartaLee, MartaEscribe, JoanLee, JoanEscribe], posit [MartaLee, JoanLee, MartaEscribe, JoanEscribe])\n"
+},
+{
+"nombre": "25-medir-1",
+"capitulo": "Capítulo 25 · Rendimiento: medir",
+"titulo": "s + s",
+"codigo": "suma :: Int -> Int\nsuma n = sum [1 .. n]\n\nmain :: IO ()\nmain = do\n  let s = suma 4\n  print (s + s)\n"
+},
+{
+"nombre": "25-medir-2",
+"capitulo": "Capítulo 25 · Rendimiento: medir",
+"titulo": "length de una lista sin calcular",
+"codigo": "main :: IO ()\nmain = do\n  let xs = map (* 2) [1, 2, 3]\n  print (length xs)\n"
+},
+{
+"nombre": "26-palabras-1",
+"capitulo": "Capítulo 26 · Proyecto: contar palabras",
+"titulo": "¡Ya, ya!",
+"codigo": "import Data.Char (isAlpha, toLower)\nimport qualified Data.Map as Map\n\nlimpia :: Char -> Char\nlimpia c\n  | isAlpha c = toLower c\n  | otherwise = ' '\n\ncuenta :: [String] -> Map.Map String Int\ncuenta []       = Map.empty\ncuenta (p : ps) = Map.insertWith (+) p 1 (cuenta ps)\n\nmain :: IO ()\nmain = print (Map.toList (cuenta (words (map limpia \"¡Ya, ya!\"))))\n"
+},
+{
+"nombre": "27-derivar-1",
+"capitulo": "Capítulo 27 · Proyecto: una máquina de derivar",
+"titulo": "deriva (Por X X)",
+"codigo": "data Expr\n  = Num Int\n  | X\n  | Mas Expr Expr\n  | Por Expr Expr\n  | Pot Expr Int\n  | Sen Expr\n  | Cos Expr\n  deriving (Show, Eq)\n\nderiva :: Expr -> Expr\nderiva (Num _)   = Num 0\nderiva X         = Num 1\nderiva (Mas f g) = Mas (deriva f) (deriva g)\nderiva (Por f g) = Mas (Por (deriva f) g) (Por f (deriva g))\nderiva (Pot f n) = Por (Por (Num n) (Pot f (n - 1))) (deriva f)\nderiva (Sen f)   = Por (Cos f) (deriva f)\nderiva (Cos f)   = Por (Por (Num (-1)) (Sen f)) (deriva f)\n\nmain :: IO ()\nmain = print (deriva (Por X X))\n"
+},
+{
+"nombre": "27-derivar-2",
+"capitulo": "Capítulo 27 · Proyecto: una máquina de derivar",
+"titulo": "simplifica (1 · x^1)",
+"codigo": "data Expr\n  = Num Int\n  | X\n  | Mas Expr Expr\n  | Por Expr Expr\n  | Pot Expr Int\n  | Sen Expr\n  | Cos Expr\n  deriving (Show, Eq)\n\npaso :: Expr -> Expr\npaso (Mas (Num 0) b)       = b\npaso (Mas a (Num 0))       = a\npaso (Mas (Num m) (Num n)) = Num (m + n)\npaso (Por (Num 0) _)       = Num 0\npaso (Por _ (Num 0))       = Num 0\npaso (Por (Num 1) b)       = b\npaso (Por a (Num 1))       = a\npaso (Por (Num m) (Num n)) = Num (m * n)\npaso (Pot _ 0)             = Num 1\npaso (Pot a 1)             = a\npaso (Mas a b)             = Mas (paso a) (paso b)\npaso (Por a b)             = Por (paso a) (paso b)\npaso (Pot a n)             = Pot (paso a) n\npaso (Sen a)               = Sen (paso a)\npaso (Cos a)               = Cos (paso a)\npaso e                     = e\n\nsimplifica :: Expr -> Expr\nsimplifica e\n  | e' == e   = e\n  | otherwise = simplifica e'\n  where\n    e' = paso e\n\nmain :: IO ()\nmain = print (simplifica (Por (Num 1) (Pot X 1)))\n"
+}
+]
