@@ -5,6 +5,7 @@ $ ./programa
 Right 6
 Left "sin datos"
 [2,4,6]
+(Just "la",Nothing)
 fromList [("pan",2),("vino",6)]
 (Just 5,[5],Right 5)
 [11,21,20,40]

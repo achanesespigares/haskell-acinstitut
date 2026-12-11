@@ -63,6 +63,8 @@ fmap f (Just x) = Just (f x)
 
 Es el `case` del capítulo 12, escrito una sola vez. En la segunda línea, `(* 2)` ni se usa: con una bolsa vacía no hay nada que lavar.
 
+Ya lo habías visto sin nombre. En el ejercicio 8 del capítulo 15, `fmap fst` sacaba el nombre de la pareja que venía dentro de un `Just`: `fmap fst (Just ("la", 2))` es `Just "la"`, y `fmap fst Nothing` es `Nothing`.
+
 Con un `Either`, `fmap` solo toca el `Right`. `fmap (+ 1) (Right 5)` da `Right 6`, y `fmap (+ 1) (Left "sin datos")` da `Left "sin datos"`: el motivo del fallo pasa intacto. Con las listas, `fmap` es `map`. Y con los mapas del capítulo 15 también funciona: `fmap (* 2)` dobla cada valor y deja las claves.
 
 ### 2 · El perchero: el árbol del capítulo 13

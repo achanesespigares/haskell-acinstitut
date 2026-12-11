@@ -1,5 +1,5 @@
--- Lo que cuenta el capítulo 20 y no sale en ningún visualizador: el Either, las listas y los mapas del
--- apartado 1, pure, las combinaciones del apartado 6, la grieta y los ejercicios 1, 2, 3 (arreglado),
+-- Lo que cuenta el capítulo 20 y no sale en ningún visualizador: el Either, el fmap fst del 15, las
+-- listas y los mapas del apartado 1, pure, las combinaciones del apartado 6, la grieta y los ejercicios 1, 2, 3 (arreglado),
 -- 4, 5, 6, 7 y 8. El ejercicio 4 lee la línea de 20-functor-a.entrada.
 import qualified Data.Map as Map
 import Data.Char (toUpper)
@@ -40,6 +40,7 @@ main = do
   print (fmap (+ 1) (Right 5 :: Either String Int))
   print (fmap (+ 1) (Left "sin datos" :: Either String Int))
   print (fmap (* 2) [1, 2, 3 :: Int])
+  print (fmap fst (Just ("la", 2 :: Int)), fmap fst (Nothing :: Maybe (String, Int)))
   print (fmap (* 2) (Map.fromList [("pan", 1), ("vino", 3 :: Int)]))
   print (pure 5 :: Maybe Int, pure 5 :: [Int], pure 5 :: Either String Int)
   print ([(+ 1), (* 2)] <*> [10, 20 :: Int])
