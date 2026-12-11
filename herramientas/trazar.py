@@ -41,7 +41,8 @@ VERSION = "9.14.2"
 GHC = pathlib.Path(os.environ.get("GHC_BIN", f"/opt/ghc-{VERSION}/bin"))
 ORDEN = ["ghc", "programa.hs"]
 CABAL = pathlib.Path(os.environ.get("CABAL_BIN", "/opt/cabal/bin"))
-ENTORNO = {"PATH": f"{GHC}:{CABAL}:" + os.environ["PATH"], "HOME": os.environ.get("HOME", "/root"), "LC_ALL": "C.UTF-8", "TERM": "dumb"}
+# RAIZ deja que las órdenes de una comprobación usen archivos del libro, como textos/quijote.txt.
+ENTORNO = {"PATH": f"{GHC}:{CABAL}:" + os.environ["PATH"], "HOME": os.environ.get("HOME", "/root"), "LC_ALL": "C.UTF-8", "TERM": "dumb", "RAIZ": str(RAIZ)}
 # Los paquetes de Hackage que usa el libro (QuickCheck, desde el 23) viven en un almacén de Cabal
 # propio, aparte de lo que trae GHC. Se añade como base de paquetes extra: los programas siguen
 # viendo lo de GHC y además ven esos paquetes. No se escribe en la orden que se enseña.

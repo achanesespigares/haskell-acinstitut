@@ -1,0 +1,45 @@
+cabal-version:      3.18
+name:               contar
+version:            0.1.0.0
+
+common comun
+    build-depends:    base ^>=4.22, containers ^>=0.8, text ^>=2.1, deepseq ^>=1.5
+    default-language: GHC2021
+    ghc-options:      -rtsopts
+
+executable contar
+    import:           comun
+    main-is:          Main.hs
+    other-modules:    Palabras
+    hs-source-dirs:   app
+
+executable contar-utf8
+    import:           comun
+    main-is:          Main.hs
+    other-modules:    Palabras
+    hs-source-dirs:   utf8, app
+
+executable contar-text
+    import:           comun
+    main-is:          Main.hs
+    other-modules:    Palabras
+    hs-source-dirs:   texto
+
+executable contar-memoria
+    import:           comun
+    main-is:          Main.hs
+    other-modules:    Palabras
+    hs-source-dirs:   memoria, app
+
+executable contar-hilos
+    import:           comun
+    main-is:          Main.hs
+    other-modules:    Palabras
+    hs-source-dirs:   hilos, texto
+    ghc-options:      -threaded -with-rtsopts=-N2
+
+executable datos
+    import:           comun
+    main-is:          Main.hs
+    other-modules:    Palabras
+    hs-source-dirs:   datos, texto

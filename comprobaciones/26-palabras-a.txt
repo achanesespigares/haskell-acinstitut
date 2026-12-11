@@ -1,0 +1,57 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
++++ OK, passed 100 tests.
++++ OK, passed 100 tests.
+prop_exacta: pasa con 50 semillas de 50
+prop_total: pasa con 50 semillas de 50
+prop_text: pasa con 50 semillas de 50
+prop_corte bien: pasa con 50 semillas de 50
+prop_corte justo: pasa con 0 semillas de 50
+*** Failed! Falsified (after 5 tests):
+"\n\193\241"
+2
+(código de salida 0)
+$ cp "$RAIZ/textos/quijote.txt" contar/ && cd contar && cabal build -v0 all && echo construido
+construido
+$ cd contar && $(cabal list-bin contar)
+383633 palabras, 22943 distintas
+  20769 que
+  18410 de
+  18272 y
+  10492 la
+   9876 a
+   8285 en
+   8265 el
+   6346 no
+   4769 los
+   4752 se
+$ cd contar && $(cabal list-bin contar) | diff - esperado.txt && echo IGUAL
+IGUAL
+$ cd contar && LC_ALL=C $(cabal list-bin contar) 2>&1 | sed -n 1,3p
+contar: Uncaught exception ghc-internal:GHC.Internal.IO.Exception.IOException:
+
+quijote.txt: hGetContents: invalid argument (cannot decode byte sequence starting from 195)
+$ cd contar && LC_ALL=C $(cabal list-bin contar-utf8) | diff - esperado.txt && echo IGUAL
+IGUAL
+$ cd contar && $(cabal list-bin contar-memoria) | diff - esperado.txt && echo IGUAL
+IGUAL
+$ cd contar && $(cabal list-bin contar) +RTS -s 2>&1 >/dev/null | grep "maximum residency"
+      34,981,968 bytes maximum residency (9 sample(s))
+$ cd contar && $(cabal list-bin contar-memoria) +RTS -s 2>&1 >/dev/null | grep "maximum residency"
+       5,142,664 bytes maximum residency (11 sample(s))
+$ cd contar && LC_ALL=C $(cabal list-bin contar-text) | diff - esperado.txt && echo IGUAL
+IGUAL
+$ cd contar && $(cabal list-bin contar-hilos) | diff - esperado.txt && echo IGUAL
+IGUAL
+$ cd contar && $(cabal list-bin datos)
+(True,True)
+[("quijote",2241),("sancho",2174),("dulcinea",286),("rocinante",207)]
+(24484,Just 20668,Just 101)
+11151
+(21,["bienintencionadamente"])
+(1055352,"desa","percebido")
+(383634,22944)
+[("desa",Just 26,Just 27),("percebido",Nothing,Just 1),("desapercebido",Just 2,Just 1)]
+(35640,57855)

@@ -1,0 +1,11 @@
+cp "$RAIZ/textos/quijote.txt" contar/ && cd contar && cabal build -v0 all && echo construido
+cd contar && $(cabal list-bin contar)
+cd contar && $(cabal list-bin contar) | diff - esperado.txt && echo IGUAL
+cd contar && LC_ALL=C $(cabal list-bin contar) 2>&1 | sed -n 1,3p
+cd contar && LC_ALL=C $(cabal list-bin contar-utf8) | diff - esperado.txt && echo IGUAL
+cd contar && $(cabal list-bin contar-memoria) | diff - esperado.txt && echo IGUAL
+cd contar && $(cabal list-bin contar) +RTS -s 2>&1 >/dev/null | grep "maximum residency"
+cd contar && $(cabal list-bin contar-memoria) +RTS -s 2>&1 >/dev/null | grep "maximum residency"
+cd contar && LC_ALL=C $(cabal list-bin contar-text) | diff - esperado.txt && echo IGUAL
+cd contar && $(cabal list-bin contar-hilos) | diff - esperado.txt && echo IGUAL
+cd contar && $(cabal list-bin datos)
