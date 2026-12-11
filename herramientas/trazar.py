@@ -40,11 +40,17 @@ RUTA = pathlib.Path("/tmp/mirar-y-ver-haskell")
 VERSION = "9.14.2"
 GHC = pathlib.Path(os.environ.get("GHC_BIN", f"/opt/ghc-{VERSION}/bin"))
 ORDEN = ["ghc", "programa.hs"]
-ENTORNO = {"PATH": f"{GHC}:" + os.environ["PATH"], "HOME": os.environ.get("HOME", "/root"), "LC_ALL": "C.UTF-8", "TERM": "dumb"}
+CABAL = pathlib.Path(os.environ.get("CABAL_BIN", "/opt/cabal/bin"))
+ENTORNO = {"PATH": f"{GHC}:{CABAL}:" + os.environ["PATH"], "HOME": os.environ.get("HOME", "/root"), "LC_ALL": "C.UTF-8", "TERM": "dumb"}
+# Los paquetes de Hackage que usa el libro (QuickCheck, desde el 23) viven en un almacén de Cabal
+# propio, aparte de lo que trae GHC. Se añade como base de paquetes extra: los programas siguen
+# viendo lo de GHC y además ven esos paquetes. No se escribe en la orden que se enseña.
+ALMACEN = pathlib.Path(os.environ.get("HASKELL_PAQUETES", "/opt/haskell-paquetes"))
+PAQUETES = [a for db in sorted(ALMACEN.glob(f"ghc-{VERSION}*/package.db")) for a in ("-package-db", str(db))]
 
 
 def ghc(*extra):
-    return subprocess.run(ORDEN + list(extra), cwd=RUTA, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=ENTORNO)
+    return subprocess.run(ORDEN + PAQUETES + list(extra), cwd=RUTA, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=ENTORNO)
 
 
 def prepara(fuente):
@@ -58,7 +64,7 @@ def compila(fuente):
     """(¿compila?, lo que dice GHC, sus errores y avisos en piezas)"""
     prepara(fuente)
     piezas = []
-    r = subprocess.run(ORDEN + ["-v0", "-fdiagnostics-as-json", "-fno-code"], cwd=RUTA, capture_output=True, text=True, env=ENTORNO)
+    r = subprocess.run(ORDEN + PAQUETES + ["-v0", "-fdiagnostics-as-json", "-fno-code"], cwd=RUTA, capture_output=True, text=True, env=ENTORNO)
     for linea in (r.stdout + r.stderr).splitlines():
         if not linea.startswith("{"):
             continue
@@ -115,7 +121,7 @@ def paradas(n, acaba=True, lineas=None):
         conBuzon(lineas)
         fichero, menos = "buzon.hs", 1
     # (con un cálculo que no acaba nunca, GHCi se queda esperando: se le corta y se mira hasta dónde ha llegado)
-    r = subprocess.run(["timeout", "25" if acaba else "5", "ghci", "-v1", "-ignore-dot-ghci", fichero], cwd=RUTA, input=ordenes, capture_output=True, text=True, env=ENTORNO, timeout=120)
+    r = subprocess.run(["timeout", "25" if acaba else "5", "ghci", "-v1", "-ignore-dot-ghci", *PAQUETES, fichero], cwd=RUTA, input=ordenes, capture_output=True, text=True, env=ENTORNO, timeout=120)
     out = []
     for m in re.finditer(r"Stopped in [^,\s]+, " + re.escape(fichero) + r":(?:\((\d+),(\d+)\)-\((\d+),(\d+)\)|(\d+):(\d+)(?:-(\d+))?)", r.stdout):
         g = m.groups()
@@ -126,7 +132,7 @@ def paradas(n, acaba=True, lineas=None):
 
 def tipos():
     """El tipo de cada trozo, según GHCi: {(lin, col, lin, col): tipo}. Los errores de tipos no estorban (se dejan para luego)."""
-    r = subprocess.run(["ghci", "-v1", "-ignore-dot-ghci", "-fdefer-type-errors", "-w"], cwd=RUTA, capture_output=True, text=True, env=ENTORNO, timeout=60,
+    r = subprocess.run(["ghci", "-v1", "-ignore-dot-ghci", "-fdefer-type-errors", "-w", *PAQUETES], cwd=RUTA, capture_output=True, text=True, env=ENTORNO, timeout=60,
                        input=":set +c\n:load programa.hs\n:all-types\n")
     out = {}
     for m in re.finditer(r"programa\.hs:\((\d+),(\d+)\)-\((\d+),(\d+)\): (.*)", r.stdout):

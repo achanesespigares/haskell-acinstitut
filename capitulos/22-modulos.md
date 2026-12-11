@@ -177,10 +177,10 @@ Texto.hs:1:8: error: [GHC-28623]
 $ cabal init contar --non-interactive
 ```
 
-que deja una carpeta `contar` con `app/Main.hs`, un `CHANGELOG.md` y la ficha `contar.cabal`. Con los dos módulos del apartado 1, la ficha queda así:
+que deja una carpeta `contar` con `app/Main.hs`, un `CHANGELOG.md`, un `README.md` y la ficha `contar.cabal`. La ficha que escribe `cabal init` trae más de lo que hace falta aquí: la licencia, el autor, los avisos del compilador. Con lo justo, y con los dos módulos del apartado 1 en la carpeta `app`, queda así:
 
 ```text
-cabal-version:      3.0
+cabal-version:      3.18
 name:               contar
 version:            0.1.0.0
 
@@ -192,12 +192,57 @@ executable contar
     default-language: GHC2021
 ```
 
-Línea a línea: el programa se llama `contar`; su `main` está en `Main.hs`; también usa el módulo `Palabras`; los archivos están en la carpeta `app`; y necesita dos paquetes. Con eso, `cabal build` lo compila y `cabal run contar < quijote.txt` lo compila si hace falta y lo pone en marcha.
+Línea a línea: el programa se llama `contar`; su `main` está en `Main.hs`; también usa el módulo `Palabras`; los archivos están en la carpeta `app`; y necesita dos paquetes. Con eso, `cabal build` lo compila:
 
-`^>=0.8` se lee «la 0.8 o cualquier versión que no la rompa»: desde la 0.8 hasta antes de la 0.9. Es la regla de versiones de Haskell: si cambia uno de los dos primeros números, algo puede haberse roto; si cambia uno de los siguientes, no debería romperse nada. GHC 9.14.2 trae `base` 4.22.1.0 y `containers` 0.8.1, que caben en esos márgenes. Si mañana `build-depends` pidiera un paquete que no está, Cabal lo bajaría de Hackage, con los paquetes de los que dependa.
+```text
+$ cabal build
+Resolving dependencies...
+Build profile: -w ghc-9.14.2 -O1
+In order, the following will be built (use -v for more details):
+ - contar-0.1.0.0 (exe:contar) (first run)
+Configuring executable 'contar' for contar-0.1.0.0...
+Preprocessing executable 'contar' for contar-0.1.0.0...
+Building executable 'contar' for contar-0.1.0.0...
+[1 of 2] Compiling Palabras         ( app/Palabras.hs, … )
+[2 of 2] Compiling Main             ( app/Main.hs, … )
+[3 of 3] Linking …
+```
+
+Primero decide qué paquetes usar (*Resolving dependencies*) y después compila los dos módulos, como hacía `ghc` en el apartado 1. `cabal run contar` lo pone en marcha, y antes lo vuelve a compilar si algo ha cambiado:
+
+```text
+$ echo "La casa, la luz. ¡LA CASA!" | cabal run contar
+[("casa",2),("la",3),("luz",1)]
+```
+
+Si en la ficha falta `other-modules`, compila igual, pero GHC avisa de que hay un módulo que la ficha no nombra:
+
+```text
+<no location info>: warning: [GHC-32850] [-Wmissing-home-modules]
+    These modules are needed for compilation but not listed in your .cabal file's other-modules for ‘contar-0.1.0.0-inplace-contar’ :
+        Palabras
+```
+
+`^>=0.8` se lee «la 0.8 o cualquier versión que no la rompa»: desde la 0.8 hasta antes de la 0.9. Es la regla de versiones de Haskell: si cambia uno de los dos primeros números, algo puede haberse roto; si cambia uno de los siguientes, no debería romperse nada. GHC 9.14.2 trae `base` 4.22.1.0 y `containers` 0.8.1, que caben en esos márgenes, así que Cabal no tiene que traer nada. Si la ficha pidiera `containers ^>=0.7`, que no es la que trae GHC, Cabal la bajaría de Hackage y la compilaría antes que el programa:
+
+```text
+$ cabal build
+Resolving dependencies...
+Build profile: -w ghc-9.14.2 -O1
+In order, the following will be built (use -v for more details):
+ - containers-0.7 (lib) (requires download & build)
+ - contar-0.1.0.0 (exe:contar) (configuration changed)
+Downloading  containers-0.7
+Downloaded   containers-0.7
+Starting     containers-0.7 (lib)
+Building     containers-0.7 (lib)
+Installing   containers-0.7 (lib)
+Completed    containers-0.7 (lib)
+…
+```
 
 :::{note} Lo que se ha comprobado aquí
-Las órdenes de GHC de los apartados 1 a 4 y 6 se han ejecutado tal cual. Las de Cabal, no: la ficha sigue la guía oficial de Cabal 3.18.2.0 (los campos, `cabal init`, el significado de `^>=`), y las versiones de `base` y `containers` son las que trae GHC 9.14.2.
+Las órdenes de este apartado se han ejecutado con Cabal 3.18.2.0 y GHC 9.14.2. En la salida de `cabal build`, `…` sustituye las rutas largas de la carpeta `dist-newstyle`, donde Cabal deja lo que compila.
 :::
 
 ::::{div}

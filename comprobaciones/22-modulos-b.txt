@@ -1,0 +1,35 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+0.8.1: cabe
+0.9: no cabe
+0.7.2: no cabe
+0.8.1.0: cabe
+(código de salida 0)
+$ rm -rf contar/dist-newstyle && cd contar && cabal build 2>&1 | sed -e 's#dist-newstyle/[^ )]*#…#g'
+Resolving dependencies...
+Build profile: -w ghc-9.14.2 -O1
+In order, the following will be built (use -v for more details):
+ - contar-0.1.0.0 (exe:contar) (first run)
+Configuring executable 'contar' for contar-0.1.0.0...
+Preprocessing executable 'contar' for contar-0.1.0.0...
+Building executable 'contar' for contar-0.1.0.0...
+[1 of 2] Compiling Palabras         ( app/Palabras.hs, … )
+[2 of 2] Compiling Main             ( app/Main.hs, … )
+[3 of 3] Linking …
+$ cd contar && echo "La casa, la luz. ¡LA CASA!" | cabal run contar
+[("casa",2),("la",3),("luz",1)]
+$ rm -rf c07 && cp -r contar c07 && rm -rf c07/dist-newstyle && cd c07 && sed -i -e 's/containers ^>=0.8/containers ^>=0.7/' contar.cabal && cabal --store-dir="$(mktemp -d)" build 2>&1 | grep -E '^ - containers|^Completed' | sed -e 's/ (requires.*//'
+ - containers-0.7 (lib)
+Completed    containers-0.7 (lib)
+$ rm -rf csin && cp -r contar csin && rm -rf csin/dist-newstyle && cd csin && sed -i -e '/other-modules/d' contar.cabal && cabal build 2>&1 | grep -A2 'GHC-32850' | sed -n 1,3p
+<no location info>: warning: [GHC-32850] [-Wmissing-home-modules]
+    These modules are needed for compilation but not listed in your .cabal file's other-modules for ‘contar-0.1.0.0-inplace-contar’ :
+        Palabras
+$ rm -rf nuevo && mkdir nuevo && cd nuevo && cabal init contar --non-interactive > /dev/null 2>&1 && find contar -type f | sort && grep -E "^cabal-version" contar/contar.cabal
+contar/CHANGELOG.md
+contar/README.md
+contar/app/Main.hs
+contar/contar.cabal
+cabal-version:      3.18

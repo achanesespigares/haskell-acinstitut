@@ -1,0 +1,10 @@
+cabal-version:      3.18
+name:               contar
+version:            0.1.0.0
+
+executable contar
+    main-is:          Main.hs
+    other-modules:    Palabras
+    build-depends:    base ^>=4.22, containers ^>=0.8
+    hs-source-dirs:   app
+    default-language: GHC2021
