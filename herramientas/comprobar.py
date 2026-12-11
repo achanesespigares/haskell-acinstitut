@@ -10,7 +10,9 @@ en NN-nombre-x.txt:
     $ ./programa       y lo que escribe el programa
     (código de salida, o la señal que lo para)
 
-Si junto al programa hay un NN-nombre-x.entrada, va a su entrada estándar. Si hay un
+Si junto al programa hay un NN-nombre-x.entrada, va a su entrada estándar. Si hay una carpeta
+NN-nombre-x.archivos/, su contenido se copia junto al programa antes de las órdenes (para los
+programas de varios archivos, que se compilan con ghc desde ahí). Si hay un
 NN-nombre-x.ordenes, cada línea es una orden de la terminal que se ejecuta en la carpeta del
 programa después de compilarlo, y su salida también se guarda.
 Después, herramientas/coincide.py compara los .txt con los guardados en el repositorio.
@@ -18,6 +20,7 @@ Después, herramientas/coincide.py compara los .txt con los guardados en el repo
 Uso:  python3 herramientas/comprobar.py [comprobaciones/*.hs]
 """
 import pathlib
+import shutil
 import subprocess
 import sys
 
@@ -38,6 +41,9 @@ def comprueba(ruta):
         texto += f"(señal {r['senal']})\n" if r.get("senal") else f"(código de salida {r['codigo_salida']})\n"
     else:
         texto += "(no compila)\n"
+    archivos = ruta.with_suffix(".archivos")
+    if archivos.is_dir():
+        shutil.copytree(archivos, RUTA, dirs_exist_ok=True)
     ordenes = ruta.with_suffix(".ordenes")
     if ordenes.exists():
         for orden in filter(None, (l.strip() for l in ordenes.read_text(encoding="utf-8").splitlines())):

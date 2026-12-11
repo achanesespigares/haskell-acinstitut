@@ -26,7 +26,7 @@ Elige aquí tu ruta. La elección se recuerda en todo el libro, y puedes cambiar
 
 ## Lo que hay ahora
 
-El libro está en marcha. Puedes leer [Cómo leer este libro](capitulos/00-como-leer.md) y los primeros capítulos: [GHC y GHCi](capitulos/01-ghci.md), [Nombres que no cambian](capitulos/02-nombres.md), [Tipos y números](capitulos/03-tipos.md), [Decidir: guardas y patrones](capitulos/04-decidir.md), [Repetir sin bucles: la recursión](capitulos/05-recursion.md), [Listas](capitulos/06-listas.md), [Funciones que reciben funciones](capitulos/07-map-filter.md), [Plegar](capitulos/08-plegar.md), [Aplicar a medias y componer](capitulos/09-a-medias.md), [Demostrar con igualdades](capitulos/10-demostrar.md), [`data`: sumas y productos](capitulos/11-data.md), [`Maybe` y `Either`](capitulos/12-maybe-either.md), [Árboles](capitulos/13-arboles.md), [Clases de tipos](capitulos/14-clases.md), [`Map` y `Set`](capitulos/15-map-set.md), [La pereza](capitulos/16-pereza.md), [Listas infinitas](capitulos/17-infinitas.md), [Cuando la pereza sale cara](capitulos/18-cara.md), [Hablar con el mundo: `IO`](capitulos/19-io.md), [`Functor` y `Applicative`](capitulos/20-functor.md) y [Mónadas](capitulos/21-monadas.md). El plan completo (en negrita, lo que ya está escrito):
+El libro está en marcha. Puedes leer [Cómo leer este libro](capitulos/00-como-leer.md) y los primeros capítulos: [GHC y GHCi](capitulos/01-ghci.md), [Nombres que no cambian](capitulos/02-nombres.md), [Tipos y números](capitulos/03-tipos.md), [Decidir: guardas y patrones](capitulos/04-decidir.md), [Repetir sin bucles: la recursión](capitulos/05-recursion.md), [Listas](capitulos/06-listas.md), [Funciones que reciben funciones](capitulos/07-map-filter.md), [Plegar](capitulos/08-plegar.md), [Aplicar a medias y componer](capitulos/09-a-medias.md), [Demostrar con igualdades](capitulos/10-demostrar.md), [`data`: sumas y productos](capitulos/11-data.md), [`Maybe` y `Either`](capitulos/12-maybe-either.md), [Árboles](capitulos/13-arboles.md), [Clases de tipos](capitulos/14-clases.md), [`Map` y `Set`](capitulos/15-map-set.md), [La pereza](capitulos/16-pereza.md), [Listas infinitas](capitulos/17-infinitas.md), [Cuando la pereza sale cara](capitulos/18-cara.md), [Hablar con el mundo: `IO`](capitulos/19-io.md), [`Functor` y `Applicative`](capitulos/20-functor.md), [Mónadas](capitulos/21-monadas.md) y [Módulos y Cabal](capitulos/22-modulos.md). El plan completo (en negrita, lo que ya está escrito):
 
 | Parte | Capítulos |
 |---|---|
@@ -34,7 +34,7 @@ El libro está en marcha. Puedes leer [Cómo leer este libro](capitulos/00-como-
 | II · Pensar con funciones | **Listas** · **Funciones que reciben funciones: `map` y `filter`** · **Plegar: `foldr` y `foldl`** · **Aplicar a medias y componer** · **Demostrar con igualdades** |
 | III · Dar forma a los datos | **`data`: sumas y productos** · **`Maybe` y `Either`** · **Árboles** · **Clases de tipos** · **`Map` y `Set`** |
 | IV · La pereza y el mundo | **La pereza** · **Listas infinitas** · **Cuando la pereza sale cara** · **Hablar con el mundo: `IO`** · **`Functor` y `Applicative`** · **Mónadas** |
-| V · Trabajar como profesional | Módulos y Cabal · Probar con QuickCheck · Varias cosas a la vez: STM · Rendimiento: medir |
+| V · Trabajar como profesional | **Módulos y Cabal** · Probar con QuickCheck · Varias cosas a la vez: STM · Rendimiento: medir |
 | Proyectos | Contar palabras · Una máquina de derivar |
 
 :::{note} Licencia

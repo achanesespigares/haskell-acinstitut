@@ -1,0 +1,85 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+Just "600 111 222"
+[1,2,3]
+Just 3
+(código de salida 0)
+$ cd p1 && ghc Main.hs && echo "La casa, la luz. ¡LA CASA!" | ./Main
+[1 of 3] Compiling Palabras         ( Palabras.hs, Palabras.o )
+[2 of 3] Compiling Main             ( Main.hs, Main.o )
+[3 of 3] Linking Main
+[("casa",2),("la",3),("luz",1)]
+$ cd p1 && touch Main.hs && ghc Main.hs && echo "(guardado sin cambios: no compila nada)"
+(guardado sin cambios: no compila nada)
+$ cp p1b/Main.hs p1/Main.hs && cd p1 && ghc Main.hs
+[2 of 3] Compiling Main             ( Main.hs, Main.o ) [Source file changed]
+[3 of 3] Linking Main [Objects changed]
+$ cp p1/Palabras.hs p2/ && cd p2 && ghc Main.hs 2>&1 | grep -v '^\['
+Main.hs:6:22: error: [GHC-88464]
+    Variable not in scope: limpia :: Char -> Char
+  |
+6 | main = putStrLn (map limpia "¡Hola!")
+  |                      ^^^^^^
+
+$ cd p3 && ghc Main.hs 2>&1 | grep -v '^\['
+Main.hs:4:15: error: [GHC-87543]
+    Ambiguous occurrence ‘filter’.
+    It could refer to
+       either ‘Prelude.filter’,
+              imported from ‘Prelude’ at Main.hs:1:1
+              (and originally defined in ‘GHC.Internal.List’),
+           or ‘Data.Map.filter’,
+              imported from ‘Data.Map’ at Main.hs:1:1-15
+              (and originally defined in ‘Data.Map.Internal’).
+  |
+4 | main = print (filter even [1, 2, 3, 4])
+  |               ^^^^^^
+
+$ cd p4 && ghc Main.hs && ./Main
+[1 of 3] Compiling Texto.Palabras   ( Texto/Palabras.hs, Texto/Palabras.o )
+[2 of 3] Compiling Main             ( Main.hs, Main.o )
+[3 of 3] Linking Main
+["la","casa"]
+$ cd p5 && ghc Main.hs 2>&1 | grep -v '^\['
+Texto.hs:1:8: error: [GHC-28623]
+    File name does not match module name:
+    Saw     : ‘Palabras’
+    Expected: ‘Texto’
+  |
+1 | module Palabras (palabras) where
+  |        ^^^^^^^^
+
+$ cd p6 && ghc -v0 Main.hs && ./Main && ghc -v0 Malo.hs 2>&1 | sed -n 1,3p
+50
+Just 10
+Nothing
+Malo.hs:4:23: error: [GHC-01928]
+    • Illegal term-level use of the type constructor ‘Hucha’
+    • imported from ‘Hucha’ at Malo.hs:1:1-12
+$ cp p1/Palabras.hs e1/ && cd e1 && ghc -v0 Main.hs 2>&1 | grep -E 'error|not in scope'
+Main.hs:5:27: error: [GHC-88464]
+    Variable not in scope: frecuencias :: [String] -> Map.Map k0 a0
+$ cd e3 && ghc -v0 Main.hs 2>&1 | grep -E 'error|Ambiguous'
+Main.hs:4:12: error: [GHC-87543]
+    Ambiguous occurrence ‘lookup’.
+$ cd e6 && ghc Main.hs && ./Main
+[1 of 3] Compiling Temperatura      ( Temperatura.hs, Temperatura.o )
+[2 of 3] Compiling Main             ( Main.hs, Main.o )
+[3 of 3] Linking Main
+212.0
+$ cd e7 && ghc -v0 Main.hs && ./Main
+-500
+$ cd e8 && ghc Main.hs 2>&1 | sed -n 1,5p
+./B.hs: error: [GHC-92213]
+    Module graph contains a cycle:
+                    module ‘main:B’ (./B.hs)
+            imports module ‘main:A’ (./A.hs)
+      which imports module ‘main:B’ (./B.hs)
+$ ghc-pkg field base version && ghc-pkg field containers version
+version: 4.22.1.0
+version: 0.8.1
+$ cd py && python3 a.py && python3 b.py 2>&1 | tail -1
+['la', 'casa', 'la', 'luz'] a
+NameError: name '_limpia' is not defined

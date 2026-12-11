@@ -1,0 +1,15 @@
+cd p1 && ghc Main.hs && echo "La casa, la luz. ¡LA CASA!" | ./Main
+cd p1 && touch Main.hs && ghc Main.hs && echo "(guardado sin cambios: no compila nada)"
+cp p1b/Main.hs p1/Main.hs && cd p1 && ghc Main.hs
+cp p1/Palabras.hs p2/ && cd p2 && ghc Main.hs 2>&1 | grep -v '^\['
+cd p3 && ghc Main.hs 2>&1 | grep -v '^\['
+cd p4 && ghc Main.hs && ./Main
+cd p5 && ghc Main.hs 2>&1 | grep -v '^\['
+cd p6 && ghc -v0 Main.hs && ./Main && ghc -v0 Malo.hs 2>&1 | sed -n 1,3p
+cp p1/Palabras.hs e1/ && cd e1 && ghc -v0 Main.hs 2>&1 | grep -E 'error|not in scope'
+cd e3 && ghc -v0 Main.hs 2>&1 | grep -E 'error|Ambiguous'
+cd e6 && ghc Main.hs && ./Main
+cd e7 && ghc -v0 Main.hs && ./Main
+cd e8 && ghc Main.hs 2>&1 | sed -n 1,5p
+ghc-pkg field base version && ghc-pkg field containers version
+cd py && python3 a.py && python3 b.py 2>&1 | tail -1
