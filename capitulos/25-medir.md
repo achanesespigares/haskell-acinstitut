@@ -244,7 +244,39 @@ GC time                  0.038s          0.004s
 
 La rápida **reserva más** memoria en total, 120 MB frente a 94, y aun así va veinte veces más deprisa. Reservar memoria en GHC es barato; lo caro era recorrer el texto 976 veces. Lo que sí baja mucho es la memoria ocupada a la vez (`maximum residency`): de 4,6 MB a 0,24.
 
-Una medida, por tanto, no basta para decir qué es mejor: hay que saber qué se ha medido. Las bibliotecas de medidas de Hackage, como `criterion`, hacen con método lo que aquí se ha hecho a mano. Repiten muchas veces y distinguen entre calcular el resultado por fuera o entero: sus funciones `whnf` y `nf`. En este libro no se han usado, porque no vienen con GHC.
+Una medida, por tanto, no basta para decir qué es mejor: hay que saber qué se ha medido.
+
+**Con una biblioteca.** `tasty-bench`, de Hackage, hace con método lo que en este capítulo se ha hecho a mano. Se instala con Cabal, como QuickCheck en el capítulo 23: `tasty-bench` en el `build-depends`.
+
+```text
+import Test.Tasty.Bench
+
+main :: IO ()
+main = defaultMain
+  [ env (return (palabras texto)) (\ws -> bgroup "frecuencias"
+      [ bench "lenta" (nf lenta ws)
+      , bcompare "lenta" (bench "rápida" (nf rapida ws))
+      , bench "rápida, solo por fuera" (whnf rapida ws)
+      ])
+  ]
+```
+
+```text
+All
+  frecuencias
+    lenta:                  OK
+      2.021 s ± 144 ms
+    rápida:                 OK
+      25.2 ms ± 1.5 ms, 0.01x
+    rápida, solo por fuera: OK
+      24.3 ms ± 837 μs
+```
+
+- `env` prepara el dato una vez, antes de medir: la lista de palabras no entra en la cuenta.
+- `nf lenta ws` calcula `lenta ws` entera, y `whnf` solo por fuera. Las dos piden **la función y el dato por separado** (el ejercicio 8 dice por qué).
+- Cada medida se repite, doblando las veces, hasta que la desviación baja del 5 %. El `±` son dos desviaciones típicas, y `0.01x` es lo que tarda la rápida al lado de la lenta: unas ochenta veces menos.
+
+La última línea tiene sorpresa. Solo por fuera cuesta casi lo mismo que entera, 24,3 ms frente a 25,2. Para dar el primer par de `Map.toList` hay que construir el `Map` entero. Calcular por fuera no siempre es barato.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes
@@ -253,7 +285,7 @@ Una medida, por tanto, no basta para decir qué es mejor: hay que saber qué se 
 |---|---|---|---|
 | Un cronómetro | `getMonotonicTime`, de `GHC.Clock` | `time.perf_counter()` | `IO.monoNanosNow` |
 | ¿Se puede cronometrar algo sin calcularlo? | Sí, por la pereza: hace falta `evaluate`, o `force` | No: la suma se hace en la línea del `sum` | No: el `let` ya calcula |
-| Repetir y comparar | A mano, o con `criterion` (Hackage) | `timeit.repeat`, en la biblioteca estándar | A mano |
+| Repetir y comparar | A mano, o con `tasty-bench` o `criterion` (Hackage) | `timeit.repeat`, en la biblioteca estándar | A mano |
 | Dónde se va el tiempo | `-prof` y `+RTS -p` | `cProfile`, en la biblioteca estándar | No se ha probado aquí |
 
 Comprobado con GHC 9.14.2, Python 3.13 y Lean 4.36: la suma del 1 al diez millones tarda 0,19 s en Python y 1,6 s en Lean con `lean --run`, que interpreta el programa en lugar de compilarlo.
@@ -263,7 +295,7 @@ Comprobado con GHC 9.14.2, Python 3.13 y Lean 4.36: la suma del 1 al diez millon
 
 - **Knuth.** Donald Knuth lo escribió en 1974, en *Structured Programming with go to Statements*: los programadores pierden muchísimo tiempo preocupándose por la velocidad de partes que no importan, y hay que olvidarse de las pequeñas mejoras el 97 % de las veces. Pero no del 3 % que sí importa, y para encontrarlo pedía herramientas que dijeran dónde se va el tiempo. La frase que se cita, sin el resto, es la del medio: *premature optimization is the root of all evil*.
 - **El perfilador de GHC.** Medir dónde se va el tiempo es más difícil en un lenguaje perezoso: el programa no se cumple en el orden en que está escrito, y lo que se calcula en un sitio se paga en otro. Patrick Sansom y Simon Peyton Jones lo resolvieron en Glasgow con los **centros de coste**: Sansom en su tesis de 1994, y los dos en POPL 1995, con el primer perfilador de tiempo y memoria para un lenguaje así compilado. Es el `-prof` del apartado 4.
-- **Medir con método.** Bryan O'Sullivan publicó `criterion` en septiembre de 2009, y se sigue manteniendo: hace lo del apartado 2 con estadística detrás.
+- **Medir con método.** Bryan O'Sullivan publicó `criterion` en septiembre de 2009, y se sigue manteniendo. Andrew Lelechenko escribió `tasty-bench` en 2021, más ligera y con la misma forma de usarla: la del apartado 6.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
@@ -333,5 +365,5 @@ El contador de palabras ha salido en los capítulos 22, 23 y 25, siempre con tex
 
    Con `compara lenta rapida ws`, en la máquina de pruebas, unas ochenta veces. Es más que las diecisiete del apartado 4, porque allí se medía el programa entero, que también fabrica el texto y lo parte en palabras, y eso lo pagan igual las dos versiones.
 
-   Con dos acciones ya construidas, el cociente sale 1,0. `evaluate (force (lenta ws))` es un solo valor: la primera vuelta calcula las frecuencias y las demás las encuentran hechas, así que se compara nada con nada. Es la segunda trampa del apartado 1. Por eso `criterion` también pide la función y el dato por separado: `nf lenta ws`.
+   Con dos acciones ya construidas, el cociente sale 1,0. `evaluate (force (lenta ws))` es un solo valor: la primera vuelta calcula las frecuencias y las demás las encuentran hechas, así que se compara nada con nada. Es la segunda trampa del apartado 1. Por eso `tasty-bench` y `criterion` piden la función y el dato por separado: `nf lenta ws`.
 ::::

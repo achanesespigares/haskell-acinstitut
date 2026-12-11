@@ -41,7 +41,7 @@ jobs:
           mkdir /tmp/ghc && tar -xJf /tmp/ghc.tar.xz -C /tmp/ghc --strip-components=1
           cd /tmp/ghc && ./configure --prefix="$HOME/ghc" > /dev/null && make install > /dev/null
           # con las bibliotecas de perfilado: el capítulo 25 compila con -prof
-      # Cabal, y los paquetes de Hackage que usa el libro (QuickCheck, desde el capítulo 23), en un
+      # Cabal, y los paquetes de Hackage que usa el libro (QuickCheck desde el 23, tasty-bench desde el 25), en un
       # almacén propio. El índice de Hackage se fija en una fecha y QuickCheck en una versión, para
       # que cada vez se instale exactamente lo mismo.
       - id: cache-cabal
@@ -52,8 +52,8 @@ jobs:
             ~/haskell-paquetes
             ~/.config/cabal
             ~/.cache/cabal
-          key: cabal-3.18.2.0-quickcheck-2.19.0.0-indice-2026-12-11T08:13:35Z-ghc-9.14.2-1
-      - name: Instalar Cabal (del archivo oficial, con su huella comprobada) y QuickCheck
+          key: cabal-3.18.2.0-quickcheck-2.19.0.0-tasty-bench-0.5.1-indice-2026-12-11T08:13:35Z-ghc-9.14.2-2
+      - name: Instalar Cabal (del archivo oficial, con su huella comprobada), QuickCheck y tasty-bench
         if: steps.cache-cabal.outputs.cache-hit != 'true'
         env:
           HUELLA_CABAL: b4f4c83135da77cfc18ccd6056398ca714a2dad86d5f635621ffdda8f9afe587
@@ -64,7 +64,7 @@ jobs:
           mkdir -p "$HOME/cabal" && tar -xJf /tmp/cabal.tar.xz -C "$HOME/cabal"
           "$HOME/cabal/cabal" update
           "$HOME/cabal/cabal" --store-dir="$HOME/haskell-paquetes" --index-state=2026-12-11T08:13:35Z \
-            install --lib QuickCheck-2.19.0.0 --package-env /tmp/libro.env
+            install --lib QuickCheck-2.19.0.0 tasty-bench-0.5.1 --package-env /tmp/libro.env
       - name: Trazar y comprobar con GHC
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libgmp-dev

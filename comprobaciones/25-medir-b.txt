@@ -1,0 +1,7 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+la lenta, más de 20 veces la rápida: True
+whnf de la rápida, más de la mitad que nf: True
+(código de salida 0)
