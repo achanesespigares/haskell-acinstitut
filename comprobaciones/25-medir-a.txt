@@ -1,0 +1,40 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+-- 1 · Un cronómetro
+(True,True,True,50000005000000)
+True
+-- 2 · Muchas veces
+(9,True,True)
+media 0.272, mediana 0.100
+-- 3 · Solo la primera capa
+(True,True,True)
+-- 4 · El contador, lento y rápido
+(60000,976)
+(True,True)
+[("aab",1472),("aib",1234),("aeb",833)]
+con funciones, la lenta más de 20 veces: True
+con acciones, entre 0,5 y 2 (no mide nada): True
+(código de salida 0)
+$ ghc -v0 -O1 -o repite1 repite.hs && ./repite1
+True
+$ ghc -v0 -prof -fprof-auto -rtsopts -o perfilp perfil.hs && ./perfilp +RTS -p -RTS && awk '$1 ~ /^(frecuencias|cuenta|palabras|limpia)$/ && $5 ~ /^[0-9]+$/ { print $1, "entradas:", $5, "heredado:", ($(NF-1) > 90 ? "más del 90 %" : ($(NF-1) > 50 ? "más de la mitad" : ($(NF-1) < 2 ? "menos del 2 %" : "otro"))) }' perfilp.prof
+[("aab",1472),("aib",1234),("aeb",833)]
+frecuencias entradas: 1 heredado: más del 90 %
+cuenta entradas: 976 heredado: más de la mitad
+palabras entradas: 1 heredado: menos del 2 %
+limpia entradas: 239999 heredado: menos del 2 %
+$ ghc -v0 -rtsopts -o lento perfil.hs && ghc -v0 -rtsopts -o rapido rapido.hs && ./lento && ./rapido
+[("aab",1472),("aib",1234),("aeb",833)]
+[("aab",1472),("aib",1234),("aeb",833)]
+$ ./lento +RTS -s -RTS > /dev/null 2> l.txt && ./rapido +RTS -s -RTS > /dev/null 2> r.txt && ghc -v0 -rtsopts -o suma0 suma.hs && ghc -v0 -O1 -rtsopts -o suma1 suma.hs && ./suma0 +RTS -s -RTS > /dev/null 2> s0.txt && ./suma1 +RTS -s -RTS > /dev/null 2> s1.txt && python3 rts.py
+la rápida reserva más en total: True
+la lenta ocupa más de 5 veces a la vez: True
+MUT de la lenta, más de 5 veces: True
+suma sin optimizar, más de 100 MB: True
+suma con -O1, menos de 1 MB: True
+$ python3 medir.py
+la suma se hace en su línea: True
+timeit.repeat da 5 medidas: True
+cProfile funciona

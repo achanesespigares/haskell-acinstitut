@@ -1,0 +1,5 @@
+ghc -v0 -O1 -o repite1 repite.hs && ./repite1
+ghc -v0 -prof -fprof-auto -rtsopts -o perfilp perfil.hs && ./perfilp +RTS -p -RTS && awk '$1 ~ /^(frecuencias|cuenta|palabras|limpia)$/ && $5 ~ /^[0-9]+$/ { print $1, "entradas:", $5, "heredado:", ($(NF-1) > 90 ? "más del 90 %" : ($(NF-1) > 50 ? "más de la mitad" : ($(NF-1) < 2 ? "menos del 2 %" : "otro"))) }' perfilp.prof
+ghc -v0 -rtsopts -o lento perfil.hs && ghc -v0 -rtsopts -o rapido rapido.hs && ./lento && ./rapido
+./lento +RTS -s -RTS > /dev/null 2> l.txt && ./rapido +RTS -s -RTS > /dev/null 2> r.txt && ghc -v0 -rtsopts -o suma0 suma.hs && ghc -v0 -O1 -rtsopts -o suma1 suma.hs && ./suma0 +RTS -s -RTS > /dev/null 2> s0.txt && ./suma1 +RTS -s -RTS > /dev/null 2> s1.txt && python3 rts.py
+python3 medir.py

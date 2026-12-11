@@ -32,7 +32,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/ghc
-          key: ghc-9.14.2-ubuntu24.04-1
+          key: ghc-9.14.2-ubuntu24.04-2
       - name: Instalar GHC (del archivo oficial, con su huella comprobada)
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
@@ -40,8 +40,7 @@ jobs:
           echo "$HUELLA  /tmp/ghc.tar.xz" | sha256sum -c
           mkdir /tmp/ghc && tar -xJf /tmp/ghc.tar.xz -C /tmp/ghc --strip-components=1
           cd /tmp/ghc && ./configure --prefix="$HOME/ghc" > /dev/null && make install > /dev/null
-          # sin las bibliotecas de perfilado, que no se usan (ocupan la mitad)
-          find "$HOME/ghc" \( -name '*_p.a' -o -name '*.p_hi' -o -name '*.p_dyn_hi' -o -name '*_p-ghc*.so' \) -delete
+          # con las bibliotecas de perfilado: el capítulo 25 compila con -prof
       # Cabal, y los paquetes de Hackage que usa el libro (QuickCheck, desde el capítulo 23), en un
       # almacén propio. El índice de Hackage se fija en una fecha y QuickCheck en una versión, para
       # que cada vez se instale exactamente lo mismo.
