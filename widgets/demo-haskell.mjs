@@ -57,7 +57,7 @@ const ESTILOS = `
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // en la narración, lo que va entre comillas invertidas se escribe como código; y los trozos de Haskell
 // que aparecen tal cual (con letras, paréntesis y operadores) se dejan como texto normal
-const conCodigo = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const conCodigo = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
 
 function render({ model, el }) {
   const C = model.get("config") || {};
@@ -73,7 +73,7 @@ function render({ model, el }) {
     q(".dm-etq").textContent = C.etiqueta || "demostración";
     q(".dm-idea").textContent = C.idea || ""; if (!C.idea) q(".dm-idea").style.display = "none";
     q(".dm-enun").innerHTML = "<code>" + esc(D.enunciado) + "</code><small>" + esc(D.para || "") + "</small>";
-    q(".dm-ind").textContent = D.induccion ? "por inducción sobre " + D.induccion : "";
+    q(".dm-ind").textContent = D.induccion ? "por inducción sobre " + D.induccion : D.casos_de ? "por casos sobre " + D.casos_de : "";
     q(".dm-lean").textContent = "Cada igualdad de esta demostración la ha comprobado " + (D.comprobado.lean.match(/Lean \(version [\d.]+/) ? "Lean " + D.comprobado.lean.match(/version ([\d.]+)/)[1] : "Lean") + ".";
     // los pasos, uno detrás de otro: el caso [] entero y después el caso x : xs
     const orden = []; D.casos.forEach((c, ci) => c.pasos.forEach((p, pi) => orden.push({ ci, pi, p })));
@@ -88,10 +88,11 @@ function render({ model, el }) {
           (c.hipotesis ? '<p class="dm-hip"><b>Hipótesis: ya vale para el resto</b>' + esc(c.hipotesis) + "</p>" : "") +
           '<div class="dm-piz">' + (futuro ? '<div class="dm-r"><span></span><span class="ex">…</span><span class="por"></span></div>' :
             vistos.map((p, i) => '<div class="dm-r' + (ya && ya.ci === ci && ya.pi === i ? " ya" : "") + (p.por === "hipótesis de inducción" ? " hip" : "") + '"><span class="ig">' + (i ? "=" : "") + '</span><span class="ex">' + esc(p.e) + '</span><span class="por">' + esc(p.por || "") + "</span></div>").join("")) +
-          "</div>" + (vistos.length === c.pasos.length && (k === orden.length || orden[k].ci > ci) ? '<p class="dm-fin">✓ ' + (D.induccion ? "Caso demostrado" : "Demostrado") + "</p>" : "") + "</div>";
+          "</div>" + (vistos.length === c.pasos.length && (k === orden.length || orden[k].ci > ci) ? '<p class="dm-fin">✓ ' + (D.induccion || D.casos_de ? "Caso demostrado" : "Demostrado") + "</p>" : "") + "</div>";
       }).join("");
       const n = k + 1;
       q(".dm-narr").innerHTML = (ya ? conCodigo(ya.p.dice || (ya.p.por ? "Por " + ya.p.por + "." : "")) :
+        D.casos_de ? "Los " + (D.casos.length === 2 ? "dos" : D.casos.length) + " casos están demostrados, y no hay más: " + conCodigo(D.cierre || "") :
         D.induccion ? "Los dos casos están demostrados. Para la lista vacía, vale. Y si vale para una lista, vale para la que tiene un vagón más. Así que vale para <b>todas</b> las listas finitas: de [] se llega a cualquiera enganchando vagones." :
           "Del lado izquierdo se ha llegado al derecho con igualdades. Vale para <b>cualquier</b> valor, porque no se ha usado ninguno.") + (notas[n] ? " " + notas[n] : "");
       q(".dm-cuenta").textContent = "paso " + n + " de " + total;

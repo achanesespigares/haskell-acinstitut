@@ -1,0 +1,4 @@
+printf 'main = print ((+) <$> Just 3)\n' > e3.hs && ghc -v0 e3.hs 2>&1 | grep -E 'error|No instance|maybe you'
+printf 'data Par a = Par a a\n  deriving Show\n\ninstance Functor Par where\n  fmap f (Par x y) = Par (f y) (f x)\n\nmain :: IO ()\nmain = print (fmap id (Par (1 :: Int) 2))\n' > e7.hs && ghc -v0 -Wall e7.hs 2>&1 | wc -l && ./e7
+printf 'apodos, agenda :: [(String, String)]\napodos = [("Pepe", "José")]\nagenda = [("José", "600 111 222")]\n\ntelefono = fmap (\\n -> lookup n agenda) (lookup "Pepe" apodos)\n\nmain :: IO ()\nmain = print telefono\n' > g.hs && ghc -v0 -ddump-types -fforce-recomp g.hs 2>&1 | grep -o 'telefono :: .*'
+printf 'print(list(map(lambda x: x * 2, [1, 2, 3])))\nx = None\nprint(x * 2 if x is not None else None)\ntry:\n    print(list(map(lambda x: x * 2, None)))\nexcept TypeError as e:\n    print("TypeError:", e)\n' > t.py && python3 t.py

@@ -1,0 +1,69 @@
+{
+ "lean_defs": "-- El fmap de Maybe, escrito en Lean con las mismas ecuaciones que en Haskell.\n-- fmapM es fmap para Option (el Maybe de Lean), ident es id y compone es el punto.\ndef fmapM (f : α → β) : Option α → Option β\n  | none => none\n  | some x => some (f x)\ndef ident (x : α) : α := x\ndef compone (f : β → γ) (g : α → β) : α → γ := fun x => f (g x)",
+ "demos": [
+  {
+   "id": "20-functor-1",
+   "titulo": "fmap id no cambia nada",
+   "enunciado": "fmap id m = m",
+   "para": "para cualquier m :: Maybe a",
+   "lean_vars": "(m : Option α)",
+   "lean_enunciado": "fmapM ident m = m",
+   "induccion": null,
+   "casos_de": "m",
+   "lean_casos": ["none", "some x"],
+   "cierre": "un `Maybe` es `Nothing` o es `Just x`. Así que `fmap id` deja **cualquier** `Maybe` como estaba: `fmap id = id`.",
+   "casos": [
+    {
+     "titulo": "Si m es Nothing",
+     "pasos": [
+      {"e": "fmap id Nothing", "l": "fmapM ident none", "dice": "Primer caso: la bolsa vacía. Se empieza por el lado izquierdo, con `Nothing` en el lugar de `m`."},
+      {"e": "Nothing", "l": "none", "por": "definición de fmap", "dice": "La primera ecuación de la instancia, `fmap _ Nothing = Nothing`. Ya está: es el lado derecho."}
+     ]
+    },
+    {
+     "titulo": "Si m es Just x",
+     "pasos": [
+      {"e": "fmap id (Just x)", "l": "fmapM ident (some x)", "dice": "Segundo caso: una bolsa con algo dentro, que se llama `x`. No se sabe qué es, y no hace falta."},
+      {"e": "Just (id x)", "l": "some (ident x)", "por": "definición de fmap", "dice": "La segunda ecuación, `fmap f (Just x) = Just (f x)`, con `f = id`."},
+      {"e": "Just x", "l": "some x", "por": "definición de id", "dice": "`id x = x`. Ha llegado al lado derecho: la bolsa vuelve como fue."}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "20-functor-2",
+   "titulo": "Dos viajes o uno",
+   "enunciado": "fmap (f . g) m = (fmap f . fmap g) m",
+   "para": "para cualquier m :: Maybe a y cualesquiera f y g",
+   "lean_vars": "(f : β → γ) (g : α → β) (m : Option α)",
+   "lean_enunciado": "fmapM (compone f g) m = compone (fmapM f) (fmapM g) m",
+   "induccion": null,
+   "casos_de": "m",
+   "lean_casos": ["none", "some x"],
+   "cierre": "un `Maybe` es `Nothing` o es `Just x`. Así que aplicar `f . g` de una vez es lo mismo que aplicar `g` y luego `f`, para **cualquier** `Maybe`.",
+   "casos": [
+    {
+     "titulo": "Si m es Nothing",
+     "pasos": [
+      {"e": "fmap (f . g) Nothing", "l": "fmapM (compone f g) none", "dice": "La bolsa vacía. Se va a ir del lado izquierdo al derecho, `(fmap f . fmap g) Nothing`."},
+      {"e": "Nothing", "l": "none", "por": "definición de fmap", "dice": "`fmap _ Nothing = Nothing`: da igual qué función sea."},
+      {"e": "fmap f Nothing", "l": "fmapM f none", "por": "definición de fmap, al revés", "dice": "La misma ecuación, leída de derecha a izquierda: `Nothing` es `fmap f Nothing`."},
+      {"e": "fmap f (fmap g Nothing)", "l": "fmapM f (fmapM g none)", "por": "definición de fmap, al revés", "dice": "Y otra vez: el `Nothing` de dentro es `fmap g Nothing`."},
+      {"e": "(fmap f . fmap g) Nothing", "l": "compone (fmapM f) (fmapM g) none", "por": "definición de .", "dice": "`(f . g) x = f (g x)`, leída al revés. Es el lado derecho."}
+     ]
+    },
+    {
+     "titulo": "Si m es Just x",
+     "pasos": [
+      {"e": "fmap (f . g) (Just x)", "l": "fmapM (compone f g) (some x)", "dice": "Una bolsa con `x` dentro."},
+      {"e": "Just ((f . g) x)", "l": "some (compone f g x)", "por": "definición de fmap", "dice": "`fmap f (Just x) = Just (f x)`, con la función `f . g`."},
+      {"e": "Just (f (g x))", "l": "some (f (g x))", "por": "definición de .", "dice": "La definición del punto: primero `g`, después `f`."},
+      {"e": "fmap f (Just (g x))", "l": "fmapM f (some (g x))", "por": "definición de fmap, al revés", "dice": "Leída al revés, la segunda ecuación de `fmap` vuelve a meter `g x` en su bolsa: `Just (f (g x))` es `fmap f (Just (g x))`."},
+      {"e": "fmap f (fmap g (Just x))", "l": "fmapM f (fmapM g (some x))", "por": "definición de fmap, al revés", "dice": "Y `Just (g x)` es `fmap g (Just x)`. Ya están los dos viajes."},
+      {"e": "(fmap f . fmap g) (Just x)", "l": "compone (fmapM f) (fmapM g) (some x)", "por": "definición de .", "dice": "El punto, al revés. Es el lado derecho."}
+     ]
+    }
+   ]
+  }
+ ]
+}

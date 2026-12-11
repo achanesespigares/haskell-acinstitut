@@ -330,6 +330,8 @@ function dibuja(el, C, D) {
   function sigue(p) {
     const t = trozo(p, "toca");
     if (!t) { const n = p.mem.find(r => r.p && new RegExp("(^|[^\\w'])" + r.nombre + "($|[^\\w'])").test(p.expr)); return n && p.regla.tipo === "empieza" ? " Para eso hace falta saber qué hay en " + cod(n.nombre) + "." : ""; }
+    // lo que hay que calcular es la línea entera: es una acción, y aún no se sabe cuál
+    if (t === p.expr) return " Antes de cumplirla, hay que calcular qué acción es.";
     return " Ahora hace falta saber cuánto vale " + cod(t) + ".";
   }
   function narraError() {
@@ -351,7 +353,8 @@ function dibuja(el, C, D) {
     const aviso = () => { if (!compartido.length) return ""; const t = p.expr.slice(compartido[0][1], compartido[0][2]).replace(/^\((.*)\)$/, "$1"); const veces = compartido.filter(m => p.expr.slice(m[1], m[2]).replace(/^\((.*)\)$/, "$1") === t).length; return veces > 1 ? " " + cod(t) + " sale " + (veces === 2 ? "dos" : veces) + " veces, pero es <b>un solo cálculo</b>." : ""; };
     switch (r.tipo) {
       case "empieza": {
-        const m = p.expr.match(/^(print|putStrLn|putStr) (.*)$/s);
+        const m = p.expr.match(/^(print|putStrLn|putStr) (.*)$/s), ret = p.expr.match(/^(return|pure) (.*)$/s);
+        if (ret) { const v = ret[2].replace(/^\((.*)\)$/s, "$1"); return (p.s === 0 ? "El programa empieza por " + cod("main") + ", y lo primero es" : "Ahora toca") + " " + cod(p.expr) + ". No hace nada con el mundo: solo da " + cod(v) + (/^(\(\)|-?[\d.]+(e-?\d+)?|"[^"]*"|'.'|[A-Z][\w']*)$/.test(v) ? "." : ", y sin calcularlo todavía."); }
         const que = m ? (m[1] === "print" ? "pide escribir cuánto vale " + cod(m[2].replace(/^\((.*)\)$/, "$1")) : "pide escribir un texto") + "." : p.expr === "getLine" ? "pide una línea al teclado, con " + cod("getLine") + "." : "tiene que hacer " + cod(p.expr) + ".";
         const t = trozo(p, "toca");
         return (p.s === 0 ? "El programa empieza por " + cod("main") + ", que " : "Ahora, " + cod("main") + " ") + que + (a && pasos[k + 1] && pasos[k + 1].regla.tipo === "sabido" ? "" : !t ? (m && m[1] !== "print" && !sigue(p) ? " El texto ya está: no hay nada que calcular." : sigue(p)) : m && m[1] === "print" && m[2].replace(/^\((.*)\)$/, "$1") === t ? "" : sigue(p));
@@ -396,7 +399,7 @@ function dibuja(el, C, D) {
     else if (!compila) { const e = k ? errores[k - 1] : null; pintaCodigo(e ? e.linea : null, "error"); q(".th-donde").textContent = "no compila"; }
     else {
       const fin = k === pasos.length, r = fin ? {} : pasos[k].regla;
-      pintaCodigo(r.linea && D.codigo.includes(r.texto || "\u0000") ? r.linea : !fin && (k === 0 || r.tipo === "empieza" || r.tipo === "escribe") ? donde(pasos[k]) : null);
+      pintaCodigo(r.linea && D.codigo.includes(r.texto || "\u0000") ? r.linea : !fin && (k === 0 || r.tipo === "empieza" || r.tipo === "escribe" || r.tipo === "lee") ? donde(pasos[k]) : null);
       q(".th-donde").textContent = fin ? (D.fallo ? "se ha parado" : "ha terminado") : "";
       pintaPizarra(); if (arbol) pintaArbol(); if (hayDec) pintaPreguntas(); if (hayMem) pintaMemoria();
     }
@@ -408,7 +411,8 @@ function dibuja(el, C, D) {
   }
   // la línea de main en la que está la acción número s
   const acciones = lineas.map((l, i) => [l, i + 1]).filter(([l]) => /(^main\s*=\s*(?!do\b)\S)|(^\s+(print|putStrLn|putStr)\b)/.test(l)).map(x => x[1]);
-  const donde = p => acciones[p.s] || (lineas.findIndex(l => /^main\s*=/.test(l)) + 1) || null;
+  // (las trazas nuevas traen la línea, p.l; las de antes, solo el número de acción)
+  const donde = p => p.l || acciones[p.s] || (lineas.findIndex(l => /^main\s*=/.test(l)) + 1) || null;
 
   const para = () => { clearInterval(timer); timer = null; q(".repro").textContent = "Reproducir"; };
   q(".paso").onclick = () => { para(); if (k < total - 1) { k++; pinta(); } };

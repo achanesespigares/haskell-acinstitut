@@ -1,0 +1,79 @@
+{
+ "id": "20-functor-2",
+ "titulo": "Dos viajes o uno",
+ "enunciado": "fmap (f . g) m = (fmap f . fmap g) m",
+ "para": "para cualquier m :: Maybe a y cualesquiera f y g",
+ "induccion": null,
+ "casos_de": "m",
+ "cierre": "un `Maybe` es `Nothing` o es `Just x`. Así que aplicar `f . g` de una vez es lo mismo que aplicar `g` y luego `f`, para **cualquier** `Maybe`.",
+ "casos": [
+  {
+   "titulo": "Si m es Nothing",
+   "pasos": [
+    {
+     "e": "fmap (f . g) Nothing",
+     "dice": "La bolsa vacía. Se va a ir del lado izquierdo al derecho, `(fmap f . fmap g) Nothing`."
+    },
+    {
+     "e": "Nothing",
+     "por": "definición de fmap",
+     "dice": "`fmap _ Nothing = Nothing`: da igual qué función sea."
+    },
+    {
+     "e": "fmap f Nothing",
+     "por": "definición de fmap, al revés",
+     "dice": "La misma ecuación, leída de derecha a izquierda: `Nothing` es `fmap f Nothing`."
+    },
+    {
+     "e": "fmap f (fmap g Nothing)",
+     "por": "definición de fmap, al revés",
+     "dice": "Y otra vez: el `Nothing` de dentro es `fmap g Nothing`."
+    },
+    {
+     "e": "(fmap f . fmap g) Nothing",
+     "por": "definición de .",
+     "dice": "`(f . g) x = f (g x)`, leída al revés. Es el lado derecho."
+    }
+   ]
+  },
+  {
+   "titulo": "Si m es Just x",
+   "pasos": [
+    {
+     "e": "fmap (f . g) (Just x)",
+     "dice": "Una bolsa con `x` dentro."
+    },
+    {
+     "e": "Just ((f . g) x)",
+     "por": "definición de fmap",
+     "dice": "`fmap f (Just x) = Just (f x)`, con la función `f . g`."
+    },
+    {
+     "e": "Just (f (g x))",
+     "por": "definición de .",
+     "dice": "La definición del punto: primero `g`, después `f`."
+    },
+    {
+     "e": "fmap f (Just (g x))",
+     "por": "definición de fmap, al revés",
+     "dice": "Leída al revés, la segunda ecuación de `fmap` vuelve a meter `g x` en su bolsa: `Just (f (g x))` es `fmap f (Just (g x))`."
+    },
+    {
+     "e": "fmap f (fmap g (Just x))",
+     "por": "definición de fmap, al revés",
+     "dice": "Y `Just (g x)` es `fmap g (Just x)`. Ya están los dos viajes."
+    },
+    {
+     "e": "(fmap f . fmap g) (Just x)",
+     "por": "definición de .",
+     "dice": "El punto, al revés. Es el lado derecho."
+    }
+   ]
+  }
+ ],
+ "comprobado": {
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "fuente": "20-functor.json",
+  "huella": "1fa8cb8ea4940096"
+ }
+}

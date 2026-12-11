@@ -199,7 +199,9 @@ export function sintaxis(txt, fijas = { ...FIJAS }) {
     const f = cab.findIndex(x => x.v === "=>"), c = f >= 0 ? cab.slice(f + 1) : cab;
     const clase = c[0].v; let vari = null, tipo = null;
     if (que === "class") vari = c[1].v;
-    else { const h = c[1].v === "(" ? c[2] : c[1]; tipo = h.v === "[" ? "[]" : h.v; }
+    else { const h = c[1].v === "(" ? c[2] : c[1]; tipo = h.v === "[" ? "[]" : h.v;
+      // instance Functor ((,) a): el recipiente es la pareja
+      if (h.v === "(" && c[3] && c[3].v === ",") { let n = 1; for (let j = 3; c[j] && c[j].v === ","; j++) n++; tipo = "(" + ",".repeat(n - 1) + ")"; } }
     let ds = [];
     if (es("where")) { p++; ds = agrupa(bloque(decl)); }
     return { d: que === "class" ? "clase" : "instancia", clase, vari, tipo, ds, lin: T[de].lin };
@@ -344,6 +346,34 @@ maximum [x] = x
 maximum (x:xs) = max x (maximum xs)
 minimum [x] = x
 minimum (x:xs) = min x (minimum xs)
+instance Functor [] where
+  fmap f xs = map f xs
+instance Functor Maybe where
+  fmap _ Nothing = Nothing
+  fmap f (Just x) = Just (f x)
+instance Functor (Either e) where
+  fmap _ (Left e) = Left e
+  fmap f (Right x) = Right (f x)
+instance Functor ((,) a) where
+  fmap f (x, y) = (x, f y)
+instance Functor IO where
+  fmap f a = do
+    x <- a
+    return (f x)
+f <$> x = fmap f x
+instance Applicative [] where
+  fs <*> xs = concatMap (\\f -> map f xs) fs
+instance Applicative Maybe where
+  Just f <*> m = fmap f m
+  Nothing <*> _ = Nothing
+instance Applicative (Either e) where
+  Left e <*> _ = Left e
+  Right f <*> r = fmap f r
+instance Applicative IO where
+  af <*> ax = do
+    f <- af
+    x <- ax
+    return (f x)
 `;
 
 // ───────────────────────────── el grafo ─────────────────────────────
@@ -467,6 +497,8 @@ export function evalua(fuente, opciones = {}) {
   const limite = opciones.limite || 400;
   opciones.acentos ??= /`/.test(fuente);       // si el programa escribe 7 `div` 2, la pizarra también
   const { ds: lib, fijas } = sintaxis(BIBLIOTECA);
+  // los do de la biblioteca (el fmap de IO, mapM_…): sus <- no son nombres del programa
+  (function marcaLib(x) { if (!x || typeof x !== "object") return; if (x.k === "do") x.deLib = true; for (const [k, y] of Object.entries(x)) if (k !== "s0" && k !== "s1") marcaLib(y); })(lib);
   const { ds } = sintaxis(fuente, fijas);
   // los tipos que ha deducido GHC (trazar.py se los pregunta a GHCi): hacen falta en los números y en lo que los fabrica
   const tipos = opciones.tipos || {};
@@ -487,11 +519,15 @@ export function evalua(fuente, opciones = {}) {
   // ── clases de tipos: cada método despacha según el tipo del dato que mira (en tiempo de ejecución)
   const DUENO = new Map([["True", "Bool"], ["False", "Bool"], ["[]", "[]"], [":", "[]"], ["Nothing", "Maybe"], ["Just", "Maybe"], ["Left", "Either"], ["Right", "Either"], ["LT", "Ordering"], ["EQ", "Ordering"], ["GT", "Ordering"], ["()", "()"]]);
   ds.forEach(x => { if (x.d === "data") x.cons.forEach(c => DUENO.set(c.n, x.nombre)); });
-  const claveTipo = x => (x.t === "num" ? { Int: "Int", int: "Integer", dbl: "Double" }[x.ty] : x.t === "chr" ? "Char" : x.t === "str" ? "[]" : x.t === "con" ? (esTupla(x.n) ? x.n : DUENO.get(x.n)) : "->");
+  // una acción (getLine, putStrLn "…", un do) es de tipo IO
+  const esAccion = x => x.t === "do" || (x.t === "fn" && !!x.acc && ACCIONES[x.n] === 0) || (x.t === "app" && !!d(x.f).acc && x.a.length === ACCIONES[d(x.f).n]);
+  const claveTipo = x => (x.t === "num" ? { Int: "Int", int: "Integer", dbl: "Double" }[x.ty] : x.t === "chr" ? "Char" : x.t === "str" ? "[]" : x.t === "con" ? (esTupla(x.n) ? x.n : DUENO.get(x.n)) : esAccion(x) ? "IO" : "->");
   const INSTS = new Map();                // clase → tipos que tienen instancia
   const partesTipo = t => { const s = t.includes("=>") ? t.slice(t.indexOf("=>") + 2) : t, out = []; let n = 0, a = ""; for (let i = 0; i < s.length; i++) { const c = s[i]; if ("([".includes(c)) n++; if (")]".includes(c)) n--; if (!n && s.startsWith("->", i)) { out.push(a.trim()); a = ""; i++; continue; } a += c; } out.push(a.trim()); return out; };
   const CONOCIDAS = { Show: { show: [1, 0] }, Eq: { "==": [2, 0], "/=": [2, 0] }, Ord: { compare: [2, 0], "<": [2, 0], "<=": [2, 0], ">": [2, 0], ">=": [2, 0] },
-    Foldable: { foldr: [3, 2], sum: [1, 0], product: [1, 0], length: [1, 0], elem: [2, 1], toList: [1, 0] } };
+    Foldable: { foldr: [3, 2], sum: [1, 0], product: [1, 0], length: [1, 0], elem: [2, 1], toList: [1, 0] },
+    // fmap mira el recipiente, que es el segundo dato; <*>, el primero (pure no se puede: depende del tipo del resultado)
+    Functor: { fmap: [2, 1] }, Applicative: { "<*>": [2, 0] } };
   const { ds: defectos } = sintaxis(DEFECTOS, fijas), DEF = new Map(defectos.filter(x => x.d === "fun").map(x => [x.n, x]));
   const metodo = (n, clase, ar, pos, def) => {
     if (G.get(n) && G.get(n).metodo) return G.get(n);
@@ -505,11 +541,12 @@ export function evalua(fuente, opciones = {}) {
     for (const fi of firmas) { const ps = partesTipo(fi.tipo), ar = ps.length - 1, pos = Math.max(0, ps.findIndex((t, i) => i < ar && t.replace(/^\(/, "").split(/\s+/)[0] === c.vari));
       for (const n of fi.ns) metodo(n, c.clase, ar, pos, defs.has(n) ? grupo(defs.get(n), true, "por defecto de " + c.clase) : null); }
   }
-  for (const ins of ds.filter(x => x.d === "instancia")) {
+  // primero las instancias de la biblioteca (Functor Maybe, Applicative IO…), y después las del programa
+  for (const [ins, mia] of [...lib.filter(x => x.d === "instancia").map(x => [x, false]), ...ds.filter(x => x.d === "instancia").map(x => [x, true])]) {
     if (!INSTS.has(ins.clase)) INSTS.set(ins.clase, new Set()); INSTS.get(ins.clase).add(ins.tipo);
     const con_ = CONOCIDAS[ins.clase];
     if (con_) for (const [n, [ar, pos]] of Object.entries(con_)) metodo(n, ins.clase, ar, pos, DEF.has(n) ? grupo(DEF.get(n), false) : null);
-    for (const x of ins.ds) if (x.d === "fun") { const M = G.get(x.n); if (!M || !M.metodo) throw new Error("línea " + ins.lin + ": " + x.n + " no es un método de " + ins.clase); M.inst.set(ins.tipo, grupo(x, true, ins.clase + " " + ins.tipo)); }
+    for (const x of ins.ds) if (x.d === "fun") { const M = G.get(x.n); if (!M || !M.metodo) throw new Error("línea " + ins.lin + ": " + x.n + " no es un método de " + ins.clase); M.inst.set(ins.tipo, grupo(x, mia, ins.clase + " " + ins.tipo)); }
   }
   const CAF = new Map();                  // los nombres sin argumentos del programa: se calculan una vez
   const caf = g => { if (!CAF.has(g.n)) CAF.set(g.n, { t: "caf", g, nombre: g.n }); return CAF.get(g.n); };
@@ -534,7 +571,7 @@ export function evalua(fuente, opciones = {}) {
       case "if": return { t: "if", c: pon(e.c, env), s: pon(e.t, env), n: pon(e.e, env) };
       case "let": return pon(e.e, local(e.ds, env));
       case "case": return { t: "case", x: pon(e.e, env), alts: e.alts, env };
-      case "do": return { t: "do", st: e.st, env };
+      case "do": return { t: "do", st: e.st, env, ...(e.deLib ? { lib: true } : {}) };
     }
     throw new Error("el evaluador aún no sabe de " + e.k);
   }
@@ -757,7 +794,17 @@ export function evalua(fuente, opciones = {}) {
         case "libre": return w(n.n);
         case "if": return par(prec > 0, () => { w("if "); ve(n.c, 0); w(" then "); ve(n.s, 0); w(" else "); ve(n.n, 0); });
         case "case": return par(prec > 0, () => { w("case "); ve(n.x, 0); w(" of …"); });
-        case "do": return w("do …");
+        // un do que aún no se ha cumplido, en una línea: do { x <- getLine; return (length x) }
+        case "do": return par(prec > 0, () => {
+          let env = n.env; w("do { ");
+          n.st.forEach((st, i) => {
+            if (i) w("; ");
+            if (st.s === "let") { w("let …"); env = local(st.ds, env, false); return; }
+            if (st.s === "<-") { const v = new Map(); w(patron(st.p, v) + " <- "); ve(pon(st.e, env), 0); env = { v, mas: env }; return; }
+            ve(pon(st.e, env), 0);
+          });
+          w(" }");
+        });
       }
       throw new Error("no sé escribir " + n.t);
     };
@@ -797,6 +844,7 @@ export function evalua(fuente, opciones = {}) {
 
   // ───────────── ejecutar main ─────────────
   const pasos = []; let salida = "", sent = -1; const nombres = new Map();
+  let linea = null;                       // la línea del programa con la acción que se está cumpliendo
   const entrada = opciones.entrada === undefined ? [] : opciones.entrada.replace(/\n$/, "").split("\n");
   for (const x of ds) if (x.d === "fun" && x.ecs[0].ps.length === 0 && x.n !== "main") nombres.set(x.n, () => caf(G.get(x.n)));
   const memoria = () => { if (opciones.comparte) { dueños = new Map(); for (const [n, f] of nombres) { const x = d(f()); if (x.t === "con" && x.n === ":") dueños.set(x, [n, 0]); } } const m = memoria_(); dueños = null; return m; };
@@ -816,7 +864,7 @@ export function evalua(fuente, opciones = {}) {
     const mem = memoria(), antes = pasos[pasos.length - 1];
     // una cuenta de la biblioteca que no se ve escrita en ningún sitio (la guarda de take, p. ej.) no es un paso
     if (antes && antes.s === sent && antes.expr === txt && !regla.mia && ["cuenta", "ecuacion"].includes(regla.tipo) && JSON.stringify(antes.mem) === JSON.stringify(mem)) { antes.marcas = antes.marcas.filter(m => m[0] === "nuevo").concat(marcas.filter(m => m[0] !== "nuevo")); return; }
-    pasos.push({ s: sent, expr: txt, marcas, regla, mem, ...(opciones.arbol ? { ar: llamadas.map(c => (hecho(c.nodo) ? escribe(c.nodo, true).txt : null)) } : {}) });
+    pasos.push({ s: sent, l: linea, expr: txt, marcas, regla, mem, ...(opciones.arbol ? { ar: llamadas.map(c => (hecho(c.nodo) ? escribe(c.nodo, true).txt : null)) } : {}) });
   }
   function ejecuta(a) {
     let n = a;
@@ -824,13 +872,14 @@ export function evalua(fuente, opciones = {}) {
     const prepara = () => pide(n);
     const x0 = d(n);
     if (x0.t === "do") {
-      let env = x0.env;
+      let env = x0.env, ult = con("()");          // un do da lo que dé su última acción
       for (const st of x0.st) {
+        if (!x0.lib && st.s0) linea = st.s0.lin;
         if (st.s === "let") { env = local(st.ds, env, true); recientes.length = 0; for (const y of st.ds) if (y.d === "fun" && !y.ecs[0].ps.length) { const v = env.v.get(y.n); nombres.set(y.n, () => v); } continue; }
-        const r = ejecuta(pon(st.e, env));
-        if (st.s === "<-") { const v = new Map(); encaja(st.p, r, v); env = { v, mas: env }; for (const [k, y] of v) nombres.set(k, () => y); }
+        const r = ult = ejecuta(pon(st.e, env));
+        if (st.s === "<-") { const v = new Map(); encaja(st.p, r, v); env = { v, mas: env }; if (!x0.lib) for (const [k, y] of v) nombres.set(k, () => y); }
       }
-      return con("()");
+      return ult;
     }
     sent++;
     // print x es putStrLn (show x): si el tipo de x tiene su propio show (una instancia), se ve
@@ -840,7 +889,7 @@ export function evalua(fuente, opciones = {}) {
     // lo que ya se calculó en una línea anterior de main: primero, por su nombre
     const sabidos = [], txt = escribe(n, false, sabidos).txt;
     if (sabidos.length && txt !== escribe(n).txt) {
-      pasos.push({ s: sent, expr: txt, marcas: sabidos.map(([, a, b]) => ["toca", a, b]), regla: { tipo: "empieza" }, mem: memoria() });
+      pasos.push({ s: sent, l: linea, expr: txt, marcas: sabidos.map(([, a, b]) => ["toca", a, b]), regla: { tipo: "empieza" }, mem: memoria() });
       anota(n, { tipo: "sabido", nombres: [...new Map(sabidos.map(([k, , , x]) => [k, escribe(x, true).txt]))].map(([nombre, vale]) => ({ nombre, vale })) }, null, q);
     } else anota(n, { tipo: "empieza" }, null, q);
     while (q) {
@@ -858,17 +907,18 @@ export function evalua(fuente, opciones = {}) {
     if (f.n === "getLine") {
       if (!entrada.length) throw new FalloHaskell("Prelude.getLine: end of file");
       const l = entrada.shift();
-      pasos.push({ s: sent, expr: escribe(n).txt, marcas: [], regla: { tipo: "lee", texto: l }, mem: memoria(), lee: l + "\n" });
+      pasos.push({ s: sent, l: linea, expr: escribe(n).txt, marcas: [], regla: { tipo: "lee", texto: l }, mem: memoria(), lee: l + "\n" });
       return { t: "str", v: l };
     }
     if (f.n === "return" || f.n === "pure") return x.a[0];
     const s = f.n === "print" ? muestra(x.a[0]) + "\n" : deTexto(x.a[0]) + (f.n === "putStrLn" ? "\n" : "");
     salida += s;
-    pasos.push({ s: sent, expr: escribe(n).txt, marcas: [], regla: { tipo: "escribe", texto: s }, mem: memoria(), escribe: s });
+    pasos.push({ s: sent, l: linea, expr: escribe(n).txt, marcas: [], regla: { tipo: "escribe", texto: s }, mem: memoria(), escribe: s });
     return con("()");
   }
   let fallo = null;
   const g = G.get("main"); if (!g) throw new Error("no hay main");
+  linea = g.ecs[0].lin;
   try { ejecuta(pon(g.ecs[0].e, local(g.ecs[0].donde, null))); } catch (e) { if (!(e instanceof FalloHaskell)) throw e; fallo = e.message; }
   // el árbol de llamadas: en qué paso aparece cada una, y en cuál se sabe cuánto vale
   const arbol = opciones.arbol ? llamadas.map((c, i) => {

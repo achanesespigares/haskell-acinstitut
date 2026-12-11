@@ -1,0 +1,49 @@
+{
+ "id": "20-functor-1",
+ "titulo": "fmap id no cambia nada",
+ "enunciado": "fmap id m = m",
+ "para": "para cualquier m :: Maybe a",
+ "induccion": null,
+ "casos_de": "m",
+ "cierre": "un `Maybe` es `Nothing` o es `Just x`. Así que `fmap id` deja **cualquier** `Maybe` como estaba: `fmap id = id`.",
+ "casos": [
+  {
+   "titulo": "Si m es Nothing",
+   "pasos": [
+    {
+     "e": "fmap id Nothing",
+     "dice": "Primer caso: la bolsa vacía. Se empieza por el lado izquierdo, con `Nothing` en el lugar de `m`."
+    },
+    {
+     "e": "Nothing",
+     "por": "definición de fmap",
+     "dice": "La primera ecuación de la instancia, `fmap _ Nothing = Nothing`. Ya está: es el lado derecho."
+    }
+   ]
+  },
+  {
+   "titulo": "Si m es Just x",
+   "pasos": [
+    {
+     "e": "fmap id (Just x)",
+     "dice": "Segundo caso: una bolsa con algo dentro, que se llama `x`. No se sabe qué es, y no hace falta."
+    },
+    {
+     "e": "Just (id x)",
+     "por": "definición de fmap",
+     "dice": "La segunda ecuación, `fmap f (Just x) = Just (f x)`, con `f = id`."
+    },
+    {
+     "e": "Just x",
+     "por": "definición de id",
+     "dice": "`id x = x`. Ha llegado al lado derecho: la bolsa vuelve como fue."
+    }
+   ]
+  }
+ ],
+ "comprobado": {
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "fuente": "20-functor.json",
+  "huella": "1fa8cb8ea4940096"
+ }
+}

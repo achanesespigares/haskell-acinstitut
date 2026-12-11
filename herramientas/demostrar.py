@@ -11,6 +11,7 @@ Cada capítulo con demostraciones tiene demostraciones/NN-nombre.json:
         "lean_vars": "(x : Int)",
         "lean_enunciado": "compone doble (fun y => y + 1) x = 2 * x + 2",
         "induccion": "xs",                                  ← o null, si no es por inducción
+        "casos_de": "m", "lean_casos": ["none", "some x"],  ← (en vez de inducción) por casos: uno por patrón
         "casos": [
           {"titulo": "…", "hipotesis": "…" (solo en el paso de inducción),
            "pasos": [{"e": "en Haskell", "l": "en Lean", "por": "la razón", "t": "la táctica de Lean"}]}
@@ -55,6 +56,10 @@ def cadena(pasos, sangria):
 
 def teorema(n, d):
     cab = f"theorem demo{n} {d.get('lean_vars', '')} : {d['lean_enunciado']} :="
+    if d.get("casos_de"):
+        # por casos: un Maybe es Nothing o Just x, y basta con demostrarlo en cada uno
+        ramas = "".join(f"  | {pat} => {cadena(c['pasos'], '      ')}\n" for pat, c in zip(d["lean_casos"], d["casos"]))
+        return cab + f" by\n  cases {d.get('lean_casos_de', d['casos_de'])} with\n" + ramas.rstrip("\n")
     if not d.get("induccion"):
         return cab + " " + cadena(d["casos"][0]["pasos"], "  ")
     vacio, paso = d["casos"]

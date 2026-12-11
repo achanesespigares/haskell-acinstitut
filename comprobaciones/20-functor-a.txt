@@ -1,0 +1,34 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+Right 6
+Left "sin datos"
+[2,4,6]
+fromList [("pan",2),("vino",6)]
+(Just 5,[5],Right 5)
+[11,21,20,40]
+Just (Just "600 111 222")
+(Just 8,Nothing)
+Just 7
+HOLA
+[('a',1),('a',2),('b',1),('b',2)]
+Left "correo sin @"
+Right (Ficha "Ana" 30 "ana@mail.es")
+(Par 2 1,Par 1 2)
+11
+(código de salida 0)
+$ printf 'main = print ((+) <$> Just 3)\n' > e3.hs && ghc -v0 e3.hs 2>&1 | grep -E 'error|No instance|maybe you'
+e3.hs:1:8: error: [GHC-39999]
+    • No instance for ‘Show (a0 -> a0)’ arising from a use of ‘print’
+      (maybe you haven't applied a function to enough arguments?)
+e3.hs:1:15: error: [GHC-39999]
+$ printf 'data Par a = Par a a\n  deriving Show\n\ninstance Functor Par where\n  fmap f (Par x y) = Par (f y) (f x)\n\nmain :: IO ()\nmain = print (fmap id (Par (1 :: Int) 2))\n' > e7.hs && ghc -v0 -Wall e7.hs 2>&1 | wc -l && ./e7
+0
+Par 2 1
+$ printf 'apodos, agenda :: [(String, String)]\napodos = [("Pepe", "José")]\nagenda = [("José", "600 111 222")]\n\ntelefono = fmap (\\n -> lookup n agenda) (lookup "Pepe" apodos)\n\nmain :: IO ()\nmain = print telefono\n' > g.hs && ghc -v0 -ddump-types -fforce-recomp g.hs 2>&1 | grep -o 'telefono :: .*'
+telefono :: Maybe (Maybe String)
+$ printf 'print(list(map(lambda x: x * 2, [1, 2, 3])))\nx = None\nprint(x * 2 if x is not None else None)\ntry:\n    print(list(map(lambda x: x * 2, None)))\nexcept TypeError as e:\n    print("TypeError:", e)\n' > t.py && python3 t.py
+[2, 4, 6]
+None
+TypeError: 'NoneType' object is not iterable
