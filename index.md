@@ -24,9 +24,9 @@ Elige aquí tu ruta. La elección se recuerda en todo el libro, y puedes cambiar
 {}
 ```
 
-## Lo que hay ahora
+## Lo que hay
 
-El libro está en marcha. Puedes leer [Cómo leer este libro](capitulos/00-como-leer.md) y los primeros capítulos: [GHC y GHCi](capitulos/01-ghci.md), [Nombres que no cambian](capitulos/02-nombres.md), [Tipos y números](capitulos/03-tipos.md), [Decidir: guardas y patrones](capitulos/04-decidir.md), [Repetir sin bucles: la recursión](capitulos/05-recursion.md), [Listas](capitulos/06-listas.md), [Funciones que reciben funciones](capitulos/07-map-filter.md), [Plegar](capitulos/08-plegar.md), [Aplicar a medias y componer](capitulos/09-a-medias.md), [Demostrar con igualdades](capitulos/10-demostrar.md), [`data`: sumas y productos](capitulos/11-data.md), [`Maybe` y `Either`](capitulos/12-maybe-either.md), [Árboles](capitulos/13-arboles.md), [Clases de tipos](capitulos/14-clases.md), [`Map` y `Set`](capitulos/15-map-set.md), [La pereza](capitulos/16-pereza.md), [Listas infinitas](capitulos/17-infinitas.md), [Cuando la pereza sale cara](capitulos/18-cara.md), [Hablar con el mundo: `IO`](capitulos/19-io.md), [`Functor` y `Applicative`](capitulos/20-functor.md), [Mónadas](capitulos/21-monadas.md), [Módulos y Cabal](capitulos/22-modulos.md), [Probar con QuickCheck](capitulos/23-quickcheck.md), [Varias cosas a la vez: STM](capitulos/24-stm.md), [Rendimiento: medir](capitulos/25-medir.md) y el primer proyecto, [Contar palabras](capitulos/26-palabras.md). El plan completo (en negrita, lo que ya está escrito):
+El libro está completo. Empieza por [Cómo leer este libro](capitulos/00-como-leer.md), y después los capítulos: [GHC y GHCi](capitulos/01-ghci.md), [Nombres que no cambian](capitulos/02-nombres.md), [Tipos y números](capitulos/03-tipos.md), [Decidir: guardas y patrones](capitulos/04-decidir.md), [Repetir sin bucles: la recursión](capitulos/05-recursion.md), [Listas](capitulos/06-listas.md), [Funciones que reciben funciones](capitulos/07-map-filter.md), [Plegar](capitulos/08-plegar.md), [Aplicar a medias y componer](capitulos/09-a-medias.md), [Demostrar con igualdades](capitulos/10-demostrar.md), [`data`: sumas y productos](capitulos/11-data.md), [`Maybe` y `Either`](capitulos/12-maybe-either.md), [Árboles](capitulos/13-arboles.md), [Clases de tipos](capitulos/14-clases.md), [`Map` y `Set`](capitulos/15-map-set.md), [La pereza](capitulos/16-pereza.md), [Listas infinitas](capitulos/17-infinitas.md), [Cuando la pereza sale cara](capitulos/18-cara.md), [Hablar con el mundo: `IO`](capitulos/19-io.md), [`Functor` y `Applicative`](capitulos/20-functor.md), [Mónadas](capitulos/21-monadas.md), [Módulos y Cabal](capitulos/22-modulos.md), [Probar con QuickCheck](capitulos/23-quickcheck.md), [Varias cosas a la vez: STM](capitulos/24-stm.md), [Rendimiento: medir](capitulos/25-medir.md) y los dos proyectos, [Contar palabras](capitulos/26-palabras.md) y [Una máquina de derivar](capitulos/27-derivar.md). Los 27 capítulos, por partes:
 
 | Parte | Capítulos |
 |---|---|
@@ -35,7 +35,7 @@ El libro está en marcha. Puedes leer [Cómo leer este libro](capitulos/00-como-
 | III · Dar forma a los datos | **`data`: sumas y productos** · **`Maybe` y `Either`** · **Árboles** · **Clases de tipos** · **`Map` y `Set`** |
 | IV · La pereza y el mundo | **La pereza** · **Listas infinitas** · **Cuando la pereza sale cara** · **Hablar con el mundo: `IO`** · **`Functor` y `Applicative`** · **Mónadas** |
 | V · Trabajar como profesional | **Módulos y Cabal** · **Probar con QuickCheck** · **Varias cosas a la vez: STM** · **Rendimiento: medir** |
-| Proyectos | **Contar palabras** · Una máquina de derivar |
+| Proyectos | **Contar palabras** · **Una máquina de derivar** |
 
 :::{note} Licencia
 Texto, diagramas y diseño: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) © Antonio Chanes Espigares. Además, los programas de ejemplo del libro pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.

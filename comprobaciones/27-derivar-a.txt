@@ -1,0 +1,70 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+Por (Pot X 2) (Sen X)
+(0.8414709848078965,0.8414709848078965)
+Mas (Por (Por (Por (Num 2) (Pot X 1)) (Num 1)) (Sen X)) (Por (Pot X 2) (Por (Cos X) (Num 1)))
+2 · x^1 · 1 · sen x + x^2 · (cos x · 1)
+2 · x^1 · 1 · sen x + x^2 · (cos x · 1)
+2 · x^1 · sen x + x^2 · cos x
+2 · x · sen x + x^2 · cos x
+2 · x · sen x + x^2 · cos x
+2 · x · sen x + x^2 · cos x
+(2.2232442754839328,2.2232442754839328,2.2232442754839328)
+(-1) · sen x
+cos (x^2) · (2 · x)
+x + x
+3 · x^2
++++ OK, passed 100 tests.
++++ OK, passed 100 tests.
+prop_deriva, 100 pruebas: pasa con 50 semillas de 50
+prop_simplifica, 100 pruebas: pasa con 50 semillas de 50
+*** Failed! Falsified (after 5 tests and 1 shrink):
+Por (Pot X 1) (Pot (Num 3) 2)
+0.6998110605998294
+prop_derivaMal, 100 pruebas: pasa con 0 semillas de 50
+prop_deriva, 10000 pruebas: pasa con 33 semillas de 50
+prop_duales, 10000 pruebas: pasa con 50 semillas de 50
+(-33248.28126033523,-33248.28126033523,-33241.326164014485)
+(Just (Por (Pot X 2) (Sen X)),True)
+(Nothing,Just (Pot (Sen X) 2))
+*** Failed! Falsified (after 18 tests):
+Mas (Sen (Por X (Sen (Num 2)))) (Mas (Cos (Sen X)) (Pot (Pot X 3) 2))
+prop_leer, 100 pruebas: pasa con 0 semillas de 50
+prop_leer2, 100 pruebas: pasa con 50 semillas de 50
+(Num 0,Mas (Num 1) (Num 0),Num 1)
+2 · x
+x + (x + x)
+(Just (Mas (Mas X X) X),"(x + 1)^2","sen (x^2)")
+(Just "sen (x^2)",Just "(sen x)^2")
+(código de salida 0)
+$ ghc -W -fforce-recomp -fno-code conexp.hs 2>&1 | grep -E "GHC-62161|In an equation for|not matched"
+conexp.hs:13:1: warning: [GHC-62161] [-Wincomplete-patterns]
+    In an equation for ‘valor’:
+        Patterns of type ‘Double’, ‘Expr’ not matched: _ (Exp _)
+conexp.hs:22:1: warning: [GHC-62161] [-Wincomplete-patterns]
+    In an equation for ‘deriva’:
+        Patterns of type ‘Expr’ not matched: Exp _
+conexp.hs:34:5: warning: [GHC-62161] [-Wincomplete-patterns]
+    In an equation for ‘m’:
+        Patterns of type ‘Int’, ‘Expr’ not matched: _ (Exp _)
+$ ghc -v0 conexp.hs && ./conexp; echo "código $?"
+código 1
+conexp: Uncaught exception ghc-internal:GHC.Internal.Control.Exception.Base.PatternMatchFail:
+
+conexp.hs:(22,1)-(28,58): Non-exhaustive patterns in function deriva
+
+
+HasCallStack backtrace:
+  throw, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:434:30 in ghc-internal:GHC.Internal.Control.Exception.Base
+
+$ ghc -v0 deriva.hs && echo "x^2 * sen x" | ./deriva
+2 · x · sen x + x^2 · cos x
+$ echo "sen (x^2) + cos x" | ./deriva
+cos (x^2) · (2 · x) + (-1) · sen x
+$ echo "x^2 *" | ./deriva
+No entiendo la expresión
+$ python3 deriva.py
+('+', Por(a=Num(n=1), b=X()), Por(a=X(), b=Num(n=1)))
+None

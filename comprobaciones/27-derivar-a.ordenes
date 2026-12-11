@@ -1,0 +1,6 @@
+ghc -W -fforce-recomp -fno-code conexp.hs 2>&1 | grep -E "GHC-62161|In an equation for|not matched"
+ghc -v0 conexp.hs && ./conexp; echo "código $?"
+ghc -v0 deriva.hs && echo "x^2 * sen x" | ./deriva
+echo "sen (x^2) + cos x" | ./deriva
+echo "x^2 *" | ./deriva
+python3 deriva.py
