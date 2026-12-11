@@ -1,0 +1,22 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+fst (3, roto): 3
+length [roto, 2]: 2
+si (3 > 2) 10 roto: 10
+seq (Just roto) 5: 5
+seq roto 5: se para (divide by zero)
+0 * roto: se para (divide by zero)
+1. snd (roto, 4): 4
+1. length [roto, roto, roto]: 3
+2. null [roto]: False
+3. take 1 (map doble [1, 2, roto]): [2]
+3. length (map doble [1, 2, roto]): 3
+3. sum (map doble [1, 2, roto]): se para (divide by zero)
+4. cualquiera [3 > 2, roto == 0]: True
+4. cualquiera [roto == 0, 3 > 2]: se para (divide by zero)
+5. seq (roto, 1) 5: 5
+5. seq [roto] 5: 5
+5. seq (roto + 1) 5: se para (divide by zero)
+(código de salida 0)

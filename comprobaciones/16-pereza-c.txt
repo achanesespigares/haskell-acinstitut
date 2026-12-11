@@ -1,0 +1,12 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+(2.5,2.5)
+(código de salida 0)
+$ ghc -v0 -rtsopts -fforce-recomp programa.hs && ./programa pareja +RTS -s 2>&1 | grep -E '^[0-9]|maximum residency' | sed 's/^ *\([0-9,]* bytes maximum residency\).*/~\1/'
+5000000.5
+~841,373,416 bytes maximum residency
+$ ./programa arreglada +RTS -s 2>&1 | grep -E '^[0-9]|maximum residency' | sed 's/^ *\([0-9,]* bytes maximum residency\).*/~\1/'
+5000000.5
+~44,328 bytes maximum residency
