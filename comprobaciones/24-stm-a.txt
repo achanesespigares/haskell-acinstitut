@@ -1,0 +1,55 @@
+$ ghc programa.hs
+[1 of 2] Compiling Main             ( programa.hs, programa.o )
+[2 of 2] Linking programa
+$ ./programa
+(50,40)
+(40,50)
+(6,4,2)
+[MartaLee,MartaEscribe,JoanLee,JoanEscribe] -> 50
+[MartaLee,JoanLee,MartaEscribe,JoanEscribe] -> 40
+[MartaLee,JoanLee,JoanEscribe,MartaEscribe] -> 40
+[JoanLee,MartaLee,MartaEscribe,JoanEscribe] -> 40
+[JoanLee,MartaLee,JoanEscribe,MartaEscribe] -> 40
+[JoanLee,JoanEscribe,MartaLee,MartaEscribe] -> 50
+(código de salida 0)
+$ for p in noespera cena carrera candado stm1 retry pasa abrazo abrazo2 ejercicios; do ghc -threaded -v0 $p.hs || echo "no compila $p"; done
+$ for i in 1 2 3 4 5 6 7 8 9 10; do ./noespera +RTS -N2; done | sort | uniq -c
+     10 me voy a poner la mesa
+$ ./cena +RTS -N2
+me voy a poner la mesa
+ya está la cena
+$ for i in $(seq 20); do ./carrera +RTS -N2; done | awk '{ if ($1 < 200000) menos++; if ($1 > 200000) mas++ } END { print "de 20:", (menos > 0 ? "alguna" : "ninguna"), "por debajo de 200000,", (mas > 0 ? "alguna" : "ninguna"), "por encima" }'
+de 20: alguna por debajo de 200000, ninguna por encima
+$ for i in 1 2 3 4 5 6 7 8 9 10; do ./candado +RTS -N2; done | sort | uniq -c
+     10 200000
+$ for i in 1 2 3 4 5 6 7 8 9 10; do ./stm1 +RTS -N2; done | sort | uniq -c
+     10 200000
+$ ghc ioenstm.hs 2>&1 | grep -A5 "error"
+ioenstm.hs:8:5: error: [GHC-83865]
+    • Couldn't match type ‘IO’ with ‘STM’
+      Expected: STM ()
+        Actual: IO ()
+    • In a stmt of a 'do' block: putStrLn "voy a sacar"
+      In the first argument of ‘atomically’, namely
+$ ./retry +RTS -N2
+Meto 40
+Ya he sacado 50
+10
+$ for i in 1 2 3 4 5; do ./pasa +RTS -N2; done | sort | uniq -c
+      5 (100,100,200)
+      5 (30,50)
+$ for i in 1 2 3 4 5 6 7 8 9 10; do ./abrazo +RTS -N2 2>&1; echo "código $?"; done | sort | uniq -c
+     10 
+     10 abrazo: Uncaught exception ghc-internal:GHC.Internal.IO.Exception.BlockedIndefinitelyOnMVar:
+     10 código 1
+     10 thread blocked indefinitely in an MVar operation
+$ for i in 1 2 3 4 5; do ./abrazo2 +RTS -N2; done | sort | uniq -c
+      5 (95,105)
+$ for i in 1 2 3 4 5; do ./ejercicios +RTS -N2; done | sort | uniq -c
+      5 (30,40)
+      5 200000
+      5 Left thread blocked indefinitely in an STM transaction
+$ python3 carrera.py 100000; python3 carrera.py 100000; python3 carrera.py 2000000
+True
+True
+True
