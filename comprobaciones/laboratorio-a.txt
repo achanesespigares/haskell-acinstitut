@@ -5,7 +5,7 @@ $ ./programa
 GHC 9.14.2
 (código de salida 0)
 $ node "$RAIZ/herramientas/laboratorio_prueba.mjs"
-1 · 118 ejemplos que compilan; el evaluador sin tipos escribe lo mismo que GHC en 112, 112 de ellos con los mismos pasos que en su capítulo
-    fuera: 03-tipos-4 (maxBound de undefined), 11-data-2 (escribe otra cosa), 11-data-3 (escribe otra cosa), 11-data-4 (escribe otra cosa), 21-monadas-2 (escribe otra cosa), 21-monadas-3 (escribe otra cosa)
+1 · 118 ejemplos que compilan; el evaluador sin tipos escribe lo mismo que GHC en 118, 118 de ellos con los mismos pasos, uno a uno, que en su capítulo
+    fuera: ninguno
 2 · 4 ejemplos que no compilan; mismas piezas y mismo texto que en su capítulo: 4
 3 · 4 ejemplos con teclado; con el buzón escriben lo mismo: 4

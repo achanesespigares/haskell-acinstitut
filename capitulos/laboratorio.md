@@ -25,11 +25,9 @@ Si tu programa usa `getLine`, aparece una segunda caja para lo que se teclea, un
 :::{note} ¿Cómo sé que el evaluador no se equivoca?
 Un evaluador hecho a mano podría equivocarse sin que nadie lo notara. En los capítulos, cada traza se comprueba dos veces: que escribe lo mismo que GHC, y que usa las ecuaciones en el mismo orden que el depurador de GHCi. Además, GHCi le dice el tipo de cada número.
 
-En el laboratorio no hay GHCi: queda la primera comprobación, en cada ejecución. Y sin los tipos de GHCi, el evaluador acierta menos. Se ha probado con los programas de los capítulos: de los 118 que compilan, 112 escriben lo mismo que GHC, y con los mismos pasos que en su capítulo. Los otros seis necesitan los tipos:
+En el laboratorio no hay GHCi: queda la primera comprobación, en cada ejecución. Los tipos, el evaluador los lee del propio programa: de las firmas, como `area :: Figura -> Double`, y de los campos de los `data`. Con eso sabe si un número es `Int`, `Integer` o `Double`, de qué tipo es `maxBound` y de qué mónada es un `do`, sea de `IO`, de `Maybe` o de `Either`.
 
-- en tres, un número es `Double` porque lo dice el `data`, y el evaluador escribe `12` donde GHC escribe `12.0`;
-- en dos, un `do` es de `Maybe` o de `Either` (capítulo 21), y el evaluador no sabe de cuál;
-- y en uno, `maxBound` necesita saber de qué tipo es.
+Se ha probado con los programas de los capítulos: los 118 que compilan escriben lo mismo que GHC, y paso a paso, igual que en su capítulo, uno a uno. Si tu programa no tiene firmas, puede que al evaluador le falte algún tipo. Escríbelas, como en el capítulo 3: le sirven a GHC, a quien lee el programa y también al evaluador.
 
 También se comprueba que los errores que llegan del Playground se dibujan igual que en los capítulos, y que el cambio de `getLine` no cambia lo que escribe el programa. Todo esto se repite cada vez que el libro cambia.
 :::

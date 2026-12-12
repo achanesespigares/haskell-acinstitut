@@ -37,9 +37,11 @@ for (const x of ejemplos) {
     : { ec: t.ejecucion.codigo_salida, sout: real.slice(0, e.salida.length), serr: real.slice(e.salida.length) };
   if (!compara(e, r)) { fuera.push(x.nombre + " (escribe otra cosa)"); continue; }
   iguales++;
-  if (e.pasos.length === t.pasos.length) mismosPasos++;
+  // trazar.py quita rhs y mia de cada regla al guardar (solo le sirven para comparar con GHCi)
+  e.pasos.forEach(p => { delete p.regla.rhs; delete p.regla.mia; });
+  if (JSON.stringify(e.pasos) === JSON.stringify(t.pasos)) mismosPasos++; else console.log("    pasos distintos: " + x.nombre);
 }
-console.log(`1 · ${compilan} ejemplos que compilan; el evaluador sin tipos escribe lo mismo que GHC en ${iguales}, ${mismosPasos} de ellos con los mismos pasos que en su capítulo`);
+console.log(`1 · ${compilan} ejemplos que compilan; el evaluador sin tipos escribe lo mismo que GHC en ${iguales}, ${mismosPasos} de ellos con los mismos pasos, uno a uno, que en su capítulo`);
 console.log("    fuera: " + (fuera.join(", ") || "ninguno"));
 
 // 2 · los errores: del JSON de GHC a las piezas y al texto del capítulo

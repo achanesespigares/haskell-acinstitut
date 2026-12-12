@@ -213,9 +213,11 @@ export function sintaxis(txt, fijas = { ...FIJAS }) {
       p++;
       if (mira().k === "cid") {
         const n = T[p++].v; let ar = 0, campos = null;
-        if (es("{")) { p++; campos = []; while (!es("}")) { const c = []; do { c.push(T[p++].v); } while (es(",") && ++p); come("::"); let m = 0; while (!(m === 0 && (es(",") || es("}")))) { if (es("(") || es("[")) m++; if (es(")") || es("]")) m--; p++; } campos.push(...c); if (es(",")) p++; } p++; ar = campos.length; }
-        else while (mira().k !== "fin" && !es("|") && !es("deriving")) { if (es("(") || es("[")) { const ab = T[p].v, ce = ab === "(" ? ")" : "]"; let m = 0; do { if (es(ab)) m++; if (es(ce)) m--; p++; } while (m); } else { if (mira().v === "!") { p++; continue; } p++; } ar++; }
-        cons.push({ n, ar, campos });
+        // el tipo de cada campo, como texto («Double», «[Int]»): sin GHCi, el evaluador lo lee de aquí (tiposPropios)
+        const tipos = [], texto = (a, b) => T.slice(a, b).map(t => t.v).join(" ").replace(/([(\[]) /g, "$1").replace(/ ([)\],])/g, "$1");
+        if (es("{")) { p++; campos = []; while (!es("}")) { const c = []; do { c.push(T[p++].v); } while (es(",") && ++p); come("::"); const a = p; let m = 0; while (!(m === 0 && (es(",") || es("}")))) { if (es("(") || es("[")) m++; if (es(")") || es("]")) m--; p++; } campos.push(...c); c.forEach(() => tipos.push(texto(a, p))); if (es(",")) p++; } p++; ar = campos.length; }
+        else while (mira().k !== "fin" && !es("|") && !es("deriving")) { const a = p; if (es("(") || es("[")) { const ab = T[p].v, ce = ab === "(" ? ")" : "]"; let m = 0; do { if (es(ab)) m++; if (es(ce)) m--; p++; } while (m); } else { if (mira().v === "!") { p++; continue; } p++; } tipos.push(texto(a, p)); ar++; }
+        cons.push({ n, ar, campos, tipos });
       }
     } while (es("|"));
     while (mira().k !== "fin") p++;
@@ -554,6 +556,130 @@ export function evalua(fuente, opciones = {}) {
   const partesTipo = t => { const s = t.includes("=>") ? t.slice(t.indexOf("=>") + 2) : t, out = []; let n = 0, a = ""; for (let i = 0; i < s.length; i++) { const c = s[i]; if ("([".includes(c)) n++; if (")]".includes(c)) n--; if (!n && s.startsWith("->", i)) { out.push(a.trim()); a = ""; i++; continue; } a += c; } out.push(a.trim()); return out; };
   // la cabeza de un tipo: «Maybe String» → Maybe, «[Int]» → [], «(Int, Char)» → (,)
   const cabeza = t => { t = (t || "").trim(); while (/^\(.*\)$/.test(t) && !/,/.test(t.slice(1, -1).replace(/\([^()]*\)|\[[^\[\]]*\]/g, ""))) t = t.slice(1, -1).trim(); return t[0] === "[" ? "[]" : t[0] === "(" ? "(,)" : t.split(/\s+/)[0]; };
+  // ── sin GHCi (el laboratorio, en el navegador): los tipos que se pueden leer del propio programa, de sus firmas
+  // y de los campos de sus data. Basta con lo que el evaluador necesita: el tipo de los números (Int, Integer o
+  // Double), el de maxBound y minBound, y de qué mónada es un do o un return. Lo que no se sabe se deja sin tipo.
+  if (!opciones.tipos) (function tiposPropios() {
+    const FIRMAS = new Map(), CAMPOS = new Map(), DATO = new Map();
+    const lee = xs => xs.forEach(x => {
+      if (x.d === "firma") x.ns.forEach(n => FIRMAS.set(n, x.tipo.replace(/\s+/g, " ").trim()));
+      if (x.d === "data") x.cons.forEach(c => { if (c.tipos) CAMPOS.set(c.n, c.tipos); DATO.set(c.n, x.nombre); });
+    });
+    lee(ds);
+    // quita los paréntesis de fuera, pero no los de una tupla: «(Int)» → «Int», «(Int, Int)» se queda
+    const sinPar = t => { t = (t || "").trim(); while (/^\(.*\)$/.test(t) && cierra(t) === t.length - 1 && !comaFuera(t.slice(1, -1))) t = t.slice(1, -1).trim(); return t; };
+    const comaFuera = t => { let m = 0; for (const c of t) { if ("([".includes(c)) m++; if (")]".includes(c)) m--; if (c === "," && !m) return true; } return false; };
+    const cierra = t => { let m = 0; for (let i = 0; i < t.length; i++) { if ("([".includes(t[i])) m++; if (")]".includes(t[i])) m--; if (!m) return i; } return -1; };
+    const partes = t => (t ? partesTipo(t).map(sinPar) : []);
+    const NUMERICO = /^(Int|Integer|Double|Float)$/;
+    // lo de dentro de una mónada: «Maybe (String, String)» → «(String, String)», «Either String Int» → «Int»
+    const dentro = t => { t = sinPar(t); if (/^\[.*\]$/.test(t)) return t.slice(1, -1); const ps = []; let a = "", m = 0; for (const c of t) { if ("([".includes(c)) m++; if (")]".includes(c)) m--; if (c === " " && !m) { if (a) ps.push(a); a = ""; } else a += c; } if (a) ps.push(a); return ps.length > 1 ? sinPar(ps.at(-1)) : null; };
+    const elementos = t => { t = sinPar(t); return t === "String" ? "Char" : /^\[.*\]$/.test(t) ? t.slice(1, -1) : null; };
+    const deTupla = (t, n) => { t = sinPar(t); if (!/^\(.*\)$/.test("(" + t + ")") || t[0] !== "(") return []; const out = []; let a = "", m = 0; for (const c of t.slice(1, -1)) { if ("([".includes(c)) m++; if (")]".includes(c)) m--; if (c === "," && !m) { out.push(sinPar(a)); a = ""; } else a += c; } out.push(sinPar(a)); return out.length === n ? out : []; };
+    const CONVIERTE = new Set(["fromIntegral", "truncate", "floor", "ceiling", "round"]);
+    const PLIEGA = { foldr: gs => [gs[1], "[" + gs[0] + "]"], foldl: gs => [gs[0], "[" + gs[1] + "]"], "foldl'": gs => [gs[0], "[" + gs[1] + "]"], map: gs => [null, "[" + gs[0] + "]"] };
+    const ARIT = new Set(["+", "-", "*", "/", "^", "`div`", "`mod`", "div", "mod", "max", "min"]), COMPARA = new Set(["==", "/=", "<", "<=", ">", ">="]);
+    const busca = (env, n) => { for (let s = env; s; s = s.mas) if (s.v.has(n)) return s.v.get(n); return FIRMAS.get(n) || null; };
+    const nuevo = env => ({ v: new Map(), mas: env });
+    function patron(pt, t, env) {
+      if (!pt) return;
+      if (pt.k === "var") env.v.set(pt.n, t || null);
+      else if (pt.k === "como") { env.v.set(pt.n, t || null); patron(pt.p, t, env); }
+      else if (pt.k === "bang") patron(pt.p, t, env);
+      else if (pt.k === "con") {
+        const cs = CAMPOS.get(pt.n), tu = esTupla(pt.n) ? deTupla(t, pt.ps.length) : [];
+        pt.ps.forEach((q, i) => patron(q, cs ? cs[i] : pt.n === ":" ? (i ? t : elementos(t)) : tu[i], env));
+      }
+    }
+    function sintetiza(e, env) {
+      if (!e) return null;
+      switch (e.k) {
+        case "par": return sintetiza(e.e, env);
+        case "sig": comprueba(e.e, e.tipo, env); return e.tipo;
+        case "lit": return e.t === "frac" ? "Double" : e.t === "char" ? "Char" : e.t === "str" ? "String" : null;
+        case "var": return busca(env, e.n);
+        case "con": return ["True", "False"].includes(e.n) ? "Bool" : DATO.get(e.n) && !CAMPOS.get(e.n).length ? DATO.get(e.n) : null;
+        case "neg": return sintetiza(e.e, env);
+        case "op": {
+          if (ARIT.has(e.op) || COMPARA.has(e.op)) { const t = sintetiza(e.x, env) || sintetiza(e.y, env); comprueba(e.x, t, env); comprueba(e.y, t, env); return COMPARA.has(e.op) ? "Bool" : t; }
+          if (e.op === "$") return aplica_({ k: "app", f: e.x, a: [e.y] }, null, env);
+          comprueba(e.x, null, env); comprueba(e.y, null, env); return null;
+        }
+        case "app": return aplica_(e, null, env);
+        default: comprueba(e, null, env); return null;
+      }
+    }
+    // f a b … : si f tiene firma (o es un constructor con campos), cada argumento con su tipo
+    function aplica_(e, t, env) {
+      let f = e.f; while (f.k === "par") f = f.e;
+      if (f.k === "var" && (f.n === "return" || f.n === "pure") && e.a.length === 1) {
+        if (t) { f.tipo = "a -> " + t; comprueba(e.a[0], dentro(t), env); } else comprueba(e.a[0], null, env);
+        return t;
+      }
+      // las funciones de la biblioteca cuyo resultado depende del tipo que se espera (fromIntegral, round…)
+      if (f.k === "var" && t && CONVIERTE.has(f.n) && !busca(env, f.n)) f.tipo = "a -> " + t;
+      // foldr, foldl, foldl' y map con una función que tiene firma: el valor de partida y la lista, del tipo que ella dice
+      if (f.k === "var" && PLIEGA[f.n] && !busca(env, f.n)) { let g = e.a[0]; while (g && g.k === "par") g = g.e; const gs = g && g.k === "var" ? partes(busca(env, g.n)) : [];
+        if (gs.length === (f.n === "map" ? 2 : 3)) { const [z, xs] = PLIEGA[f.n](gs); e.a.forEach((x, i) => comprueba(x, i === 1 && z ? z : i === 2 || (f.n === "map" && i === 1) ? xs : null, env)); return f.n === "map" ? "[" + gs[1] + "]" : z; } }
+      const ft = f.k === "var" ? busca(env, f.n) : null, ps = f.k === "con" && CAMPOS.get(f.n) ? [...CAMPOS.get(f.n), DATO.get(f.n)] : partes(ft);
+      if (f.k !== "con" && f.k !== "var") sintetiza(f, env);
+      e.a.forEach((x, i) => comprueba(x, i < ps.length - 1 ? ps[i] : null, env));
+      return ps.length > e.a.length ? ps.slice(e.a.length).join(" -> ") : null;
+    }
+    function comprueba(e, t, env) {
+      if (!e) return;
+      t = t && !/^[a-z]/.test(sinPar(t)) ? sinPar(t) : null;      // una variable de tipo (a, b…) no dice nada
+      switch (e.k) {
+        case "par": return comprueba(e.e, t, env);
+        case "sig": return comprueba(e.e, e.tipo, env);
+        case "lit": if (e.t === "int" && t && NUMERICO.test(t)) e.tipo = t; return;
+        case "var": if ((e.n === "maxBound" || e.n === "minBound") && t) e.tipo = t; return;
+        case "neg": return comprueba(e.e, t, env);
+        case "app": aplica_(e, t, env); return;
+        case "op":
+          if (ARIT.has(e.op)) { const u = (t && NUMERICO.test(t) ? t : null) || sintetiza(e.x, env) || sintetiza(e.y, env); comprueba(e.x, u, env); comprueba(e.y, u, env); return; }
+          if (e.op === ":") { comprueba(e.x, t && elementos(t), env); comprueba(e.y, t, env); return; }
+          if (e.op === "$") { aplica_({ k: "app", f: e.x, a: [e.y] }, t, env); return; }
+          sintetiza(e, env); return;
+        case "if": comprueba(e.c, "Bool", env); comprueba(e.t, t, env); comprueba(e.e, t, env); return;
+        case "case": { const u = sintetiza(e.e, env); e.alts.forEach(a => { const en = nuevo(env); patron(a.p, u, en); cuerpo(a, t, en); }); return; }
+        case "let": { const en = nuevo(env); decls(e.ds, en); comprueba(e.e, t, en); return; }
+        case "lam": { const en = nuevo(env), ps = partes(t); e.ps.forEach((q, i) => patron(q, ps.length > e.ps.length ? ps[i] : null, en)); comprueba(e.e, ps.length > e.ps.length ? ps.slice(e.ps.length).join(" -> ") : null, en); return; }
+        case "do": {
+          const m = t && cabeza(t) !== "IO" ? t : null;
+          if (m) e.tipo = m;
+          const en = nuevo(env);
+          e.st.forEach((st, i) => {
+            if (st.s === "let") decls(st.ds, en);
+            else if (st.s === "<-") { comprueba(st.e, null, en); patron(st.p, null, en); }
+            else comprueba(st.e, i === e.st.length - 1 ? t : null, en);
+          });
+          return;
+        }
+        case "lista": { const u = t && elementos(t); e.xs.forEach(x => comprueba(x, u, env)); return; }
+        case "tupla": { const us = deTupla(t, e.xs.length); e.xs.forEach((x, i) => comprueba(x, us[i] || null, env)); return; }
+        case "rango": { const u = t && elementos(t); [e.de_, e.sig, e.hasta].forEach(x => comprueba(x, u, env)); return; }
+        case "seci": case "secd": return comprueba(e.e, null, env);
+        default: sintetiza(e, env);
+      }
+    }
+    // el lado derecho de una ecuación o de un case: con guardas o sin ellas, y su where
+    function cuerpo(r, t, env) {
+      if (r.donde && r.donde.length) decls(r.donde, env);
+      if (r.ramas) r.ramas.forEach(x => { comprueba(x.g, "Bool", env); comprueba(x.e, t, env); });
+      else comprueba(r.e, t, env);
+    }
+    function decls(xs, env) {
+      xs.forEach(x => { if (x.d === "firma") x.ns.forEach(n => env.v.set(n, x.tipo.replace(/\s+/g, " ").trim())); });
+      xs.forEach(x => {
+        if (x.d === "fun") { const ps = partes(busca(env, x.n));
+          x.ecs.forEach(ec => { const en = nuevo(env); ec.ps.forEach((q, i) => patron(q, ps.length > ec.ps.length ? ps[i] : null, en)); cuerpo(ec, ps.length > ec.ps.length ? ps.slice(ec.ps.length).join(" -> ") : null, en); }); }
+        if (x.d === "instancia" || x.d === "clase") decls(x.ds, nuevo(env));
+      });
+    }
+    // si algo del programa no se entiende aquí, se sigue sin esos tipos: el laboratorio compara siempre con GHC
+    try { decls(ds, nuevo(null)); } catch { /* sin tipos */ }
+  })();
   // do { x <- e; resto }  =  e >>= \x -> do { resto }   ·   do { e; resto }  =  e >> do { resto }   ·   do { e }  =  e
   const sinDo = (st, tipo) => {
     const [a, ...resto] = st;
