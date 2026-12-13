@@ -301,7 +301,8 @@ Comprobado con GHC 9.14.2, Python 3.13 y Lean 4.36: la suma del 1 al diez millon
 {"hilos":[
 {"libro":"rust","ruta":"/capitulos/medir","texto":"El trayecto al trabajo: un día no dice casi nada, hay que medir muchos y quedarse con la mediana. Allí black_box hace lo que aquí evaluate: que el compilador no se salte el trabajo."},
 {"libro":"c","ruta":"/capitulos/rendimiento","texto":"Dos programas con las mismas instrucciones, uno cinco veces más lento solo por el orden en que lee la memoria. Allí, como aquí, el perfilador dice dónde se va el trabajo."},
-{"libro":"julia","ruta":"/capitulos/rendimiento","texto":"La primera llamada tarda más que las siguientes porque Julia compila: otra forma de medir algo que no es el trabajo."}
+{"libro":"julia","ruta":"/capitulos/rendimiento","texto":"La primera llamada tarda más que las siguientes porque Julia compila: otra forma de medir algo que no es el trabajo."},
+{"libro":"cpp","ruta":"/capitulos/rendimiento","texto":"El contrapeso de la tramoya: allí se mide con -O2 y la mediana, y una suma cuyo resultado nadie usa desaparece, como aquí un cálculo que nadie pide."}
 ]}
 ```
 

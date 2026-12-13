@@ -220,7 +220,8 @@ Comprobado con GHC 9.14.2, Python 3.13 y Lean 4.36. Una tabla hash no necesita c
 {"hilos":[
 {"libro":"go","ruta":"/capitulos/mapas","texto":"La libreta de las comandas, con una línea por plato: allí también se cuenta con un mapa, y el orden de recorrido cambia de una vez a otra."},
 {"libro":"python","ruta":"/capitulos/diccionarios","texto":"La agenda del móvil, donde buscas a Marta y aparece su teléfono: allí el mapa es un dict."},
-{"libro":"c","ruta":"/capitulos/hash","texto":"El guardarropa del teatro, con su ficha numerada: allí se construye a mano una tabla hash, la otra familia."}
+{"libro":"c","ruta":"/capitulos/hash","texto":"El guardarropa del teatro, con su ficha numerada: allí se construye a mano una tabla hash, la otra familia."},
+{"libro":"cpp","ruta":"/capitulos/asociativos","texto":"El libro de reservas y la lista de la puerta: allí std::map es un árbol rojo-negro que se cambia en su sitio, y std::unordered_map, una tabla hash."}
 ]}
 ```
 

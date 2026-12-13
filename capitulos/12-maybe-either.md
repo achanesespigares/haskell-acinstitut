@@ -279,7 +279,8 @@ Comprobado con GHC 9.14.2, Python 3.13 y Lean 4.36. En Python, un texto y un `No
 {"hilos":[
 {"libro":"rust","ruta":"/capitulos/option","texto":"El paquete cerrado de la biblioteca, que a veces trae una nota con el motivo: allí se llaman Option y Result."},
 {"libro":"sql","ruta":"/capitulos/where","texto":"Nora no tiene nota: allí la falta de dato es NULL, y compararla con algo no da ni verdadero ni falso."},
-{"libro":"python","ruta":"/capitulos/excepciones","texto":"La estación de metro cerrada y el plan B: allí el motivo viaja en una excepción."}
+{"libro":"python","ruta":"/capitulos/excepciones","texto":"La estación de metro cerrada y el plan B: allí el motivo viaja en una excepción."},
+{"libro":"cpp","ruta":"/capitulos/opcional","texto":"La casilla del suplente en blanco: allí Maybe se llama std::optional, y Either se parece a std::expected. Abrir uno vacío sin mirar compila igual."}
 ]}
 ```
 

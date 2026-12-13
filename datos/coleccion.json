@@ -7,7 +7,7 @@
   "matlab": {"nombre": "MATLAB", "web": "https://matlab.antonychanes.com", "publicado": true},
   "sql": {"nombre": "SQL", "web": "https://sql.antonychanes.com", "publicado": true},
   "c": {"nombre": "C", "web": "https://c.antonychanes.com", "publicado": true},
-  "cpp": {"nombre": "C++", "web": null, "publicado": false},
+  "cpp": {"nombre": "C++", "web": "https://cpp.antonychanes.com", "publicado": true},
   "haskell": {"nombre": "Haskell", "web": "https://haskell.antonychanes.com", "publicado": true},
   "go": {"nombre": "Go", "web": "https://go.antonychanes.com", "publicado": true},
   "rust": {"nombre": "Rust", "web": "https://rust.antonychanes.com", "publicado": true}

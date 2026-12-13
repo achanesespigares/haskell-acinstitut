@@ -303,7 +303,8 @@ Comprobado con GHC 9.14.2, Python 3.13 y Lean 4.36. Python da la misma salida, e
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"c","ruta":"/capitulos/palabras","texto":"El mismo Quijote y la misma salida, con una tabla hash hecha a mano que se duplica cuando se llena, y Valgrind para comprobar que se libera cada reserva."},
-{"libro":"rust","ruta":"/capitulos/palabras","texto":"El programa de C traducido a Rust en dieciocho líneas, con la misma salida. También cuenta con dos hilos, cortando sin partir una palabra, como en el apartado 6."}
+{"libro":"rust","ruta":"/capitulos/palabras","texto":"El programa de C traducido a Rust en dieciocho líneas, con la misma salida. También cuenta con dos hilos, cortando sin partir una palabra, como en el apartado 6."},
+{"libro":"cpp","ruta":"/capitulos/palabras","texto":"El retablo de maese Pedro: el mismo Quijote y la misma salida, con string_view para contar sin copiar las palabras."}
 ]}
 ```
 

@@ -331,7 +331,8 @@ Comprobado con GHC 9.14.2, Python 3.13 y Lean 4.36. En Lean, `7 / 2` es 3 porque
 {"libro":"rust","ruta":"/capitulos/compilar","texto":"Otro compilador que no perdona una. Vigila lo mismo que GHC, los tipos, y además de quién es cada trozo de memoria."},
 {"libro":"python","ruta":"/capitulos/como-funciona-python","texto":"La otra forma de entender un programa: una lista de órdenes que se cumplen de arriba abajo."},
 {"libro":"lean","ruta":"/capitulos/calculadora","texto":"También empieza por preguntar, y las funciones se usan igual, sin paréntesis. Allí, las igualdades se demuestran."},
-{"libro":"c","ruta":"/capitulos/compilar","texto":"El mismo camino, del texto al programa. Allí hay que decir cada paso, y en qué orden."}
+{"libro":"c","ruta":"/capitulos/compilar","texto":"El mismo camino, del texto al programa. Allí hay que decir cada paso, y en qué orden."},
+{"libro":"cpp","ruta":"/capitulos/compilar","texto":"El ensayo y la función: allí también se compila antes de actuar, y un aviso de -Wall es casi siempre un error."}
 ]}
 ```
 

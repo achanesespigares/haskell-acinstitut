@@ -314,7 +314,8 @@ Comprobado con GHC 9.14.2, Python 3.13 y Lean 4.36. En Python, `__all__` solo de
 {"hilos":[
 {"libro":"rust","ruta":"/capitulos/modulos","texto":"La panadería con su mostrador y su obrador: allí todo es del obrador hasta que se le pone pub. En Haskell, la lista del module hace de pub."},
 {"libro":"python","ruta":"/capitulos/modulos","texto":"La caja de herramientas: allí import trae módulos, pip trae paquetes de fuera y requirements.txt hace de ficha del proyecto."},
-{"libro":"go","ruta":"/capitulos/compilar","texto":"La receta y el táper: allí la ficha del proyecto se llama go.mod, y la crea go mod init."}
+{"libro":"go","ruta":"/capitulos/compilar","texto":"La receta y el táper: allí la ficha del proyecto se llama go.mod, y la crea go mod init."},
+{"libro":"cpp","ruta":"/capitulos/cabeceras","texto":"El libreto de cada departamento: allí #include copia el texto de un archivo en otro, y los módulos de verdad llegaron con C++20."}
 ]}
 ```
 

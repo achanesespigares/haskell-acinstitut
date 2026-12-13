@@ -328,7 +328,8 @@ Comprobado con GHC 9.14.2, Python 3.13 y Lean 4.36: dos hilos de cien mil ingres
 {"hilos":[
 {"libro":"rust","ruta":"/capitulos/hilos","texto":"Los dos cocineros que salan el mismo caldo: allí la carrera se arregla con Arc<Mutex<…>>, el cucharón que solo puede tener uno, como la MVar del apartado 3."},
 {"libro":"go","ruta":"/capitulos/goroutines","texto":"La jefa de cocina que grita «¡marchando!» y no espera: go hace lo que forkIO, y sync.WaitGroup espera a todos, como las takeMVar de main."},
-{"libro":"sql","ruta":"/capitulos/transacciones","texto":"Dos secretarías y la última plaza del 2C: BEGIN y COMMIT hacen en la base de datos lo que atomically en la memoria del programa."}
+{"libro":"sql","ruta":"/capitulos/transacciones","texto":"Dos secretarías y la última plaza del 2C: BEGIN y COMMIT hacen en la base de datos lo que atomically en la memoria del programa."},
+{"libro":"cpp","ruta":"/capitulos/hilos","texto":"Dos vendedores en la misma taquilla: allí la carrera se arregla con std::mutex o std::atomic, y el visualizador enseña cada hilo con su pila."}
 ]}
 ```
 

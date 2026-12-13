@@ -258,7 +258,8 @@ Comprobado con GHC 9.14.2, Python 3.13 y Lean 4.36. En Lean, las clases de tipos
 {"hilos":[
 {"libro":"rust","ruta":"/capitulos/traits","texto":"El anuncio que pide carné de conducir: allí la lista de funciones se llama trait, y el requisito se escribe T: PartialOrd."},
 {"libro":"python","ruta":"/capitulos/clases-a-fondo","texto":"Allí == compara identidad hasta que defines __eq__, y la forma de escribirse la decide __str__."},
-{"libro":"c","ruta":"/capitulos/qsort","texto":"qsort ordena cualquier cosa si le pasas el comparador: el Ord de C es una función que se entrega a mano."}
+{"libro":"c","ruta":"/capitulos/qsort","texto":"qsort ordena cualquier cosa si le pasas el comparador: el Ord de C es una función que se entrega a mano."},
+{"libro":"cpp","ruta":"/capitulos/conceptos","texto":"Los requisitos del casting: allí Ord a => se escribe template <std::totally_ordered T>, y el compilador mira que estén las operaciones, no que cumplan las leyes."}
 ]}
 ```
 

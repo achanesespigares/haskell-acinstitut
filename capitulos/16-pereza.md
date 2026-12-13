@@ -254,7 +254,8 @@ Comprobado con GHC 9.14.2, Python 3.13 y Lean 4.36. En Lean, `7 / 0` vale `0` y 
 {"hilos":[
 {"libro":"python","ruta":"/capitulos/funciones-valores","texto":"Los generadores: al llamarlos no se ejecuta nada, y van entregando los valores de uno en uno, cada vez que se les pide el siguiente."},
 {"libro":"rust","ruta":"/capitulos/closures","texto":"El vigilante de la feria y sus iteradores perezosos: si al final solo hacen falta tres, no se trabaja para el resto."},
-{"libro":"sql","ruta":"/capitulos/vistas","texto":"Una vista no guarda filas, sino la consulta, y la ejecuta cada vez que alguien la nombra: espera, como aquí, pero no se queda con lo calculado."}
+{"libro":"sql","ruta":"/capitulos/vistas","texto":"Una vista no guarda filas, sino la consulta, y la ejecuta cada vez que alguien la nombra: espera, como aquí, pero no se queda con lo calculado."},
+{"libro":"cpp","ruta":"/capitulos/algoritmos","texto":"El apuntador, que susurra la frase siguiente solo cuando hace falta: allí la pereza es cosa de las vistas, y lo demás se calcula en el momento."}
 ]}
 ```
 

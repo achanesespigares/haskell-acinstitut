@@ -247,7 +247,8 @@ Comprobado con GHC 9.14.2, Python 3.13 y Lean 4.36. En Python, `m = map(doble, t
 {"hilos":[
 {"libro":"rust","ruta":"/capitulos/closures","texto":"El vigilante de la feria, al que se le da la norma. Allí, además, hay que decir si la función toma prestado lo que usa o se lo queda."},
 {"libro":"python","ruta":"/capitulos/funciones-valores","texto":"Dar un criterio para ordenar unas fichas: allí también una función viaja como un dato más."},
-{"libro":"lean","ruta":"/capitulos/funciones","texto":"fun n => n * n es una lambda, como las nuestras. Allí, además de calcular con ella, se demuestran cosas sobre ella."}
+{"libro":"lean","ruta":"/capitulos/funciones","texto":"fun n => n * n es una lambda, como las nuestras. Allí, además de calcular con ella, se demuestran cosas sobre ella."},
+{"libro":"cpp","ruta":"/capitulos/lambdas","texto":"La nota a lápiz en el margen del guion: allí una lambda tiene que decir qué se lleva de fuera, una copia o la variable misma."}
 ]}
 ```
 
