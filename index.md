@@ -39,6 +39,12 @@ Para probar tus propios programas y verlos pensar paso a paso, está el [Laborat
 | V · Trabajar como profesional | **Módulos y Cabal** · **Probar con QuickCheck** · **Varias cosas a la vez: STM** · **Rendimiento: medir** |
 | Proyectos | **Contar palabras** · **Una máquina de derivar** |
 
+:::{note} Cómo citar este libro
+Chanes Espigares, A. (2026). *Mirar y ver · Haskell · cómo piensa tu código* (versión 0.1.0). AC Institut. [https://doi.org/10.5281/zenodo.25641627](https://zenodo.org/records/25641627)
+
+Esa versión está guardada en Zenodo y no cambia. Para recomendar el libro, usa [https://doi.org/10.5281/zenodo.25641626](https://zenodo.org/records/25641626), que lleva siempre a la última.
+:::
+
 :::{note} Licencia
 Texto, diagramas y diseño: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) © Antonio Chanes Espigares. Además, los programas de ejemplo del libro pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.
 :::
