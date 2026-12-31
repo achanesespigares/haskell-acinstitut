@@ -1,0 +1,18 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+[2 of 2] Linking program
+$ ./program
+(Nothing,Just "600 333 444",True)
+("not found","call 600 111 222")
+[Just 3,Nothing,Just 7]
+([Right 3,Left "can't divide by 0",Right 2],17,30)
+([Nothing,Just False,Just True],5)
+(Just "600 333 444",Just "600 111 222",Nothing)
+(Just 7,Nothing,Just 3.0,Nothing)
+(Just 2,Nothing)
+("Hello, Ana","Hello, stranger")
+[Left "negative",Left "too big",Right 17]
+(4,4)
+([3,7],[3,7])
+True
+(exit code 0)

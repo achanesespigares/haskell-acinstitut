@@ -1,5 +1,5 @@
--- Las soluciones de los exercises del capítulo 10, comprobadas por Lean (herramientas/demostrar.py).
--- glue es ++, len es length, apply es map, sum es sum.
+-- The answers to the exercises in chapter 10, checked by Lean (herramientas/demostrar.py).
+-- glue is ++, len is length, apply is map, sum is sum.
 def glue : List α → List α → List α
   | [], ys => ys
   | x :: xs, ys => x :: glue xs ys
@@ -66,7 +66,7 @@ theorem e6 (xs ys zs : List α) : glue (glue xs ys) zs = glue xs (glue ys zs) :=
       _ = x :: glue (glue xs ys) zs := by rfl
       _ = x :: glue xs (glue ys zs) := by rw [ih]
       _ = glue (x :: xs) (glue ys zs) := by rfl
--- 7 (usa la del apartado: len de glue)
+-- 7 (it uses the one in the section: the len of glue)
 theorem t2 (xs ys : List α) : len (glue xs ys) = len xs + len ys := by
   induction xs with
   | nil => show len ys = 0 + len ys; omega

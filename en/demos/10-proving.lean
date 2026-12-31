@@ -1,4 +1,4 @@
--- Generado por herramientas/demostrar.py a partir de 10-proving.json. No editar a mano.
+-- Made by herramientas/demostrar.py from 10-proving.json. Don't edit it by hand.
 -- The functions of the chapter, written in Lean with the same equations as in Haskell.
 -- glue is ++, len is length, apply is map and compose is the dot.
 def glue : List α → List α → List α
