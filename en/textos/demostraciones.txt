@@ -1,0 +1,111 @@
+# demostraciones.txt · los textos de demostraciones/*.json, «español⟹inglés». Los programas y los nombres de Lean los traduce codigo.py.
+# ── razones
+definición de .⟹definition of .
+definición de ., al revés⟹definition of ., backward
+la sección (+ 1)⟹the section (+ 1)
+ecuación de doble⟹equation of double
+álgebra⟹algebra
+ecuación 1 de ++⟹equation 1 of ++
+ecuación 2 de ++⟹equation 2 of ++
+álgebra: 0 + n = n⟹algebra: 0 + n = n
+ecuación 1 de length, al revés⟹equation 1 of length, backward
+ecuación 2 de length⟹equation 2 of length
+ecuación 2 de length, al revés⟹equation 2 of length, backward
+hipótesis de inducción⟹induction hypothesis
+álgebra: la suma es asociativa⟹algebra: addition is associative
+ecuación 1 de map⟹equation 1 of map
+ecuación 1 de map, al revés⟹equation 1 of map, backward
+ecuación 2 de map⟹equation 2 of map
+ecuación 2 de map, al revés⟹equation 2 of map, backward
+definición de fmap⟹definition of fmap
+definición de fmap, al revés⟹definition of fmap, backward
+definición de id⟹definition of id
+definición de >>=⟹definition of >>=
+definición de >>=, al revés⟹definition of >>=, backward
+definición de return⟹definition of return
+aplicar una lambda, al revés⟹applying a lambda, backward
+# ── 10
+Sumar uno y doblar⟹Add one and double
+para cualquier número x⟹for any number x
+Cuenta con letras⟹A calculation with letters
+Se empieza por el lado izquierdo de lo que hay que demostrar. No se sabe cuánto vale `x`, y no hace falta.⟹You start from the left-hand side of what has to be proved. Nobody knows what `x` is worth, and there's no need to.
+La definición del punto, `(f . g) x = f (g x)`, con `f = doble` y `g = (+ 1)`. Es el mismo paso que daba la pizarra en el capítulo 9, pero con una `x` en lugar de un 5.⟹The definition of the dot, `(f . g) x = f (g x)`, with `f = double` and `g = (+ 1)`. It's the same step the board took in chapter 9, but with an `x` instead of a 5.
+`(+ 1) x` quiere decir `x + 1`.⟹`(+ 1) x` means `x + 1`.
+La ecuación `doble x = 2 * x`, con lo de dentro en el sitio de `x`. Fíjate en los paréntesis: se sustituye el trozo entero.⟹The equation `double x = 2 * x`, with what's inside in the place of `x`. Look at the parentheses: the whole piece is substituted.
+Ya no queda ninguna función por abrir. Lo que falta es álgebra de toda la vida: la propiedad distributiva. Y se ha llegado al lado derecho.⟹There are no functions left to open. What remains is plain school algebra: the distributive property. And you've reached the right-hand side.
+La longitud de dos trenes enganchados⟹The length of two trains hooked together
+para cualesquiera listas finitas xs e ys⟹for any finite lists xs and ys
+Caso xs = []⟹Case xs = []
+Caso xs = x : xs⟹Case xs = x : xs
+Primero, el caso más pequeño: la muñeca maciza. Se pone `[]` en el sitio de `xs`.⟹First, the smallest case: the solid doll. `[]` goes in the place of `xs`.
+La ecuación `[] ++ ys = ys`: enganchar un tren vacío no cambia nada.⟹The equation `[] ++ ys = ys`: hooking on an empty train changes nothing.
+Sumar 0 no cambia nada. Se escribe así para que se parezca al lado derecho.⟹Adding 0 changes nothing. It's written this way so that it looks like the right-hand side.
+La ecuación `length [] = 0`, leída de derecha a izquierda. Una igualdad se puede usar en los dos sentidos. Y ya está el lado derecho, con `[]` en lugar de `xs`.⟹The equation `length [] = 0`, read from right to left. An equality can be used in both directions. And there's the right-hand side, with `[]` instead of `xs`.
+Ahora, una lista con un vagón delante, `x : xs`. Se puede suponer que lo que hay que demostrar ya vale para el resto, `xs`: es la hipótesis, en el recuadro de arriba. Así se abría una muñeca en el capítulo 5.⟹Now, a list with one car in front, `x : xs`. You may assume that what has to be proved already holds for the rest, `xs`: that's the hypothesis, in the box above. That's how you opened a doll in chapter 5.
+La ecuación `(x : xs) ++ ys = x : (xs ++ ys)`: el primer vagón se queda delante.⟹The equation `(x : xs) ++ ys = x : (xs ++ ys)`: the first car stays in front.
+La ecuación `length (_ : xs) = 1 + length xs`: un vagón más que el resto.⟹The equation `length (_ : xs) = 1 + length xs`: one car more than the rest.
+Aquí está el truco. No sabemos calcular `length (xs ++ ys)`, pero la hipótesis dice que es igual a `length xs + length ys`. Se cambia una cosa por la otra.⟹Here's the trick. We don't know how to calculate `length (xs ++ ys)`, but the hypothesis says that it's equal to `length xs + length ys`. One is replaced by the other.
+Da igual dónde vayan los paréntesis en una suma.⟹In a sum, it makes no difference where the parentheses go.
+`1 + length xs` es la longitud de `x : xs`. Y ya está el lado derecho.⟹`1 + length xs` is the length of `x : xs`. And there's the right-hand side.
+Dos pasadas o una⟹Two passes or one
+para cualesquiera funciones f y g, y cualquier lista finita xs⟹for any functions f and g, and any finite list xs
+La lista vacía en el sitio de `xs`.⟹The empty list in the place of `xs`.
+`map _ [] = []`: el `map` de dentro no tiene vagones.⟹`map _ [] = []`: the inner `map` has no cars.
+Y el de fuera, tampoco.⟹And neither does the outer one.
+La misma ecuación, de derecha a izquierda: `[]` es lo que da cualquier `map` con la lista vacía. Lado derecho.⟹The same equation, from right to left: `[]` is what any `map` gives with the empty list. The right-hand side.
+Un vagón delante. La hipótesis dice que la ley ya vale para el resto, `xs`.⟹One car in front. The hypothesis says that the law already holds for the rest, `xs`.
+El `map` de dentro aplica `g` al primer vagón.⟹The inner `map` applies `g` to the first car.
+El de fuera le aplica `f` a ese vagón ya hecho.⟹The outer one applies `f` to that car, already done.
+Lo de detrás, `map f (map g xs)`, es justo el lado izquierdo de la hipótesis. Se cambia por el derecho.⟹What comes behind, `map f (map g xs)`, is exactly the left-hand side of the hypothesis. It's replaced by the right-hand side.
+`f (g x)` es `(f . g) x`, leyendo la definición del punto de derecha a izquierda.⟹`f (g x)` is `(f . g) x`, reading the definition of the dot from right to left.
+Un vagón hecho con `f . g`, delante del `map` del resto: eso es `map (f . g) (x : xs)`. Lado derecho.⟹A car made with `f . g`, in front of the `map` of the rest: that's `map (f . g) (x : xs)`. The right-hand side.
+# ── 20
+fmap id no cambia nada⟹fmap id changes nothing
+para cualquier m :: Maybe a⟹for any m :: Maybe a
+un `Maybe` es `Nothing` o es `Just x`. Así que `fmap id` deja **cualquier** `Maybe` como estaba: `fmap id = id`.⟹a `Maybe` is either `Nothing` or `Just x`. So `fmap id` leaves **any** `Maybe` as it was: `fmap id = id`.
+Si m es Nothing⟹If m is Nothing
+Si m es Just x⟹If m is Just x
+Primer caso: la bolsa vacía. Se empieza por el lado izquierdo, con `Nothing` en el lugar de `m`.⟹First case: the empty bag. You start from the left-hand side, with `Nothing` in the place of `m`.
+La primera ecuación de la instancia, `fmap _ Nothing = Nothing`. Ya está: es el lado derecho.⟹The first equation of the instance, `fmap _ Nothing = Nothing`. Done: it's the right-hand side.
+Segundo caso: una bolsa con algo dentro, que se llama `x`. No se sabe qué es, y no hace falta.⟹Second case: a bag with something inside, called `x`. Nobody knows what it is, and there's no need to.
+La segunda ecuación, `fmap f (Just x) = Just (f x)`, con `f = id`.⟹The second equation, `fmap f (Just x) = Just (f x)`, with `f = id`.
+`id x = x`. Ha llegado al lado derecho: la bolsa vuelve como fue.⟹`id x = x`. It has reached the right-hand side: the bag comes back just as it went.
+Dos viajes o uno⟹Two trips or one
+para cualquier m :: Maybe a y cualesquiera f y g⟹for any m :: Maybe a and any f and g
+un `Maybe` es `Nothing` o es `Just x`. Así que aplicar `f . g` de una vez es lo mismo que aplicar `g` y luego `f`, para **cualquier** `Maybe`.⟹a `Maybe` is either `Nothing` or `Just x`. So applying `f . g` all at once is the same as applying `g` and then `f`, for **any** `Maybe`.
+La bolsa vacía. Se va a ir del lado izquierdo al derecho, `(fmap f . fmap g) Nothing`.⟹The empty bag. You're going from the left-hand side to the right-hand side, `(fmap f . fmap g) Nothing`.
+`fmap _ Nothing = Nothing`: da igual qué función sea.⟹`fmap _ Nothing = Nothing`: no matter which function it is.
+La misma ecuación, leída de derecha a izquierda: `Nothing` es `fmap f Nothing`.⟹The same equation, read from right to left: `Nothing` is `fmap f Nothing`.
+Y otra vez: el `Nothing` de dentro es `fmap g Nothing`.⟹And again: the `Nothing` inside is `fmap g Nothing`.
+`(f . g) x = f (g x)`, leída al revés. Es el lado derecho.⟹`(f . g) x = f (g x)`, read backward. It's the right-hand side.
+Una bolsa con `x` dentro.⟹A bag with `x` inside.
+`fmap f (Just x) = Just (f x)`, con la función `f . g`.⟹`fmap f (Just x) = Just (f x)`, with the function `f . g`.
+La definición del punto: primero `g`, después `f`.⟹The definition of the dot: first `g`, then `f`.
+Leída al revés, la segunda ecuación de `fmap` vuelve a meter `g x` en su bolsa: `Just (f (g x))` es `fmap f (Just (g x))`.⟹Read backward, the second equation of `fmap` puts `g x` back in its bag: `Just (f (g x))` is `fmap f (Just (g x))`.
+Y `Just (g x)` es `fmap g (Just x)`. Ya están los dos viajes.⟹And `Just (g x)` is `fmap g (Just x)`. There are the two trips.
+El punto, al revés. Es el lado derecho.⟹The dot, backward. It's the right-hand side.
+# ── 21
+return al final no hace nada⟹return at the end does nothing
+un `Maybe` es `Nothing` o es `Just x`. Así que poner `return` al final de una cadena **nunca** cambia nada.⟹a `Maybe` is either `Nothing` or `Just x`. So putting `return` at the end of a chain **never** changes anything.
+Primer caso: la gincana ya ha terminado antes de empezar.⟹First case: the scavenger hunt is over before it starts.
+`Nothing >>= _ = Nothing`: la función, que aquí es `return`, ni se usa. Es el lado derecho.⟹`Nothing >>= _ = Nothing`: the function, which here is `return`, isn't even used. It's the right-hand side.
+Segundo caso: hay algo dentro, que se llama `x`.⟹Second case: there's something inside, called `x`.
+`Just x >>= f = f x`, con `f = return`.⟹`Just x >>= f = f x`, with `f = return`.
+En `Maybe`, `return x = Just x`. Ha llegado al lado derecho.⟹In `Maybe`, `return x = Just x`. It has reached the right-hand side.
+Agrupar los pasos da igual⟹How you group the steps doesn't matter
+un `Maybe` es `Nothing` o es `Just x`. Así que da igual hacer primero `m >>= f` y luego `>>= g`, o meter el segundo paso dentro del primero: los paréntesis de una cadena de `>>=` **no importan**.⟹a `Maybe` is either `Nothing` or `Just x`. So it's the same to do `m >>= f` first and then `>>= g`, or to put the second step inside the first: the parentheses in a chain of `>>=` **don't matter**.
+Se empieza por el lado izquierdo: primero `f`, y después `g`.⟹You start from the left-hand side: first `f`, and then `g`.
+El `Nothing` de dentro no deja pasar a `f`.⟹The `Nothing` inside doesn't let `f` through.
+Ni a `g`.⟹Nor `g`.
+La misma ecuación, leída de derecha a izquierda: `Nothing` es `Nothing >>= cualquier cosa`. Es el lado derecho.⟹The same equation, read from right to left: `Nothing` is `Nothing >>= anything`. It's the right-hand side.
+Ahora hay algo dentro.⟹Now there's something inside.
+`Just x >>= f = f x`, en el paréntesis de dentro. No se sabe qué da `f x`, y no hace falta.⟹`Just x >>= f = f x`, in the inner parentheses. Nobody knows what `f x` gives, and there's no need to.
+Aplicar la lambda `\x -> f x >>= g` a `x` da `f x >>= g`. Leído al revés, `f x >>= g` es esa lambda aplicada a `x`.⟹Applying the lambda `\x -> f x >>= g` to `x` gives `f x >>= g`. Read backward, `f x >>= g` is that lambda applied to `x`.
+Y `Just x >>= h` es `h x`, al revés. Es el lado derecho.⟹And `Just x >>= h` is `h x`, backward. It's the right-hand side.
+# ── Lean (los nombres y los comentarios de lean_defs)
+-- Las funciones del capítulo, escritas en Lean con las mismas ecuaciones que en Haskell.⟹-- The functions of the chapter, written in Lean with the same equations as in Haskell.
+-- une es ++, longitud es length, aplica es map y compone es el punto.⟹-- glue is ++, len is length, apply is map and compose is the dot.
+-- El fmap de Maybe, escrito en Lean con las mismas ecuaciones que en Haskell.⟹-- The fmap of Maybe, written in Lean with the same equations as in Haskell.
+-- fmapM es fmap para Option (el Maybe de Lean), ident es id y compone es el punto.⟹-- fmapM is fmap for Option (Lean's Maybe), ident is id and compose is the dot.
+-- El >>= y el return de Maybe, escritos en Lean con las mismas ecuaciones que en Haskell.⟹-- The >>= and the return of Maybe, written in Lean with the same equations as in Haskell.
+-- enlazaM es >>= para Option (el Maybe de Lean) y devuelveM es return.⟹-- bindM is >>= for Option (Lean's Maybe) and returnM is return.

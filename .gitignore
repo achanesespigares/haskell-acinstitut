@@ -4,3 +4,5 @@ _templates/
 .DS_Store
 .Rhistory
 __pycache__/
+# la edición en inglés, montada (en/construye.py)
+en/_obra/

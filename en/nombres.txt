@@ -1,0 +1,824 @@
+# nombres.txt · los nombres, los textos y los comentarios de los programas del libro, en inglés.
+# Cómo se lee: en codigo.py. Una línea por cosa; [07], solo en el capítulo 7; {Nodo}, solo en las ecuaciones donde sale Nodo.
+
+# ── de todo el libro
+programa⟹program
+dobel⟹doubel
+lista⟹numbers
+doble⟹double
+optimizado⟹optimized
+bueno⟹good
+roto⟹broken
+primero⟹first
+precio⟹price
+precios⟹prices
+unidades⟹units
+descuento⟹discount
+pagar⟹toPay
+media⟹average
+total⟹total
+texto⟹text
+nombre⟹name
+nuevo⟹new
+viejo⟹old
+siguiente⟹next
+cuenta⟹count
+resto⟹rest
+hecho⟹done
+paso⟹step
+pasos⟹steps
+prueba⟹check
+saldo⟹balance
+suma⟹add
+linea⟹line
+letra⟹letter
+palabra⟹word
+valor⟹value
+ejercicios⟹exercises
+"hola"⟹"hello"
+"Hola"⟹"Hello"
+"Hola, mundo"⟹"Hello, world"
+"sol"⟹"sun"
+"casa"⟹"cat"
+"rojo"⟹"red"
+"ámbar"⟹"yellow"
+"verde"⟹"green"
+"no-acaba"⟹"never-ends"
+"no está"⟹"not found"
+$código $?⟹code $?
+$no-acaba⟹never-ends
+
+# ── 1 · GHCi
+triple⟹triple
+Triple⟹Triple
+sinfirma⟹nosignature
+"tres"⟹"three"
+
+# ── 2 · Los nombres
+[02] siguiente⟹bump
+[02] cuenta⟹count
+canasta⟹basket
+puntos⟹points
+descanso⟹halftime
+minuto21⟹minute21
+minuto22⟹minute22
+minuto23⟹minute23
+tiroLibre⟹freeThrow
+hipotenusa⟹hypotenuse
+inicial⟹initial
+trasElPago⟹afterPayment
+trasElIngreso⟹afterDeposit
+intermitente⟹blinker
+unos⟹ones
+iva⟹vat
+precioFinal⟹finalPrice
+nota⟹grade
+
+# ── 3 · Los tipos
+[03] resto⟹remainder
+conIva⟹withVat
+esMayor⟹isAdult
+entrada⟹ticket
+corto⟹short
+mitad⟹half
+tope⟹limit
+horas⟹hours
+minutos⟹minutes
+docenas⟹dozens
+sueltos⟹loose
+huevos⟹eggs
+granos⟹grains
+muchos⟹many
+"Platea"⟹"Orchestra"
+"siete"⟹"seven"
+$conIva 10.0            da un Double⟹withVat 10.0            gives a Double
+$esMayor 17             da un Bool⟹isAdult 17              gives a Bool
+$entrada "Platea" 12    da un String⟹ticket "Orchestra" 12   gives a String
+
+# ── 4 · Decidir
+valorAbsoluto⟹absoluteValue
+clima⟹weather
+grados⟹degrees
+medalla⟹medal
+gana⟹wins
+mayor⟹larger
+[04] y⟹myAnd
+[04] o⟹myOr
+talla⟹size
+edad⟹age
+semaforo⟹trafficLight
+signo⟹sign
+distancia⟹distance
+bisiesto⟹isLeap
+bisiesto2⟹isLeap2
+dia⟹day
+"aprobado"⟹"pass"
+"sobresaliente"⟹"excellent"
+"suspenso"⟹"fail"
+"frío"⟹"cold"
+"calor"⟹"hot"
+"oro"⟹"gold"
+"plata"⟹"silver"
+"bronce"⟹"bronze"
+"nada"⟹"nothing"
+"piedra"⟹"rock"
+"tijera"⟹"scissors"
+"papel"⟹"paper"
+"laborable"⟹"weekday"
+"sábado"⟹"Saturday"
+"domingo"⟹"Sunday"
+"para"⟹"stop"
+"frena"⟹"slow down"
+"pasa"⟹"go"
+"llama al técnico"⟹"call a technician"
+"azul"⟹"blue"
+
+# ── 5 · La recursión
+[05] suma⟹sumTo
+sumaCon⟹sumWith
+cifras⟹digits
+mcd⟹gcf
+misterio⟹mystery
+potencia⟹power
+cuentaAtras⟹countdown
+[05] pares⟹evens
+sumaCifras⟹sumDigits
+repite⟹copies
+avanza⟹advance
+lento⟹slow
+rapido⟹fast
+llamadas⟹calls
+[05] datos⟹args
+"¡Despegue!"⟹"Liftoff!"
+"ja"⟹"ha"
+"jajaja"⟹"hahaha"
+
+# ── 6, 7 y 8 · Las listas, map, filter y plegar
+tique⟹receipt
+dobla⟹doubleAll
+[06-2] doble⟹doubled
+largo⟹long
+cuentaA⟹countA
+grita⟹shout
+longitud⟹len
+esta⟹isIn
+sinCeros⟹noZeros
+maximo⟹largest
+alReves⟹rev
+alReves2⟹rev2
+gira⟹go
+ultimo⟹lastOne
+masIva⟹withVat
+aplica⟹apply
+quedan⟹keep
+quitan⟹discard
+mientras⟹keepWhile
+caros⟹expensive
+junta⟹combine
+todas⟹allTrue
+alguna⟹anyTrue
+cualquiera⟹anyTrue
+numero⟹number
+[06] "casa"⟹"saga"
+[07] "casa"⟹"saga"
+"dos"⟹"two"
+"sí"⟹"hi"
+$'a' : "mor"⟹'l' : "ove"
+[06] 's'⟹'h'
+[06] 'í'⟹'i'
+"mor"⟹"ove"
+"amor"⟹"love"
+"luna"⟹"moon"
+
+# ── 9 · Funciones a medias
+masDiez⟹plusTen
+cuadruple⟹quadruple
+primeroYSegundo⟹firstAndSecond
+-- con paréntesis⟹-- with parentheses
+-- sin ellos⟹-- without them
+
+# ── 10 · Demostrar
+primo⟹isPrime
+esPrimo⟹isPrime
+"euler"⟹"euler"
+-- ecuación 1 de ++⟹-- equation 1 of ++
+-- ecuación 2 de ++⟹-- equation 2 of ++
+-- ecuación 1 de length⟹-- equation 1 of length
+-- ecuación 2 de length⟹-- equation 2 of length
+{ ecuación de doble }⟹{ equation of double }
+{ álgebra }⟹{ algebra }
+{ ecuación 2 de map }⟹{ equation 2 of map }
+{ ecuación de id }⟹{ equation of id }
+{ hipótesis de inducción }⟹{ induction hypothesis }
+{ ecuación 2 de length }⟹{ equation 2 of length }
+{ ecuación 2 de length, al revés }⟹{ equation 2 of length, backward }
+{ ecuación 2 de sum }⟹{ equation 2 of sum }
+{ ecuación de doble, dos veces }⟹{ equation of double, twice }
+{ álgebra: propiedad distributiva }⟹{ algebra: distributive property }
+{ ecuaciones de doble y de sum, al revés }⟹{ equations of double and sum, backward }
+{ ecuación 2 de ++ }⟹{ equation 2 of ++ }
+{ ecuación 2 de ++, al revés }⟹{ equation 2 of ++, backward }
+{ ecuación 2 de alReves }⟹{ equation 2 of rev }
+{ apartado 4 }⟹{ section 4 }
+{ hipótesis de inducción, y length [x] = 1 }⟹{ induction hypothesis, and length [x] = 1 }
+{ ecuación 1 de ++ }⟹{ equation 1 of ++ }
+{ ejercicio 5, al revés }⟹{ exercise 5, backward }
+{ ecuación 1 de alReves, al revés }⟹{ equation 1 of rev, backward }
+{ ejercicio 6 }⟹{ exercise 6 }
+{ ecuación 2 de alReves, al revés }⟹{ equation 2 of rev, backward }
+
+# ── 11 · data
+[11] suma⟹sumList
+Figura⟹Shape
+Circulo⟹Circle
+Rectangulo⟹Rectangle
+Triangulo⟹Triangle
+grande⟹big
+Punto⟹Point
+mueve⟹move
+Semaforo⟹TrafficLight
+Rojo⟹Red
+Ambar⟹Yellow
+Verde⟹Green
+Luz⟹Lamp
+Apagada⟹Off
+Encendida⟹On
+semaforos⟹trafficLights
+Moneda⟹Coin
+Cara⟹Heads
+Cruz⟹Tails
+Canto⟹Edge
+Pedido⟹Order
+Recoger⟹Pickup
+Domicilio⟹Delivery
+gastos⟹fee
+perimetro⟹perimeter
+esCirculo⟹isCircle
+anterior⟹previous
+telefono⟹phone
+Lista⟹List
+Vacia⟹Empty
+Vagon⟹Car
+aLista⟹asList
+Mas⟹Add
+Por⟹Mul
+"Mayor 1"⟹"1 Main St"
+
+# ── 12 · Maybe y Either
+agenda⟹contacts
+aviso⟹message
+hay⟹found
+telefonoDe⟹phoneOf
+apodo⟹nickname
+apodos⟹nicknames
+raiz⟹root
+posicion⟹position
+saludo⟹greeting
+soloJust⟹onlyJusts
+encadena⟹chain
+"no está en la agenda"⟹"not in the contacts"
+"no se divide entre 0"⟹"can't divide by 0"
+"Hola, desconocido"⟹"Hello, stranger"
+"Hola, "⟹"Hello, "
+"Hola, Ana"⟹"Hello, Ana"
+"negativa"⟹"negative"
+"demasiado grande"⟹"too big"
+"llama al "⟹"call "
+
+# ── 13 · Los árboles
+Arbol⟹Tree
+Vacio⟹Empty
+Nodo⟹Node
+nodo⟹node
+izq⟹left
+der⟹right
+{Nodo} i⟹l
+{Nodo} d⟹r
+pequeno⟹small
+tamano⟹size
+enOrden⟹inOrder
+en_orden⟹in_order
+socios⟹members
+inserta⟹insert
+torcido⟹lopsided
+equilibrado⟹balanced
+sumaArbol⟹sumTree
+altura⟹height
+minimo⟹smallest
+espejo⟹mirror
+desdeLista⟹fromList
+buscaTel⟹findPhone
+mapArbol⟹mapTree
+preguntas⟹questions
+esBusqueda⟹isSearchTree
+mil⟹thousand
+-- cuántos nodos mira esta⟹-- how many nodes isIn looks at
+
+# ── 14 · Las clases
+Fraccion⟹Fraction
+FraccionD⟹FractionD
+Segmento⟹Segment
+Medible⟹Measurable
+medida⟹measure
+Caja⟹Box
+Angulo⟹Angle
+Grados⟹Degrees
+otra⟹other
+[14] Sin⟹Plain
+
+# ── 15 · Map y Set
+{(p : ps)} p⟹w
+{(p : ps)} ps⟹ws
+{p <- } p⟹w
+{p <- } ps⟹ws
+{let ps} ps⟹ws
+[15] pares⟹pairs
+letras⟹letters
+distintos⟹distinct
+comunes⟹common
+inversa⟹inverse
+masRepetida⟹mostCommon
+mejor⟹better
+nueva⟹updated
+"la"⟹"the"
+"luz"⟹"tree"
+"mar"⟹"sea"
+"pala"⟹"data"
+"desconocido"⟹"unknown"
+"~mapa: una busqueda en %.2f microsegundos\n"⟹"~map: one lookup in %.2f microseconds\n"
+"~lista: una busqueda en %.2f milisegundos\n"⟹"~list: one lookup in %.2f milliseconds\n"
+
+# ── 16 · La pereza
+si⟹myIf
+caja⟹box
+numeros⟹numbers
+"calculo"⟹"computing"
+"generador hecho"⟹"generator ready"
+"se para ("⟹"stops ("
+"fst (3, roto)"⟹"fst (3, broken)"
+"length [roto, 2]"⟹"length [broken, 2]"
+"si (3 > 2) 10 roto"⟹"myIf (3 > 2) 10 broken"
+"seq (Just roto) 5"⟹"seq (Just broken) 5"
+"seq roto 5"⟹"seq broken 5"
+"0 * roto"⟹"0 * broken"
+"1. snd (roto, 4)"⟹"1. snd (broken, 4)"
+"1. length [roto, roto, roto]"⟹"1. length [broken, broken, broken]"
+"2. null [roto]"⟹"2. null [broken]"
+"3. take 1 (map doble [1, 2, roto])"⟹"3. take 1 (map double [1, 2, broken])"
+"3. length (map doble [1, 2, roto])"⟹"3. length (map double [1, 2, broken])"
+"3. sum (map doble [1, 2, roto])"⟹"3. sum (map double [1, 2, broken])"
+"4. cualquiera [3 > 2, roto == 0]"⟹"4. anyTrue [3 > 2, broken == 0]"
+"4. cualquiera [roto == 0, 3 > 2]"⟹"4. anyTrue [broken == 0, 3 > 2]"
+"5. seq (roto, 1) 5"⟹"5. seq (broken, 1) 5"
+"5. seq [roto] 5"⟹"5. seq [broken] 5"
+"5. seq (roto + 1) 5"⟹"5. seq (broken + 1) 5"
+"pareja"⟹"pair"
+"arreglada"⟹"fixed"
+$./programa pareja⟹./program pair
+$./programa arreglada⟹./program fixed
+-- Los datos del capítulo 16 y sus ejercicios: lo que da cada cuenta, o «se para» si abre roto.⟹-- The facts in chapter 16 and its exercises: what each expression gives, or “stops” if it opens broken.
+-- Ejercicio 8: cuántas veces se abre la caja de doble 5 (compilado sin -O, como todo el libro).⟹-- Exercise 8: how many times the box of double 5 is opened (compiled without -O, like the whole book).
+-- Ejercicio 7: la media con una pareja. foldl' abre la pareja, pero no lo de dentro.⟹-- Exercise 7: the average with a pair. foldl' opens the pair, but not what's inside.
+
+# ── 17 · Listas infinitas
+[17] "hola"⟹"word"
+cuadrados⟹squares
+dentroDe⟹within
+noMultiplo⟹notMultiple
+criba⟹sieve
+primos⟹primes
+mezcla⟹merge
+relativo⟹relative
+$lo que va después del 0 y el 1⟹what comes after the 0 and the 1
+-- Los datos del capítulo 17 y de sus ejercicios.⟹-- The facts in chapter 17 and its exercises.
+"-- apartado 3: las máquinas"⟹"-- section 3: the machines"
+"-- apartado 4: las aproximaciones de Newton"⟹"-- section 4: Newton's approximations"
+"-- apartado 6"⟹"-- section 6"
+"-- ejercicios"⟹"-- exercises"
+
+# ── 18 · La pereza sale cara
+[18] suma⟹addUp
+[18] cuenta⟹count
+[18] "hola"⟹"word"
+sumaBang⟹addUpBang
+sumaSeq⟹addUpSeq
+sumaX⟹addUpX
+mediaDos⟹averageTwo
+mediaUna⟹averageOne
+dividir⟹divide
+mapa⟹map
+mapaStrict⟹mapStrict
+"suma"⟹"addUp"
+"sumaBang"⟹"addUpBang"
+"sumaX"⟹"addUpX"
+"mediaDos"⟹"averageTwo"
+"mediaUna"⟹"averageOne"
+"mapa"⟹"map"
+"mapaStrict"⟹"mapStrict"
+"5. Data.Map: size (fromList [(a, roto)])"⟹"5. Data.Map: size (fromList [(a, broken)])"
+"5. Data.Map.Strict: size (fromList [(a, roto)])"⟹"5. Data.Map.Strict: size (fromList [(a, broken)])"
+"seq [roto] 5"⟹"seq [broken] 5"
+"force [roto] `seq` 5"⟹"force [broken] `seq` 5"
+"6. seq (Just roto) 5"⟹"6. seq (Just broken) 5"
+"6. force (Just roto) `seq` 5"⟹"6. force (Just broken) `seq` 5"
+$con -O, %s⟹with -O, %s
+$~lista: pico de %%.0f MB⟹~list: peak of %%.0f MB
+-- Los ejercicios del capítulo 18: lo que da cada cuenta, o «se para» si abre roto.⟹-- The exercises of chapter 18: what each expression gives, or “stops” if it opens broken.
+-- Las fugas del capítulo 18, para medirlas con +RTS -s (y con -O, y con el perfil -hT).⟹-- The leaks of chapter 18, to measure them with +RTS -s (and with -O, and with the -hT profile).
+
+# ── 19 · IO
+[19] doble⟹double
+saluda⟹greet
+capicua⟹isPalindrome
+[19] p⟹s
+acciones⟹actions
+notas⟹notes
+"¿Cómo te llamas?"⟹"What's your name?"
+"antes"⟹"before"
+"después"⟹"after"
+"notas.txt"⟹"notes.txt"
+"otra línea\n"⟹"another line\n"
+"uno"⟹"one"
+$otra línea⟹another line
+$linea 1⟹line 1
+$echo hola⟹echo hello
+-- Los ejercicios 2, 3 y 5 del capítulo 19, uno detrás de otro, con la entrada de 19-io-a.entrada.⟹-- Exercises 2, 3 and 5 of chapter 19, one after another, with the input in 19-io-a.entrada.
+
+# ── 20 · Functor
+Persona⟹Person
+Ficha⟹Card
+correo⟹email
+doblaSiHay⟹doubleIfAny
+Par⟹Pair
+paises⟹countries
+"falta el nombre"⟹"name missing"
+"edad negativa"⟹"negative age"
+"correo sin @"⟹"email without @"
+"sin datos"⟹"no data"
+"ana.es"⟹"ana.example.com"
+"ana@mail.es"⟹"ana@example.com"
+$¿?⟹???
+"pan"⟹"bread"
+"vino"⟹"wine"
+-- Lo que cuenta el capítulo 20 y no sale en ningún visualizador: el Either, el fmap fst del 15, las⟹-- What chapter 20 says and no viewer shows: Either, the fmap fst from 15, the
+-- listas y los mapas del apartado 1, pure, las combinaciones del apartado 6, la grieta y los ejercicios 1, 2, 3 (arreglado),⟹-- lists and maps of section 1, pure, the combinations of section 6, what is still missing and exercises 1, 2, 3 (fixed),
+-- 4, 5, 6, 7 y 8. El ejercicio 4 lee la línea de 20-functor-a.entrada.⟹-- 4, 5, 6, 7 and 8. Exercise 4 reads the line in 20-functor-a.entrada.
+
+# ── 21 · Las mónadas
+llamarA⟹call
+prefijo⟹prefix
+retira⟹withdraw
+{retira} c⟹n
+s1⟹b1
+s2⟹b2
+tres⟹three
+positivo⟹positive
+"no llega"⟹"not enough"
+{ definición de return }⟹{ definition of return }
+{ definición de >>= }⟹{ definition of >>= }
+-- Lo que cuenta el capítulo 21 y no sale en ningún visualizador: la bolsa dentro de la bolsa y join⟹-- What chapter 21 says and no viewer shows: the bag inside the bag and join
+-- (apartado 5), las listas (apartado 6) y los ejercicios 1, 2, 3, 5, 6 y 8.⟹-- (section 5), lists (section 6) and exercises 1, 2, 3, 5, 6 and 8.
+
+# ── 22 · Los módulos
+Palabras⟹Words
+palabras⟹wordsIn
+_limpia⟹_clean
+frecuencias⟹frequencies
+limpia⟹clean
+Texto⟹Book
+Limpieza⟹Cleaning
+Acentos⟹Accents
+contar⟹count
+Hucha⟹PiggyBank
+vacia⟹empty
+mete⟹putIn
+saca⟹takeOut
+cuanto⟹howMuch
+{let h = mete} h⟹b
+Malo⟹Bad
+Temperatura⟹Temperature
+aFahrenheit⟹toFahrenheit
+cabe⟹fits
+"La casa, la luz. ¡LA CASA!"⟹"The cat, the tree. THE CAT!"
+"La casa, la luz"⟹"The cat, the tree"
+"la la"⟹"the the"
+"la casa"⟹"the cat"
+"¡Hola!"⟹"Hello!"
+"cabe"⟹"fits"
+"no cabe"⟹"doesn't fit"
+"(guardado sin cambios: no compila nada)"⟹"(saved with no changes: nothing is compiled)"
+-- las letras, en minúscula; todo lo demás, un espacio⟹-- letters, in lowercase; everything else, a space
+-- Los imports del apartado 3 y el ejercicio 3 del capítulo 22, arreglado de las dos formas.⟹-- The imports of section 3 and exercise 3 of chapter 22, fixed both ways.
+-- Los programas de varios archivos están en 22-modulos-a.archivos/ y se compilan con las órdenes.⟹-- The programs with several files are in 22-modulos-a.archivos/ and are compiled with the commands.
+-- Ejercicio 5: ¿qué versiones caben en ^>=0.8?⟹-- Exercise 5: which versions fit in ^>=0.8?
+-- ^>= x.y acepta desde la x.y hasta antes de la x.(y+1).⟹-- ^>= x.y accepts from x.y up to just before x.(y+1).
+
+# ── 23 · QuickCheck
+[23] todas⟹allSeeds
+semillas⟹seeds
+con⟹with
+veces⟹times
+cumplen⟹satisfy
+fallos⟹failures
+letraRara⟹oddLetter
+medioCero⟹zeroMiddle
+distintosPar⟹differentPair
+prop_dosVeces⟹prop_twice
+prop_girar⟹prop_reverse
+prop_girarBien⟹prop_reverseGood
+prop_igual⟹prop_same
+prop_longitud⟹prop_length
+prop_ordena⟹prop_sort
+limpia2⟹clean2
+palabras2⟹wordsIn2
+pequena⟹small
+positiva⟹positive
+ordenada⟹sorted
+conmap⟹withmap
+entorno⟹env
+entorno2⟹env2
+"ñu"⟹"café"
+"El ñu"⟹"The café"
+"Año nuevo"⟹"naïve idea"
+" OK, "⟹" OK, "
+" fallan, "⟹" fail, "
+" se rinden, de "⟹" give up, out of "
+"  contraejemplos: "⟹"  counterexamples: "
+" de "⟹" out of "
+"-- 1 · La primera propiedad"⟹"-- 1 · The first property"
+"prop_dosVeces"⟹"prop_twice"
+"-- 2 · Un contraejemplo, encogido"⟹"-- 2 · A counterexample, shrunk"
+"prop_girar"⟹"prop_reverse"
+"prop_girarBien"⟹"prop_reverseGood"
+"-- 3 · Lo que no ve"⟹"-- 3 · What it doesn't see"
+"n < 1000, con 10000 pruebas"⟹"n < 1000, with 10000 tests"
+"|n| <= 99, con 10000 pruebas"⟹"|n| <= 99, with 10000 tests"
+"-- 4 · Las leyes, a prueba"⟹"-- 4 · The laws, put to the test"
+"prop_fmapId (sin shrink)"⟹"prop_fmapId (without shrink)"
+"con dos números distintos"⟹"with two different numbers"
+"  encogidas: "⟹"  shrunk: "
+"con la fracción del medio de denominador 0"⟹"with the middle fraction having denominator 0"
+"-- 5 · La grieta del 22"⟹"-- 5 · What was still missing in 22"
+"prop_igual"⟹"prop_same"
+"un solo carácter, letra y no ASCII"⟹"a single character, a letter and not ASCII"
+"-- 6 · Dentro de QuickCheck"⟹"-- 6 · Inside QuickCheck"
+"transitiva con pequena"⟹"transitive with small"
+"prop_fmapId con el shrink de las parejas"⟹"prop_fmapId with the shrink of the pairs"
+"-- Conexiones"⟹"-- Connections"
+"-- Ejercicios"⟹"-- Exercises"
+"1 · alReves xs == xs"⟹"1 · rev xs == xs"
+"2 · longitudes"⟹"2 · lengths"
+"3 · ordenada (sort xs)"⟹"3 · sorted (sort xs)"
+"3 · ordenada ((\\_ -> []) xs)"⟹"3 · sorted ((\\_ -> []) xs)"
+"6 · segunda ley con el Par tramposo"⟹"6 · second law with the cheating Pair"
+"7 · prop_fmapId con el shrink de dos listas"⟹"7 · prop_fmapId with the shrink of two lists"
+"8 · transitiva con positiva"⟹"8 · transitive with positive"
+-- Capítulo 23: cada afirmación sobre QuickCheck, con 50 semillas fijas (1 a 50).⟹-- Chapter 23: each claim about QuickCheck, with 50 fixed seeds (1 to 50).
+-- QuickCheck elige los datos al azar; con la semilla fija, cada ejecución da lo mismo.⟹-- QuickCheck chooses the data at random; with a fixed seed, every run gives the same.
+-- No se guarda la salida de una ejecución: se resume lo que el texto afirma de todas.⟹-- The output of one run isn't kept: what the text claims about all of them is summed up.
+-- el Par tramposo del capítulo 20, sin shrink⟹-- the cheating Pair from chapter 20, without shrink
+-- el mismo Par, con los dos shrink (apartado 6 y ejercicio 7)⟹-- the same Pair, with both shrinks (section 6 and exercise 7)
+-- las fracciones del capítulo 14⟹-- the fractions from chapter 14
+-- las dos limpias⟹-- the two cleans
+-- probar con 50 semillas y resumir⟹-- test with 50 seeds and sum up
+-- Las dos formas de instalar QuickCheck de la nota del capítulo 23 (en las órdenes).⟹-- The two ways to install QuickCheck in the note in chapter 23 (in the commands).
+-- Este programa solo confirma que la propiedad del apartado 1 pasa.⟹-- This program only confirms that the property of section 1 passes.
+
+# ── 24 · Los hilos y la STM
+Paso⟹Step
+MartaLee⟹MartaReads
+MartaEscribe⟹MartaWrites
+JoanLee⟹JoanReads
+JoanEscribe⟹JoanWrites
+posit⟹note
+ordenes⟹orders
+{MartaLee} p⟹n
+{JoanLee} p⟹n
+{MartaEscribe} p⟹n
+{JoanEscribe} p⟹n
+[24]{(p, _, _)} p⟹n
+[24] suma⟹add
+[24] mete⟹deposit
+[24] saca⟹withdraw
+[24]{saldo} s⟹b
+[24]{hucha} s⟹b
+ingresa⟹deposits
+hucha⟹bank
+pasa⟹transfer
+[24]{pasa de a n} de⟹from
+[24]{pasa de a n} a⟹to
+hilos⟹threads
+cena⟹dinner
+carrera⟹race
+candado⟹lock
+abrazo⟹deadlock
+abrazo2⟹deadlock2
+noespera⟹nowait
+ioenstm⟹ioinstm
+"ya está la cena"⟹"dinner is ready"
+"me voy a poner la mesa"⟹"time to set the table"
+"voy a sacar"⟹"about to take out"
+"Ya he sacado 50"⟹"Took out 50"
+"Meto 40"⟹"Putting in 40"
+"fin"⟹"the end"
+$me voy a poner la mesa⟹time to set the table
+$ya está la cena⟹dinner is ready
+$Ya he sacado 50⟹Took out 50
+$Meto 40⟹Putting in 40
+$voy a sacar⟹about to take out
+"no compila $p"⟹"$p doesn't compile"
+"de 20:"⟹"out of 20:"
+"alguna"⟹"some"
+"ninguna"⟹"none"
+"por debajo de 200000,"⟹"below 200000,"
+"por encima"⟹"above"
+menos⟹below
+mas⟹above
+-- el pósit, lo que ha leído Marta y lo que ha leído Joan⟹-- the note, what Marta has read and what Joan has read
+-- ejercicio 2⟹-- exercise 2
+-- ejercicio 8⟹-- exercise 8
+-- ejercicio 3⟹-- exercise 3
+-- Capítulo 24: el modelo puro del pósit (apartado 2) y los ejercicios 4 y 5.⟹-- Chapter 24: the pure model of the note (section 2) and exercises 4 and 5.
+-- Los programas con hilos están en 24-stm-a.archivos y se compilan con -threaded en las órdenes.⟹-- The programs with threads are in 24-stm-a.archivos and are compiled with -threaded in the commands.
+
+# ── 25 · Medir
+[25] suma⟹sumTo
+[25] pares⟹pairs
+[25] repite⟹again
+[25] repite1⟹again1
+[25] suma0⟹sum0
+[25] suma1⟹sum1
+cronometra⟹stopwatch
+accion⟹action
+mediana⟹median
+lenta⟹slow
+rapida⟹fast
+rápida⟹fast
+primera⟹first
+perfil⟹profile
+perfilp⟹profilep
+medir⟹measure
+medidas⟹measurements
+mide⟹measure
+compara⟹ratio
+comparaAcciones⟹ratioOfActions
+masFrecuentes⟹mostFrequent
+vocabulario⟹vocabulary
+campo⟹field
+fichero⟹file
+patron⟹pattern
+reserva⟹allocated
+ocupa⟹residency
+"sin evaluate: %.4f s\n"⟹"without evaluate: %.4f s\n"
+"con evaluate: %.4f s\n"⟹"with evaluate:    %.4f s\n"
+"otra vez:     %.4f s\n"⟹"once more:        %.4f s\n"
+$sin evaluate: 0⟹without evaluate: 0
+$con evaluate: 0⟹with evaluate:    0
+$otra vez:     0⟹once more:        0
+"mediana: %.4f\n"⟹"median: %.4f\n"
+$mediana: 0⟹median: 0
+"media %.3f, mediana %.3f\n"⟹"mean %.3f, median %.3f\n"
+"frecuencias"⟹"frequencies"
+"lenta"⟹"slow"
+"rápida"⟹"fast"
+"rápida, solo por fuera"⟹"fast, outside only"
+$rápida, solo por fuera: OK⟹fast, outside only: OK
+$rápida:                 OK⟹fast:               OK
+$lenta:                  OK⟹slow:               OK
+$entradas   %tiempo heredado⟹entries      %time inherited
+"-- 1 · Un cronómetro"⟹"-- 1 · A stopwatch"
+"-- 2 · Muchas veces"⟹"-- 2 · Many times"
+"-- 3 · Solo la primera capa"⟹"-- 3 · Only the first layer"
+"-- 4 · El contador, lento y rápido"⟹"-- 4 · The counter, slow and fast"
+"con funciones, la lenta más de 20 veces: "⟹"with functions, the slow one takes more than 20 times as long: "
+"con acciones, entre 0,5 y 2 (no mide nada): "⟹"with actions, between 0.5 and 2 (it measures nothing): "
+"la lenta, más de 20 veces la rápida: "⟹"the slow one, more than 20 times the fast one: "
+"whnf de la rápida, más de la mitad que nf: "⟹"whnf of the fast one, more than half of nf: "
+"la suma se hace en su línea:"⟹"the sum is done on its own line:"
+"timeit.repeat da 5 medidas:"⟹"timeit.repeat gives 5 measurements:"
+"cProfile funciona"⟹"cProfile works"
+"la rápida reserva más en total:"⟹"the fast one allocates more in total:"
+"la lenta ocupa más de 5 veces a la vez:"⟹"the slow one takes up more than 5 times as much at once:"
+"MUT de la lenta, más de 5 veces:"⟹"MUT of the slow one, more than 5 times:"
+"suma sin optimizar, más de 100 MB:"⟹"sum without optimizing, more than 100 MB:"
+"suma con -O1, menos de 1 MB:"⟹"sum with -O1, less than 1 MB:"
+"entradas:"⟹"entries:"
+"heredado:"⟹"inherited:"
+"más del 90 %"⟹"more than 90%"
+"más de la mitad"⟹"more than half"
+"menos del 2 %"⟹"less than 2%"
+"otro"⟹"other"
+$# Lee lo que escribe +RTS -s y compara las dos versiones del contador (apartado 6),⟹# Reads what +RTS -s prints and compares the two versions of the counter (section 6),
+$# y la suma con y sin -O1 (apartado 5).⟹# and the sum with and without -O1 (section 5).
+-- un texto de prueba: 60 000 palabras, sacadas de 1000 distintas⟹-- a test text: 60,000 words, taken from 1000 different ones
+-- con -O1: la primera, frente a la más lenta de las otras ocho⟹-- with -O1: the first one, against the slowest of the other eight
+-- Capítulo 25: lo que afirma el texto sobre medir, en comparaciones que no dependen de la máquina.⟹-- Chapter 25: what the text claims about measuring, in comparisons that don't depend on the machine.
+-- Los tiempos exactos del texto son de la máquina de pruebas; aquí se comprueban sus relaciones.⟹-- The exact times in the text are from the test machine; here their ratios are checked.
+-- ejercicio 8: la versión buena, con las funciones y el dato⟹-- exercise 8: the good version, with the functions and the data
+-- y la que falla, con dos acciones ya construidas⟹-- and the one that fails, with two actions already built
+-- Capítulo 25, apartado 6: tasty-bench (de Hackage, en el almacén del libro).⟹-- Chapter 25, section 6: tasty-bench (from Hackage, in the book's store).
+-- measureCpuTime repite como defaultMain (hasta que la desviación baja del 5 %) y da los segundos;⟹-- measureCpuTime repeats like defaultMain (until the deviation goes below 5%) and gives the seconds;
+-- aquí solo se escriben relaciones, que no dependen de la máquina.⟹-- here only ratios are printed, which don't depend on the machine.
+
+# ── 26 · Todas las palabras de un libro
+[26] primeras⟹top
+[26] largo⟹longest
+[26] datos⟹data
+[26] memoria⟹memory
+[26] comun⟹shared
+[26] texto⟹text
+[26] caja⟹box
+[26] construido⟹built
+[26] IGUAL⟹SAME
+[26] cuantas⟹howMany
+[26]{cuantas} p⟹p
+[26]{Down n} p⟹w
+[26]{(\(p, n)} p⟹w
+esperado⟹expected
+escribe⟹report
+mitades⟹halves
+cuentaLenta⟹slowCount
+palabrasT⟹wordsInT
+frecuenciasT⟹frequenciesT
+partir⟹cut
+sinMinusculas⟹noLowercase
+minuscula⟹lowercase
+justo⟹exact
+bien⟹good
+prop_exacta⟹prop_exact
+prop_corte⟹prop_cut
+"%d palabras, %d distintas\n"⟹"%d words, %d different\n"
+$383633 palabras, 22943 distintas⟹383633 words, 22943 different
+"prop_exacta"⟹"prop_exact"
+"prop_corte bien"⟹"prop_cut good"
+"prop_corte justo"⟹"prop_cut exact"
+": pasa con "⟹": passes with "
+" semillas de 50"⟹" seeds out of 50"
+-- de más a menos veces; si empatan, en orden alfabético⟹-- from most to fewest times; if they tie, in alphabetical order
+-- las reglas de la especificación común dan lo mismo que isAlpha y toLower⟹-- the rules of the common specification give the same as isAlpha and toLower
+-- ejercicio 1⟹-- exercise 1
+-- ejercicio 2: sin pasar a minúsculas⟹-- exercise 2: without turning into lowercase
+-- ejercicio 4: las que salen una sola vez⟹-- exercise 4: the ones that appear only once
+-- ejercicio 5: las más largas⟹-- exercise 5: the longest ones
+-- ejercicio 7: cortar en la mitad justa⟹-- exercise 7: cutting exactly in half
+-- ejercicio 8: Zipf, del puesto 2 al 1000⟹-- exercise 8: Zipf, from rank 2 to 1000
+-- por la mitad, pero sin partir una palabra: las letras del corte pasan a la primera mitad⟹-- in half, but without splitting a word: the letters at the cut go to the first half
+-- la versión del capítulo, con String⟹-- the version in the chapter, with String
+-- la cuenta lenta, a lo sencillo (capítulo 25)⟹-- the slow count, the simple way (chapter 25)
+-- la versión con Text⟹-- the version with Text
+-- cortar en k; con bien, las letras del corte pasan a la primera mitad⟹-- cut at k; with good, the letters at the cut go to the first half
+-- con la semilla s, sin escribir nada⟹-- with seed s, without printing anything
+-- lo que escribe quickCheck, sin las líneas de progreso⟹-- what quickCheck prints, without the progress lines
+
+# ── 27 · Un programa que deriva
+[27] suma⟹sumExpr
+producto⟹productExpr
+[27] potencia⟹powerExpr
+atomo⟹atom
+Pot⟹Pow
+Sen⟹Sin
+sen⟹sin
+deriva⟹diff
+derivaMal⟹badDiff
+muestra⟹pretty
+muestra2⟹pretty2
+parentesis⟹parens
+simplifica⟹simplify
+simplifica3⟹simplify3
+paso3⟹step3
+pendiente⟹slope
+parecidos⟹close
+hijos⟹children
+simbolo⟹symbol
+leer⟹parseExpr
+prop_leer⟹prop_parse
+prop_leer2⟹prop_parse2
+duales⟹dual
+resumen⟹summary
+conexp⟹withexp
+raro⟹odd
+"sen "⟹"sin "
+"sen"⟹"sin"
+"No entiendo la expresión"⟹"I don't understand the expression"
+"x^2 * sen x"⟹"x^2 * sin x"
+"sen (x^2) + cos x"⟹"sin (x^2) + cos x"
+"sen x^2"⟹"sin x^2"
+"sen (x^2)"⟹"sin (x^2)"
+$No entiendo la expresión⟹I don't understand the expression
+" pruebas: pasa con "⟹" tests: passes with "
+"prop_deriva"⟹"prop_diff"
+"prop_simplifica"⟹"prop_simplify"
+"prop_derivaMal"⟹"prop_badDiff"
+"prop_duales"⟹"prop_dual"
+"prop_leer"⟹"prop_parse"
+"prop_leer2"⟹"prop_parse2"
+-- el A fondo: muestra con paréntesis a la derecha de la suma⟹-- the In depth: pretty with parentheses on the right of the sum
+-- QuickCheck⟹-- QuickCheck
+-- ejercicio 3: una regla más⟹-- exercise 3: one more rule
+-- apartados 1 a 4⟹-- sections 1 to 4
+-- apartado 5⟹-- section 5
+-- A fondo⟹-- In depth
+-- ejercicios⟹-- exercises
+
+# ── el laboratorio
+-- El laboratorio manda los programas al Playground con este mismo GHC.⟹-- The lab sends the programs to the Playground with this same GHC.

@@ -1,0 +1,73 @@
+# English edition · built from en/_obra by en/construye.py
+version: 1
+project:
+  id: haskell-acinstitut-en
+  title: Mirar y ver · Haskell
+  subtitle: how your code thinks
+  authors:
+    - name: Antonio Chanes Espigares
+  license: CC-BY-NC-ND-4.0
+  github: https://github.com/achanesespigares/haskell-acinstitut
+  exclude:
+    - herramientas/**
+    - node_modules/**
+    - datos/**
+    - graba/**
+  toc:
+    - file: index.md
+    - file: chapters/00-how-to-read.md
+    - file: chapters/lab.md
+    - title: Part I · First steps
+      children:
+        - file: chapters/01-ghci.md
+        - file: chapters/02-names.md
+        - file: chapters/03-types.md
+        - file: chapters/04-deciding.md
+        - file: chapters/05-recursion.md
+    - title: Part II · Thinking with functions
+      children:
+        - file: chapters/06-lists.md
+        - file: chapters/07-map-filter.md
+        - file: chapters/08-folding.md
+        - file: chapters/09-partial-application.md
+        - file: chapters/10-proving.md
+    - title: Part III · Giving data a shape
+      children:
+        - file: chapters/11-data.md
+        - file: chapters/12-maybe-either.md
+        - file: chapters/13-trees.md
+        - file: chapters/14-classes.md
+        - file: chapters/15-map-set.md
+    - title: Part IV · Laziness and the world
+      children:
+        - file: chapters/16-laziness.md
+        - file: chapters/17-infinite-lists.md
+        - file: chapters/18-space-leaks.md
+        - file: chapters/19-io.md
+        - file: chapters/20-functor.md
+        - file: chapters/21-monads.md
+    - title: Part V · Working like a professional
+      children:
+        - file: chapters/22-modules.md
+        - file: chapters/23-quickcheck.md
+        - file: chapters/24-stm.md
+        - file: chapters/25-measuring.md
+    - title: Projects
+      children:
+        - file: chapters/26-words.md
+        - file: chapters/27-differentiating.md
+site:
+  template: book-theme
+  nav:
+    - title: Español
+      url: https://haskell.antonychanes.com
+    - title: antonychanes.com
+      url: https://antonychanes.com
+  options:
+    internal_domains: antonychanes.com
+    logo: estilo/acinstitut-linea.svg
+    logo_dark: estilo/acinstitut-linea-blanco.svg
+    logo_text: Haskell
+    favicon: estilo/favicon.ico
+    style: estilo/ac-institut.css
+    folders: true

@@ -1,0 +1,97 @@
+# widgets/traza-haskell.mjs · una frase por línea: español⟹inglés
+# ── la plantilla
+<span>Programa</span><span class="th-donde">⟹<span>Program</span><span class="th-donde">
+<span class="th-piz-tit">Pizarra</span>⟹<span class="th-piz-tit">Board</span>
+<span class="th-arb-tit">Llamadas</span><span>borde granate: ya se había hecho</span>⟹<span class="th-arb-tit">Calls</span><span>dark red border: already done before</span>
+<span>Preguntas</span><span>de arriba abajo, hasta el primer sí</span>⟹<span>Questions</span><span>from top to bottom, up to the first yes</span>
+<span>Memoria</span><span>lo calculado y lo pendiente</span>⟹<span>Memory</span><span>what's calculated and what's pending</span>
+<span>Terminal</span><span>ghc y el programa</span>⟹<span>Terminal</span><span>ghc and the program</span>
+aria-label="Paso atrás">◀</button><button class="pri paso">Paso ▶</button>⟹aria-label="Step back">◀</button><button class="pri paso">Step ▶</button>
+<button class="repro">Reproducir</button><button class="reini">Reiniciar</button><span class="th-cuenta">⟹<button class="repro">Play</button><button class="reini">Restart</button><span class="th-cuenta">
+xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1]⟹xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]
+# ── lo que dice GHC, con otras palabras
+"nadie ha definido `" + m[1] + "`"⟹"nobody has defined `" + m[1] + "`"
+[/Expected: (.+)\s+Actual: (.+)/, m => "ahí tiene que ir algo de tipo `" + m[1].trim() + "`, y lo que hay es de tipo `" + m[2].trim() + "`"],⟹[/Expected: (.+)\s+Actual: (.+)/, m => "something of type `" + m[1].trim() + "` has to go there, and what's there is of type `" + m[2].trim() + "`"],
+/m, m => "ahí tiene que ir algo de tipo `" + m[1].trim() + "`, y lo que hay es de tipo `" + m[2].trim() + "`"],⟹/m, m => "something of type `" + m[1].trim() + "` has to go there, and what's there is of type `" + m[2].trim() + "`"],
+"`" + m[2] + "` es un número, y ahí tiene que ir algo de tipo `" + m[1] + "`"⟹"`" + m[2] + "` is a number, and something of type `" + m[1] + "` has to go there"
+"`" + m[1] + "` está definido dos veces"⟹"`" + m[1] + "` is defined twice"
+"el programa está mal escrito: algo no se puede leer"⟹"the program is badly written: something can't be read"
+# ── al cargar
+"Falta la traza: ejecuta herramientas/trazar.py sobre este programa."⟹"The trace is missing: run herramientas/trazar.py on this program."
+Cargando el visualizador…⟹Loading the viewer…
+"No se ha podido cargar el visualizador (" + archivo + ")."⟹"The viewer couldn't be loaded (" + archivo + ")."
+q(".th-piz-tit").textContent = "Tipos";⟹q(".th-piz-tit").textContent = "Types";
+"antes de ejecutar nada"⟹"before running anything"
+"Llamadas a " + D.arbol[0]⟹"Calls to " + D.arbol[0]
+# ── la pizarra
+"no queda nada que calcular"⟹"nothing left to calculate"
+"punteado: un solo cálculo, en varios sitios"⟹"dotted: a single calculation, in several places"
+# ── las preguntas
+"Todavía no se ha preguntado nada." : "En este paso no se pregunta nada."⟹"Nothing has been asked yet." : "Nothing is asked in this step."
+cod(f.con) + " no es " + cod(f.patron) : cod(f.con) + " es falso"⟹cod(f.con) + " isn't " + cod(f.patron) : cod(f.con) + " is false"
+cod(f.con) + " es verdad" : /otherwise$/.test(f.preg) ? "vale siempre" : "encaja") : elegida && i > ult ? "ya no se mira" : "";⟹cod(f.con) + " is true" : /otherwise$/.test(f.preg) ? "always holds" : "fits") : elegida && i > ult ? "not looked at" : "";
+# ── los tipos
+<span class="mal">✗ hace falta</span>⟹<span class="mal">✗ needs</span>
+chapa(f.pide) : "otra cosa"⟹chapa(f.pide) : "something else"
+"Antes de crear el programa, GHC averigua de qué tipo es cada trozo de la definición de " + cod(T.nombre) + ". Vamos a verlo, de los trozos pequeños a los grandes."⟹"Before creating the program, GHC works out the type of each piece of the definition of " + cod(T.nombre) + ". Let's see it, from the small pieces to the big ones."
+"Todo encaja, y GHC crea el programa. Ahora sí se puede ejecutar: escribe "⟹"Everything fits, and GHC creates the program. Now it can be run: it prints "
+"Aquí algo <b>no encaja</b>: " + x + " es de tipo " + cod(f.tipo) + ", y en ese sitio hace falta algo de tipo " + cod(f.pide || "?") + ". GHC no crea el programa."⟹"Something here <b>doesn't fit</b>: " + x + " is of type " + cod(f.tipo) + ", and that place needs something of type " + cod(f.pide || "?") + ". GHC doesn't create the program."
+" Es lo que anunciaba la firma, "⟹" That's what the signature announced, "
+" quiere algo de tipo " + cod(o[0]) + " a cada lado, y lo tiene" : " quiere " + cod(o[0]) + " a la izquierda y " + cod(o[1]) + " a la derecha, y lo tiene") + ". El resultado es de tipo "⟹" wants something of type " + cod(o[0]) + " on each side, and it has it" : " wants " + cod(o[0]) + " on the left and " + cod(o[1]) + " on the right, and it has them") + ". The result is of type "
+" pedía algo de tipo " + cod(partes(fn.tipo)[0]) + ", y " + (arg ? cod(trozoT(arg)) : "lo que le dan") + " lo es. <b>Encajan</b>: " + x + " es de tipo "⟹" was asking for something of type " + cod(partes(fn.tipo)[0]) + ", and " + (arg ? cod(trozoT(arg)) : "what it's given") + " is just that. <b>They fit</b>: " + x + " is of type "
+x + " es una función: recibe algo de tipo " + lista(ps.slice(0, -1).map(cod)) + " y devuelve algo de tipo "⟹x + " is a function: it receives something of type " + lista(ps.slice(0, -1).map(cod)) + " and returns something of type "
+return x + " es de tipo " + cod(f.tipo) + "." + cola;⟹return x + " is of type " + cod(f.tipo) + "." + cola;
+# ── la memoria
+'<span class="th-rama">→ ' + (r.rama ? "la rama de " : "los de ")⟹'<span class="th-rama">→ ' + (r.rama ? "the branch of " : "those of ")
+↺ vuelve a ' + esc(r.r)⟹↺ back to ' + esc(r.r)
+(r.rama ? "la rama de " + esc(r.comparte) : r.desde ? "los de " + esc(r.comparte) + ", desde el " + (r.desde + 1) + ".º" : "los de " + esc(r.comparte))⟹(r.rama ? "the branch of " + esc(r.comparte) : r.desde ? "those of " + esc(r.comparte) + ", from number " + (r.desde + 1) + " on" : "those of " + esc(r.comparte))
+<i>pendiente</i>⟹<i>pending</i>
+<span class="th-v fin">fin</span>⟹<span class="th-v fin">end</span>
+"<small>dentro de " + esc(r.de)⟹"<small>inside " + esc(r.de)
+Todavía no hay ningún nombre.⟹There are no names yet.
+# ── la terminal
+(no se ha creado el programa)⟹(no program has been created)
+$ </span>./programa\n⟹$ </span>./program\n
+'</span><span class="fin">(el programa ha terminado)</span>'; return; }⟹'</span><span class="fin">(the program has finished)</span>'; return; }
+(D.fallo ? "el programa se ha parado; código de salida " + D.ejecucion.codigo_salida : "el programa ha terminado")⟹(D.fallo ? "the program has stopped; exit code " + D.ejecucion.codigo_salida : "the program has finished")
+# ── la narración
+" Para eso hace falta saber qué hay en "⟹" To do that, it needs to know what's in "
+" Antes de cumplirla, hay que calcular qué acción es."⟹" Before carrying it out, you have to calculate which action it is."
+" Ahora hace falta saber cuánto vale "⟹" Now you need to know the value of "
+"GHC ha leído el programa entero y no lo acepta: " + (errores.length === 1 ? "hay un error" : "hay " + errores.length + " errores") + ". No hay programa que ejecutar. Avanza para ver qué ha visto."⟹"GHC has read the whole program and doesn't accept it: " + (errores.length === 1 ? "there's one error" : "there are " + errores.length + " errors") + ". There's no program to run. Step forward to see what it has seen."
+return "Línea " + p.linea + ": GHC dice " + cod(p.mensaje.split("\n")[0]) + (es ? ", o sea: " + conCodigo(es) : "") + "." + (p.ayudas.length ? " Y propone un arreglo: "⟹return "Line " + p.linea + ": GHC says " + cod(p.mensaje.split("\n")[0]) + (es ? ", that is: " + conCodigo(es) : "") + "." + (p.ayudas.length ? " And it suggests a fix: "
+"El programa se ha parado. El código de salida es " + cod(D.ejecucion.codigo_salida) + ": quiere decir que algo ha fallado."⟹"The program has stopped. The exit code is " + cod(D.ejecucion.codigo_salida) + ": it means that something has failed."
+" ha terminado." + (pend.length ? " " + lista(pend) + (pend.length === 1 ? " se ha quedado sin calcular: nadie ha preguntado por ese nombre." : " se han quedado sin calcular: nadie ha preguntado por ellos.") : "")⟹" has finished." + (pend.length ? " " + lista(pend) + (pend.length === 1 ? " was never calculated: nobody asked for that name." : " were never calculated: nobody asked for them.") : "")
+" sale " + (veces === 2 ? "dos" : veces) + " veces, pero es <b>un solo cálculo</b>."⟹" appears " + (veces === 2 ? "twice" : veces + " times") + ", but it's <b>a single calculation</b>."
+(p.s === 0 ? "El programa empieza por " + cod("main") + ", y lo primero es" : "Ahora toca") + " " + cod(p.expr) + ". No hace nada con el mundo: solo da " + cod(v)⟹(p.s === 0 ? "The program starts with " + cod("main") + ", and the first thing is" : "Next comes") + " " + cod(p.expr) + ". It does nothing to the world: it just gives " + cod(v)
+? "." : ", y sin calcularlo todavía."⟹? "." : ", and without calculating it yet."
+"pide escribir cuánto vale " + cod(m[2].replace(/^\((.*)\)$/, "$1")) : "pide escribir un texto") + "." : p.expr === "getLine" ? "pide una línea al teclado, con " + cod("getLine") + "." : "tiene que hacer "⟹"asks to print the value of " + cod(m[2].replace(/^\((.*)\)$/, "$1")) : "asks to print a text") + "." : p.expr === "getLine" ? "asks the keyboard for a line, with " + cod("getLine") + "." : "has to do "
+(p.s === 0 ? "El programa empieza por " + cod("main") + ", que " : "Ahora, " + cod("main") + " ") + que⟹(p.s === 0 ? "The program starts with " + cod("main") + ", which " : "Now, " + cod("main") + " ") + que
+" El texto ya está: no hay nada que calcular."⟹" The text is already there: there's nothing to calculate."
+"¿Encaja " + cod(f.preg.replace(/\s+/g, " ")) + "? No: " + cod(f.con) + " no es " + cod(f.patron) + "." : "¿Es verdad " + cod(f.con) + "? No.") + (queda ? " Se prueba la siguiente." : " Y ya no queda ninguna por probar.")⟹"Does " + cod(f.preg.replace(/\s+/g, " ")) + " fit? No: " + cod(f.con) + " isn't " + cod(f.patron) + "." : "Is " + cod(f.con) + " true? No.") + (queda ? " On to the next one." : " And there are none left to try.")
+(f.con ? "¿Es verdad " + cod(f.con) + "? <b>Sí</b>." : /otherwise$/.test(f.preg) ? cod("otherwise") + " quiere decir «en cualquier otro caso»: <b>vale siempre</b>." : "¿Encaja " + cod(f.preg.replace(/\s+/g, " ")) + "? <b>Sí</b>" + (con.length ? ", con " + lista(con) : "") + ".")⟹(f.con ? "Is " + cod(f.con) + " true? <b>Yes</b>." : /otherwise$/.test(f.preg) ? cod("otherwise") + " means “in any other case”: it <b>always holds</b>." : "Does " + cod(f.preg.replace(/\s+/g, " ")) + " fit? <b>Yes</b>" + (con.length ? ", with " + lista(con) : "") + ".")
+" Se usa la línea " + r.linea + (i < fs.length - 1 ? ", y las de debajo ya no se miran." : ".")⟹" Line " + r.linea + " is used" + (i < fs.length - 1 ? ", and the ones below aren't looked at anymore." : ".")
+? "Línea " + r.linea + ": s" : "S") + "e usa la ecuación " + (una ? cod(r.texto) : "de " + cod(r.nombre)) + (D.codigo.includes(r.texto) ? "" : ", de la biblioteca")⟹? "Line " + r.linea + ": the" : "The") + " equation " + (una ? cod(r.texto) : "of " + cod(r.nombre)) + " is used" + (D.codigo.includes(r.texto) ? "" : ", from the library")
+(/^por defecto de /.test(r.inst) ? ", la que " + cod(r.inst.slice(15)) + " trae por defecto" : ", de la instancia " + cod(r.inst)) : "") + (con.length ? ", con " + lista(con) : "")⟹(/^default of /.test(r.inst) ? ", the one " + cod(r.inst.slice(11)) + " brings by default" : ", from the instance " + cod(r.inst)) : "") + (con.length ? ", with " + lista(con) : "")
+cod("print x") + " quiere decir " + cod("putStrLn (show x)") + ": para escribir el dato, " + cod("print") + " usa su " + cod("show") + ". Y este tipo tiene uno propio, el de su instancia."⟹cod("print x") + " means " + cod("putStrLn (show x)") + ": to print the data, " + cod("print") + " uses its " + cod("show") + ". And this type has one of its own, the one in its instance."
+(D.codigo.includes(r.texto) ? "Línea " + r.linea + ": " + cod(r.texto.replace(/\s+/g, " ")) + "." : cod(r.texto.replace(/\s+/g, " ")) + ", de la biblioteca.") + " Se cambia el nombre por lo que es."⟹(D.codigo.includes(r.texto) ? "Line " + r.linea + ": " + cod(r.texto.replace(/\s+/g, " ")) + "." : cod(r.texto.replace(/\s+/g, " ")) + ", from the library.") + " The name is replaced by what it is."
+"El primer dato de " + cod("seq") + " ya está calculado, que es lo que " + cod("seq") + " exige. Se sigue con el segundo."⟹"The first argument of " + cod("seq") + " is already calculated, which is what " + cod("seq") + " demands. On to the second."
+" entrega su primer elemento y deja el resto <b>pendiente</b>: "⟹" hands over its first item and leaves the rest <b>pending</b>: "
+return cod(r.antes) + " es " + cod(r.despues) + "." + (n > 1 ? " Se calcula <b>una sola vez</b>, y cambia en los " + (n === 2 ? "dos" : n) + " sitios a la vez." : "")⟹return cod(r.antes) + " is " + cod(r.despues) + "." + (n > 1 ? " It's calculated <b>only once</b>, and it changes in " + (n === 2 ? "both" : "all " + n) + " places at the same time." : "")
+" ya se sabe: es " + cod(x.vale))) + ". No hay que volver a calcular" + (r.nombres.length > 1 ? "los" : "lo") + "."⟹" is already known: it's " + cod(x.vale))) + ". There's no need to calculate " + (r.nombres.length > 1 ? "them" : "it") + " again."
+"La condición es " + cod(r.si ? "True" : "False") + ": queda lo que va detrás de "⟹"The condition is " + cod(r.si ? "True" : "False") + ": what's left is what comes after "
+return "Línea " + r.linea + ": este es el caso que encaja."⟹return "Line " + r.linea + ": this is the case that fits."
+if (r.sec) return cod(r.antes) + " quiere decir " + cod(r.despues)⟹if (r.sec) return cod(r.antes) + " means " + cod(r.despues)
+"Se aplica la función" + (r.lig.length ? ", con " + lista⟹"The function is applied" + (r.lig.length ? ", with " + lista
+" espera a que alguien escriba una línea y pulse Intro. Aquí se escribe " + cod(r.texto) + ", y eso es lo que da: un " + cod("String") + "."⟹" waits for someone to type a line and press Enter. Here " + cod(r.texto) + " is typed, and that's what it gives: a " + cod("String") + "."
+"Ya no queda nada que calcular. ") + "Escribe " + cod(r.texto.replace(/\n$/, "")) + " en la terminal."⟹"There's nothing left to calculate. ") + "It prints " + cod(r.texto.replace(/\n$/, "")) + " in the terminal."
+"Se han probado todas, y <b>ninguna vale</b>. Para " + cod(r.dec ? r.dec.de : trozo(p, "toca")) + " no hay respuesta, así que el programa se para."⟹"All of them have been tried, and <b>none will do</b>. There's no answer for " + cod(r.dec ? r.dec.de : trozo(p, "toca")) + ", so the program stops."
+cod(a.regla.nombre) : "ese nombre"; return "Para saber cuánto vale " + b + " hace falta saber cuánto vale… " + b + ". El cálculo <b>se muerde la cola</b>: el programa se da cuenta, se para y escribe "⟹cod(a.regla.nombre) : "that name"; return "To know the value of " + b + " you need to know the value of… " + b + ". The calculation <b>chases its own tail</b>: the program notices, stops and prints "
+" no se puede calcular. El programa se para aquí, y el motivo sale en la terminal: "⟹" can't be calculated. The program stops here, and the reason appears in the terminal: "
+# ── al pintar
+(compila ? "compila" : "no compila") : "";⟹(compila ? "it compiles" : "it doesn't compile") : "";
+q(".th-donde").textContent = "no compila"; }⟹q(".th-donde").textContent = "it doesn't compile"; }
+fin ? (D.fallo ? "se ha parado" : "ha terminado") : ""⟹fin ? (D.fallo ? "it has stopped" : "it has finished") : ""
+"paso " + (k + 1) + " de " + total⟹"step " + (k + 1) + " of " + total
+q(".repro").textContent = "Reproducir";⟹q(".repro").textContent = "Play";
+q(".repro").textContent = "Pausa";⟹q(".repro").textContent = "Pause";

@@ -1,0 +1,23 @@
+# widgets/laboratorio.mjs · una frase por línea: español⟹inglés
+`programa.hs:(${a - delante},${b})-(${c - delante},${e})`⟹`program.hs:(${a - delante},${b})-(${c - delante},${e})`
+"programa.hs:" + (l - delante) + ":"⟹"program.hs:" + (l - delante) + ":"
+"ghc programa.hs   (en el Playground)"⟹"ghc program.hs   (in the Playground)"
+Empieza por un ejemplo del libro⟹Start with an example from the book
+<option value="">Programa nuevo</option>⟹<option value="">New program</option>
+<label for="lab-cod">Tu programa</label>⟹<label for="lab-cod">Your program</label>
+Lo que se teclea (una línea para cada getLine)⟹What gets typed (one line for each getLine)
+<button class="pri ejecuta">Ejecutar y ver paso a paso</button><button class="abre">Copiar y abrir el Playground</button>⟹<button class="pri ejecuta">Run and see it step by step</button><button class="abre">Copy and open the Playground</button>
+"el Playground contesta " + r.status⟹"the Playground answers " + r.status
+"Enviando el programa a GHC " + VERSION + ", en el Playground…"⟹"Sending the program to GHC " + VERSION + ", in the Playground…"
+{ titulo: "Tu programa", etiqueta: "laboratorio" }⟹{ titulo: "Your program", etiqueta: "lab" }
+"No se ha podido llegar al Playground, y el evaluador del libro no sabe seguir este programa: "⟹"The Playground couldn't be reached, and the book's evaluator can't follow this program: "
+"No se ha podido llegar al Playground: este paso a paso <strong>no está comprobado con GHC</strong>. Vuelve a probar en un momento."⟹"The Playground couldn't be reached: this step by step <strong>hasn't been checked with GHC</strong>. Try again in a moment."
+"(sin GHC: no se ha podido llegar al Playground)"⟹"(without GHC: the Playground couldn't be reached)"
+"programa: " + e.fallo⟹"program: " + e.fallo
+"GHC no ha creado el programa. Recorre lo que ha visto, error a error."⟹"GHC hasn't created the program. Go through what it has seen, error by error."
+"Comprobado: GHC " + VERSION + " escribe lo mismo que el evaluador del libro. Sigue el programa paso a paso."⟹"Checked: GHC " + VERSION + " prints the same as the book's evaluator. Follow the program step by step."
+"El evaluador del libro no escribe lo mismo que GHC con este programa"⟹"The book's evaluator doesn't print the same as GHC with this program"
+"El evaluador del libro no sabe seguir este programa paso a paso (" + esc(porque) + ")")⟹"The book's evaluator can't follow this program step by step (" + esc(porque) + ")")
+". Aquí tienes lo que dice GHC " + VERSION + ". El evaluador sabe el Haskell de los capítulos, no todo Haskell."⟹". Here's what GHC " + VERSION + " says. The evaluator knows the Haskell in the chapters, not all of Haskell."
+"Lo que escribe el programa · código de salida " + r.ec, r.sout + r.serr || "(nada)"⟹"What the program prints · exit code " + r.ec, r.sout + r.serr || "(nothing)"
+"Tu programa está copiado: pégalo en el Playground, en lugar del que trae." : "Copia tu programa y pégalo en el Playground, en lugar del que trae."⟹"Your program is copied: paste it into the Playground, instead of the one that's there." : "Copy your program and paste it into the Playground, instead of the one that's there."

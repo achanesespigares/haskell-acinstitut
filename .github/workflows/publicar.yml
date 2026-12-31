@@ -41,6 +41,10 @@ jobs:
           cp -r datos/. _build/html/datos/
           # el laboratorio carga en el navegador el evaluador y el visualizador de los capítulos
           cp herramientas/evaluador.mjs widgets/traza-haskell.mjs _build/html/datos/
+      - name: Edición en inglés, en /en
+        run: |
+          python3 en/publica.py
+          sed -i "s#http://pre.render#${SITIO}/en#g" _build/html/en/sitemap.xml _build/html/en/robots.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./_build/html

@@ -1,0 +1,11 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+program.hs:2:1: error: [GHC-29916]
+    Multiple declarations of ‘grade’
+    Declared at: program.hs:1:1
+                 program.hs:2:1
+  |
+2 | grade = 9
+  | ^^^^^
+
+(doesn't compile)

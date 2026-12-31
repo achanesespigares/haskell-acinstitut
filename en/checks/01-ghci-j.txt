@@ -1,0 +1,17 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+[2 of 2] Linking program
+$ ./program
+12
+(exit code 0)
+$ ghc -v0 -fforce-recomp -ddump-simpl -dsuppress-all -dsuppress-uniques program.hs | sed -n '/^main$/,/^$/p'
+main
+  = print
+      $fShowInt
+      (let { x = let { x1 = I# 3# } in + $fNumInt x1 x1 } in
+       + $fNumInt x x)
+
+$ ghc -v0 -O -fforce-recomp -ddump-simpl -dsuppress-all -dsuppress-uniques program.hs | grep '12#'
+main2 = $fShowCallStack_itos' 12# []
+$ python3 -c 'print(total)' 2>&1 | tail -1
+NameError: name 'total' is not defined

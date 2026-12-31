@@ -1,0 +1,5 @@
+printf '2 + 3 * 4\n7 / 2\ndiv 7 2\nsqrt 16\nmax 3 7\n' | ghci -v0
+printf 'double :: Int -> Int\ndouble x = x + x\n' > double.hs
+printf 'double 21\ndouble (3 + 4)\ndouble 2.5\n' | ghci -v0 double.hs 2>&1
+printf 'double x = x + x\n' > nosignature.hs
+printf ':type double\ndouble 2.5\n' | ghci -v0 nosignature.hs

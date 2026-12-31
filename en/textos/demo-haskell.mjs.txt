@@ -1,0 +1,18 @@
+# widgets/demo-haskell.mjs · una frase por línea: español⟹inglés
+<span>Lo que hay que demostrar</span>⟹<span>What has to be proved</span>
+aria-label="Paso atrás">◀</button><button class="pri paso">Paso ▶</button>⟹aria-label="Step back">◀</button><button class="pri paso">Step ▶</button>
+<button class="repro">Reproducir</button><button class="reini">Reiniciar</button><span class="dm-cuenta">⟹<button class="repro">Play</button><button class="reini">Restart</button><span class="dm-cuenta">
+C.etiqueta || "demostración"⟹C.etiqueta || "proof"
+"por inducción sobre " + D.induccion : D.casos_de ? "por casos sobre " + D.casos_de⟹"by induction on " + D.induccion : D.casos_de ? "by cases on " + D.casos_de
+"Cada igualdad de esta demostración la ha comprobado " + (D.comprobado⟹"Each equality in this proof has been checked by " + (D.comprobado
+"lado derecho: hecho"⟹"right-hand side: done"
+<b>Hipótesis: ya vale para el resto</b>⟹<b>Hypothesis: it already holds for the rest</b>
+p.por === "hipótesis de inducción"⟹p.por === "induction hypothesis"
+"Caso demostrado" : "Demostrado"⟹"Case proved" : "Proved"
+ya.p.por ? "Por " + ya.p.por + "."⟹ya.p.por ? "By " + ya.p.por + "."
+"Los " + (D.casos.length === 2 ? "dos" : D.casos.length) + " casos están demostrados, y no hay más: "⟹(D.casos.length === 2 ? "Both" : "All " + D.casos.length) + " cases are proved, and there are no others: "
+"Los dos casos están demostrados. Para la lista vacía, vale. Y si vale para una lista, vale para la que tiene un vagón más. Así que vale para <b>todas</b> las listas finitas: de [] se llega a cualquiera enganchando vagones."⟹"Both cases are proved. It holds for the empty list. And if it holds for a list, it holds for the one with one more car. So it holds for <b>all</b> finite lists: from [] you can get to any of them by hooking on cars."
+"Del lado izquierdo se ha llegado al derecho con igualdades. Vale para <b>cualquier</b> valor, porque no se ha usado ninguno."⟹"From the left-hand side you've reached the right-hand side with equalities. It holds for <b>any</b> value, because none in particular has been used."
+"paso " + n + " de " + total⟹"step " + n + " of " + total
+q(".repro").textContent = "Reproducir";⟹q(".repro").textContent = "Play";
+q(".repro").textContent = "Pausa";⟹q(".repro").textContent = "Pause";

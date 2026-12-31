@@ -1,0 +1,12 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+program.hs:2:28: error: [GHC-39999]
+    • No instance for ‘Fractional Int’ arising from a use of ‘/’
+    • In the first argument of ‘print’, namely ‘(length "sun" / 3)’
+      In the expression: print (length "sun" / 3)
+      In an equation for ‘main’: main = print (length "sun" / 3)
+  |
+2 | main = print (length "sun" / 3)
+  |                            ^
+
+(doesn't compile)

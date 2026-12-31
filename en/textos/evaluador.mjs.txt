@@ -1,0 +1,23 @@
+# herramientas/evaluador.mjs · una frase por línea: español⟹inglés. Casi todas las ve el lector en el laboratorio, cuando el evaluador no sabe seguir su programa.
+throw new Error("línea " + lin + ": " + m);⟹throw new Error("line " + lin + ": " + m);
+"no sé leer " + c⟹"I can't read " + c
+falla("se esperaba «" + v + "»")⟹falla("“" + v + "” was expected")
+"línea " + t.lin + ", columna " + t.col + ": " + m + " y hay «" + (T[p] ? T[p].v : "el final") + "»"⟹"line " + t.lin + ", column " + t.col + ": " + m + " and there's “" + (T[p] ? T[p].v : "the end") + "”"
+"se esperaba una expresión"⟹"an expression was expected"
+"eso no es un patrón"⟹"that isn't a pattern"
+"no sé seguir leyendo aquí"⟹"I can't go on reading here"
+"no se puede enseñar una función"⟹"a function can't be shown"
+"línea " + x.lin + ": el evaluador aún no sabe de patrones a la izquierda de un ="⟹"line " + x.lin + ": the evaluator doesn't know about patterns to the left of an = yet"
+"por defecto de " + c.clase⟹"default of " + c.clase
+"línea " + ins.lin + ": " + x.n + " no es un método de " + ins.clase⟹"line " + ins.lin + ": " + x.n + " isn't a method of " + ins.clase
+"el evaluador aún no sabe de [a, b ..]"⟹"the evaluator doesn't know about [a, b ..] yet"
+"el evaluador aún no sabe de " + e.k⟹"the evaluator doesn't know about " + e.k + " yet"
+"no sé escribir " + n.t⟹"I can't print " + n.t
+"más de " + limite + " pasos"⟹"more than " + limite + " steps"
+"no hay main"⟹"there's no main"
+"texto sin cerrar"⟹"text without its closing quote"
+"maxBound de " + t⟹"maxBound of " + t
+"minBound de " + t⟹"minBound of " + t
+"guardas en un nombre local"⟹"guards in a local name"
+"guardas en un case"⟹"guards in a case"
+"el evaluador no conoce " + e.n⟹"the evaluator doesn't know " + e.n

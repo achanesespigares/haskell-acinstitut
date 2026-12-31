@@ -1,0 +1,114 @@
+A A2 A5 Actual All Ambiguous Ambiguous' Ana Arbitrary ArithException B BEGIN_SAMPLE Bench BlockedIndefinitelyOnMVar
+BlockedIndefinitelyOnSTM Bool Build Building C CPUTime Char Clock Compiling Completed Completed' Concurrent Configuring Control
+Cos Couldn Couldn't Data Debug DeepSeq Defined Double Down Downloaded Downloading E END Either Environment Eq Eva Exception Exp
+Expected Expr Failed Failure False Falsified File Foldable Functor GC GHC GHC2021 GHCi GaveUp Gen I IO IOException IORef Illegal
+In Info Installing Int Integer Internal It José Just K50m KeyError LC_ALL Left Linking List Lu Luis M500m MINIMAL ML MS MUT MVar
+Main Map MapS Maybe Monad N2 NF NFData No NoBuffering None Nothing Num O O1 OK Objects Ord ParA ParB ParserCombinators Pattern
+Patterns Pepe Prelude Preprocessing Printf Profile Property QuickCheck RAIZ RTS RULES Random Read ReadMode ReadP RecursionError
+RelStDev Resolving Result Right STM Saw Set Show Source Starting Strict String Success System T TVar Tasty Test Testable Text
+These Thread Trace True TypeError Uncaught Utf8 Variable Version W Wall Wincomplete Wmissing Wx X _ _000_000 __all__ __eq__
+__init__ __name__ __str__ a a2 ab abs acc acc' actual actual' adjust after all allocated an and antes app append arbitrary are
+area args argument argv arising as at atomicModifyIORef' atomically auto awk b b' b2 base bcompare be bench between bgroup bin
+block blocked bs build built busy but byte bytes c c07 cProfile cabal cannot case cat catMaybes cd ceiling chainl1 changed choice
+choose class cm code collatz collect common compare comparing compilation configuration const constructor containers cos could
+count cp cs csin curl curry cycle d d' data dataclass dataclasses ddump de decode deepseq def default defaultMain defined delete
+dependencies depends deriving details dev diff dir dirs disable dist div divide do do' does done download drop dropWhile dsuppress
+e e' e1 e2 e3 e4 e4b e6 e7 e8 echo either el elem elements elems elif else empty en enable env eof eps equation error es euler
+evaluate even except exception exe executable exhaustive expected expr f f1 f2 fNumInt fShowCallStack_itos' fShowInt factorial
+failingTestCase fforce fib fibs field file file's filter find findWithDefault first flip float floor fmap fno foldl foldl' foldr
+following for forAll forAllShrink forall force forkIO fprof from fromEnum fromIntegral fromJust fromList fromListWith fromMaybe
+fst fullCompilerVersion functools g g' get getArgs getCPUTime getContents getLine getMonotonicTime get_traced_memory ghc ghci
+ghcup global grep group h hGetContents hSetBuffering hSetEncoding hT hamming hanoi haskell head help herramientas hidden hiding
+home hp hs https https' i i0 id if import imported in indefinitely inf info init inplace insert insertWith install instance
+instance' int interact interactive internal intersection invalid is isAlpha isAscii isDigit isSuccess isalpha islice iterate
+itertools j join k key keys l la lambda language len length let level lib list listOf listed literal location locked lookup los
+lower m ma main main2 makeVersion map mapM mapM_ match match' matched math max maxBound maximum maybe mb measureCpuTime member min
+minBound minMax minimum mississippi missouri mjs mkQCGen mkTimeout mkdir mktemp mod modifyMVar_ modifyTVar' module modules more ms
+munch1 mut n n' name needed negate newEmptyMVar newIORef newMVar newTVarIO newstyle newtype next nf no node non not nub null
+numShrinks number o object occurrence of oks oneof open openFile operation option options or orElse order org originally other
+otherwise output p p' p1 p1b p2 p3 p4 p5 p6 pack package partial pass passed patterns perf_counter permutations pi pkg print
+printf prof profile prop_euler prop_fmapId prop_text prop_total prop_trans proto ps pure putMVar putStr putStrLn py python3 q
+qualified que quickCheck quickCheckWithResult quijote r range re read readFile readFile' readIORef readMVar readP_to_S readTVar
+readTVarIO recomp reduce refer rem repeat replace replicateM_ requires residency residency' resource retry return reverse rf rm
+round rs rts rtsopts run s s' s0 sSf scope scope' se search sed self seq sequence sequence_ set sh show showVersion shrink
+shrinkIntegral shrinkList shrinks simpl sin size sized skipSpaces snd sort sortBy sortOn sorted source span split splitAt
+splitlines sprint sqrt ss start starting stdArgs stdout stm1 stmt store string sub subtract sum sys t t0 t1 t2 t3 t4 t5 ta tail
+take takeEnd takeMVar takeWhile takewhile target tb tel term tests text textos tf tg the then thread threadDelay threaded
+threading time timeit timeout tlsv1 to toEnum toList toLower toUpper top touch trace tracemalloc transCon truncate try ts txt type
+types u u' uncurry unionWith uniq uniques unpack unwords use used utf8 v v' v0 version w warning wc where whnf will with withFile
+withMaxSuccess words writeFile writeIORef writeTVar ws www x x1 x2 xs xs' y y1 y2 yield you' your ys z z' zip zipWith zipf zs μs
+"5 · n * n >= 0"
+"6. force (3, [1, 2]) `seq` 5"
+"Ana"
+"Anita"
+"Bea"
+"Eva"
+"GHC "
+"José"
+"L"
+"Lu"
+"Luis"
+"M"
+"Pau"
+"Pepe"
+"Que"
+"S"
+"This is a partial function, it throws an error on empty lists."
+"XL"
+"a b c"
+"a"
+"aAáÁñÑ ,.¡!-\n"
+"aab"
+"ab"
+"abracadabra"
+"aeb"
+"aib"
+"cos "
+"cos"
+"desa"
+"desapercebido"
+"dulcinea"
+"evaluate: %.6f  force: %.4f\n"
+"foldl"
+"foldl'"
+"map/map"
+"mississippi"
+"missouri"
+"percebido"
+"prop_euler"
+"prop_text"
+"prop_total"
+"prop_trans"
+"que"
+"quijote"
+"quijote.txt"
+"rocinante"
+"sancho"
+"x"
+"x^2 *"
+"¡Ya, ya!"
+' '
+'7'
+'@'
+'A'
+'Z'
+'\0'
+'\127'
+'\15034'
+'\xC0'
+'\xD7'
+'\xDE'
+'\xF7'
+'\xFF'
+'a'
+'j'
+'l'
+'p'
+'z'
+{ chatty = False }
+{ n <- [1, 2 :: Int]; c <- "ab"; return (n, c) }
+{ replay = Just (mkQCGen 1, 0), chatty = False }
+{ replay = Just (mkQCGen s, 0), chatty = False }
+{ replay = Just (mkQCGen s, 0), chatty = False, maxSuccess = n }
+{ replay = Just (mkQCGen s, 0), chatty = False, maxSuccess = veces }
+{ x <- [1, 2, 3 :: Int]; y <- [x, 10 * x]; return y }
