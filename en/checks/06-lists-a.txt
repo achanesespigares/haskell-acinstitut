@@ -1,0 +1,15 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+[2 of 2] Linking program
+$ ./program
+([5,10],True,"love")
+[[]]
+4
+(True,False)
+[3,5]
+30
+([3,2,1],[3,2,1],True)
+(499500,5)
+[12.1,121.0]
+HELLO
+(exit code 0)

@@ -1,0 +1,8 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+program.hs:2:30: error: [GHC-58481] parse error on input ‘)’
+  |
+2 | main = print (if 3 > 2 then 1)
+  |                              ^
+
+(doesn't compile)

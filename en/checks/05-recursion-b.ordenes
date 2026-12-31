@@ -1,0 +1,2 @@
+ghc -v0 -rtsopts -fforce-recomp program.hs && (timeout 60 ./program never-ends +RTS -K50m; echo "code $?")
+printf 'def sumTo(n):\n    return 0 if n == 0 else n + sumTo(n - 1)\ntry:\n    print(sumTo(1000))\nexcept RecursionError as e:\n    print("RecursionError")\n' > t.py && python3 t.py

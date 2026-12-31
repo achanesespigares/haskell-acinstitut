@@ -1,0 +1,2 @@
+ghc -v0 -Wall -fno-code -fforce-recomp program.hs
+printf 'def f(n):\n    match n:\n        case 1: return "gold"\n        case 2: return "silver"\nprint(f(9))\n' > t.py && python3 t.py
