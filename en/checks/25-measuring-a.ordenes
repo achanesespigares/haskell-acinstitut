@@ -1,0 +1,5 @@
+ghc -v0 -O1 -o again1 again.hs && ./again1
+ghc -v0 -prof -fprof-auto -rtsopts -o profilep profile.hs && ./profilep +RTS -p -RTS && awk '$1 ~ /^(frequencies|count|wordsIn|clean)$/ && $5 ~ /^[0-9]+$/ { print $1, "entries:", $5, "inherited:", ($(NF-1) > 90 ? "more than 90%" : ($(NF-1) > 50 ? "more than half" : ($(NF-1) < 2 ? "less than 2%" : "other"))) }' profilep.prof
+ghc -v0 -rtsopts -o slow profile.hs && ghc -v0 -rtsopts -o fast fast.hs && ./slow && ./fast
+./slow +RTS -s -RTS > /dev/null 2> l.txt && ./fast +RTS -s -RTS > /dev/null 2> r.txt && ghc -v0 -rtsopts -o sum0 sumTo.hs && ghc -v0 -O1 -rtsopts -o sum1 sumTo.hs && ./sum0 +RTS -s -RTS > /dev/null 2> s0.txt && ./sum1 +RTS -s -RTS > /dev/null 2> b1.txt && python3 rts.py
+python3 measure.py

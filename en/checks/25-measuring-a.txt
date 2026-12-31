@@ -1,0 +1,40 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+[2 of 2] Linking program
+$ ./program
+-- 1 · A stopwatch
+(True,True,True,50000005000000)
+True
+-- 2 · Many times
+(9,True,True)
+mean 0.272, median 0.100
+-- 3 · Only the first layer
+(True,True,True)
+-- 4 · The counter, slow and fast
+(60000,976)
+(True,True)
+[("aab",1472),("aib",1234),("aeb",833)]
+with functions, the slow one takes more than 20 times as long: True
+with actions, between 0.5 and 2 (it measures nothing): True
+(exit code 0)
+$ ghc -v0 -O1 -o again1 again.hs && ./again1
+True
+$ ghc -v0 -prof -fprof-auto -rtsopts -o profilep profile.hs && ./profilep +RTS -p -RTS && awk '$1 ~ /^(frequencies|count|wordsIn|clean)$/ && $5 ~ /^[0-9]+$/ { print $1, "entries:", $5, "inherited:", ($(NF-1) > 90 ? "more than 90%" : ($(NF-1) > 50 ? "more than half" : ($(NF-1) < 2 ? "less than 2%" : "other"))) }' profilep.prof
+[("aab",1472),("aib",1234),("aeb",833)]
+frequencies entries: 1 inherited: more than 90%
+count entries: 976 inherited: more than half
+wordsIn entries: 1 inherited: less than 2%
+clean entries: 239999 inherited: less than 2%
+$ ghc -v0 -rtsopts -o slow profile.hs && ghc -v0 -rtsopts -o fast fast.hs && ./slow && ./fast
+[("aab",1472),("aib",1234),("aeb",833)]
+[("aab",1472),("aib",1234),("aeb",833)]
+$ ./slow +RTS -s -RTS > /dev/null 2> l.txt && ./fast +RTS -s -RTS > /dev/null 2> r.txt && ghc -v0 -rtsopts -o sum0 sumTo.hs && ghc -v0 -O1 -rtsopts -o sum1 sumTo.hs && ./sum0 +RTS -s -RTS > /dev/null 2> s0.txt && ./sum1 +RTS -s -RTS > /dev/null 2> b1.txt && python3 rts.py
+the fast one allocates more in total: True
+the slow one takes up more than 5 times as much at once: True
+MUT of the slow one, more than 5 times: True
+sum without optimizing, more than 100 MB: True
+sum with -O1, less than 1 MB: True
+$ python3 measure.py
+the sum is done on its own line: True
+timeit.repeat gives 5 measurements: True
+cProfile works
