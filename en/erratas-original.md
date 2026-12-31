@@ -65,3 +65,5 @@ En inglés están ya corregidas (ver `en/diferencias.txt`), salvo las que dicen 
 - `index.md` y `README.md`. En la lista de libros de la colección faltan los de C++ y Go. Y el párrafo del laboratorio separa «Los 27 capítulos, por partes:» de su tabla (en inglés, arreglado).
 - `capitulos/25-medir.md`, visualizador 1. Con una lista vacía dice «entrega su primer elemento y deja el resto pendiente: `[]`».
 - `herramientas/evaluador.mjs`. «Eso no es un patrón y hay «=»» no se entiende: encajaría «se esperaba un patrón», como en los otros mensajes (en inglés, arreglado).
+- Cabecera de la web en español: ensancha la página de 320 a 360 px (hasta 41 px), de 525 a 585 (hasta 63) y de 640 a 880 (hasta 216), medido con Chromium. En inglés no se sale.
+- `.github/workflows/publicar.yml`: `sitemap.xml` y `robots.txt` llevan `http://pre.render` en lugar de la dirección de la web, y todas las páginas se marcan como inglés (`<html lang="en">`).
