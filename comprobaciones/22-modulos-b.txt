@@ -7,7 +7,7 @@ $ ./programa
 0.7.2: no cabe
 0.8.1.0: cabe
 (código de salida 0)
-$ rm -rf contar/dist-newstyle && cd contar && cabal build 2>&1 | sed -e 's#dist-newstyle/[^ )]*#…#g'
+$ rm -rf contar/dist-newstyle && cd contar && cabal build 2>&1 | sed -e '/^Warning: The package list/d' -e '/cabal update/d' -e 's#dist-newstyle/[^ )]*#…#g'
 Resolving dependencies...
 Build profile: -w ghc-9.14.2 -O1
 In order, the following will be built (use -v for more details):

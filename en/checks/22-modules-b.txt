@@ -7,7 +7,7 @@ $ ./program
 0.7.2: doesn't fit
 0.8.1.0: fits
 (exit code 0)
-$ rm -rf count/dist-newstyle && cd count && cabal build 2>&1 | sed -e 's#dist-newstyle/[^ )]*#…#g'
+$ rm -rf count/dist-newstyle && cd count && cabal build 2>&1 | sed -e '/^Warning: The package list/d' -e '/cabal update/d' -e 's#dist-newstyle/[^ )]*#…#g'
 Resolving dependencies...
 Build profile: -w ghc-9.14.2 -O1
 In order, the following will be built (use -v for more details):
