@@ -293,7 +293,7 @@ They don't produce a list: they join all the cars into **a single value**. They 
 
 ## Answers
 
-1. `[2,3,4]`, `[2,4,6,8,10]`, `[3,4]` and `"abc"`. The third one changes type: strings go in and numbers come out. The fourth one removes the spaces: a string is a list of letters.
+1. `[2,3,4]`, `[2,4,6,8,10]`, `[3,4]` and `"abc"`. The third one changes type: strings go in and numbers come out. The fourth one removes the spaces: a string is a list of characters.
 
 2. The section `(* 1.21)` is the lambda `\p -> p * 1.21`:
 

@@ -50,7 +50,7 @@
        "e": "Just x",
        "l": "some x",
        "por": "definition of return",
-       "dice": "In `Maybe`, `return x = Just x`. It has reached the right-hand side."
+       "dice": "In `Maybe`, `return x = Just x`. You've reached the right-hand side."
       }
      ]
     }
@@ -69,7 +69,7 @@
     "none",
     "some x"
    ],
-   "cierre": "a `Maybe` is either `Nothing` or `Just x`. So it's the same to do `m >>= f` first and then `>>= g`, or to put the second step inside the first: the parentheses in a chain of `>>=` **don't matter**.",
+   "cierre": "a `Maybe` is either `Nothing` or `Just x`. So doing `m >>= f` first and then `>>= g` is the same as putting the second step inside the first: the parentheses in a chain of `>>=` **don't matter**.",
    "casos": [
     {
      "titulo": "If m is Nothing",
@@ -83,13 +83,13 @@
        "e": "Nothing >>= g",
        "l": "bindM none g",
        "por": "definition of >>=",
-       "dice": "The `Nothing` inside doesn't let `f` through."
+       "dice": "With `Nothing` in the inner parentheses, `f` never runs."
       },
       {
        "e": "Nothing",
        "l": "none",
        "por": "definition of >>=",
-       "dice": "Nor does it let `g` through."
+       "dice": "And neither does `g`."
       },
       {
        "e": "Nothing >>= (\\x -> f x >>= g)",
@@ -111,7 +111,7 @@
        "e": "f x >>= g",
        "l": "bindM (f x) g",
        "por": "definition of >>=",
-       "dice": "`Just x >>= f = f x`, in the inner parentheses. Nobody knows what `f x` gives, and there's no need to."
+       "dice": "`Just x >>= f = f x`, in the inner parentheses. You don't know what `f x` gives, and you don't need to."
       },
       {
        "e": "(\\x -> f x >>= g) x",

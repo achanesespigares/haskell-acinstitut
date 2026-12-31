@@ -44,7 +44,7 @@ The Playground has no keyboard. A program with `getLine` stops with *hGetLine: e
 
 ## 3 · On your computer
 
-To work for real, with your own files and with Cabal (chapter 22), install GHC with [GHCup](https://www.haskell.org/ghcup/). On Linux, macOS, FreeBSD, and WSL2, type this in a terminal. You don't need to be an administrator:
+To work for real, with your own files and with Cabal (chapter 22), install GHC with [GHCup](https://www.haskell.org/ghcup/). On Linux, macOS, FreeBSD, and WSL2, type this in a terminal (you don't need to be an administrator):
 
 ```text
 curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | sh

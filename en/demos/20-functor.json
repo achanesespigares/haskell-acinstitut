@@ -22,7 +22,7 @@
       {
        "e": "fmap id Nothing",
        "l": "fmapM ident none",
-       "dice": "First case: the empty bag. You start from the left-hand side, with `Nothing` in the place of `m`."
+       "dice": "First case: the empty bag. You start from the left-hand side, with `Nothing` in place of `m`."
       },
       {
        "e": "Nothing",
@@ -38,7 +38,7 @@
       {
        "e": "fmap id (Just x)",
        "l": "fmapM ident (some x)",
-       "dice": "Second case: a bag with something inside, called `x`. Nobody knows what it is, and there's no need to."
+       "dice": "Second case: a bag with something inside, called `x`. You don't know what it is, and you don't need to."
       },
       {
        "e": "Just (id x)",
@@ -50,7 +50,7 @@
        "e": "Just x",
        "l": "some x",
        "por": "definition of id",
-       "dice": "`id x = x`. It has reached the right-hand side: the bag comes back just as it went."
+       "dice": "`id x = x`. You've reached the right-hand side: the bag comes back just as it was."
       }
      ]
     }
@@ -135,7 +135,7 @@
        "e": "fmap f (fmap g (Just x))",
        "l": "fmapM f (fmapM g (some x))",
        "por": "definition of fmap, backward",
-       "dice": "And `Just (g x)` is `fmap g (Just x)`. There are the two trips."
+       "dice": "And `Just (g x)` is `fmap g (Just x)`. Now you have both trips."
       },
       {
        "e": "(fmap f . fmap g) (Just x)",

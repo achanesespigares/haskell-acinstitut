@@ -88,7 +88,7 @@ main = quickCheck prop_twice
 +++ OK, passed 100 tests.
 ```
 
-`quickCheck` read `[Int]` in the signature of `prop_twice` and made a hundred lists of integers: the empty one, short ones, longer ones, with negatives. With all of them it gave `True`.
+`quickCheck` read `[Int]` in the signature of `prop_twice` and made a hundred lists of integers: the empty one, short ones, longer ones, with negatives. With all of them, the property gave `True`.
 
 That isn't a proof. In chapter 10 we said it's true for any finite list, and it is. But QuickCheck's hundred lists are only a hundred. If they pass, it means that QuickCheck hasn't found a failure, not that there isn't one.
 
@@ -259,7 +259,7 @@ Fraction 0 0
 Fraction (-1) 1
 ```
 
-1/1 = 0/0 and 0/0 = −1/1, but 1/1 isn't −1/1. The culprit, as in chapter 14, is the `Fraction 0 0` in the middle: with a 0 on the top and on the bottom, all its cross products give 0. With fifty seeds, QuickCheck brings it down 43 times, and in all of them the fraction in the middle is `Fraction 0 0`. The other 7 times it gives up, for a reason you'll see in exercise 8.
+1/1 = 0/0 and 0/0 = −1/1, but 1/1 isn't −1/1. The culprit, as in chapter 14, is the `Fraction 0 0` in the middle: with 0 on the top and 0 on the bottom, all its cross products give 0. With fifty seeds, QuickCheck brings the law down 43 times, and in all of them the fraction in the middle is `Fraction 0 0`. The other 7 times it gives up, for a reason you'll see in exercise 8.
 
 ### 5 · What was missing in chapter 22
 

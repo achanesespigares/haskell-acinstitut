@@ -335,7 +335,7 @@ A list is what you need. And now, the question: how do you open a list, as if it
      | otherwise = n `mod` 10 + sumDigits (n `div` 10)
    ```
 
-6. The small case is the empty text:
+6. The small case is the empty string:
 
    ```text
    copies :: Int -> String -> String

@@ -10,7 +10,7 @@
    "pasos": [
     {
      "e": "map f (map g [])",
-     "dice": "The empty list in the place of `xs`."
+     "dice": "The empty list goes in place of `xs`."
     },
     {
      "e": "map f []",
@@ -45,12 +45,12 @@
     {
      "e": "f (g x) : map f (map g xs)",
      "por": "equation 2 of map",
-     "dice": "The outer one applies `f` to that car, already done."
+     "dice": "The outer one applies `f` to the car that `g` has just made."
     },
     {
      "e": "f (g x) : map (f . g) xs",
      "por": "induction hypothesis",
-     "dice": "What comes behind, `map f (map g xs)`, is exactly the left-hand side of the hypothesis. It's replaced by the right-hand side."
+     "dice": "What comes after the first car, `map f (map g xs)`, is exactly the left-hand side of the hypothesis. You replace it with the right-hand side."
     },
     {
      "e": "(f . g) x : map (f . g) xs",
@@ -68,6 +68,6 @@
  "comprobado": {
   "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "fuente": "10-proving.json",
-  "huella": "bb350de94c731452"
+  "huella": "9846a13815048b79"
  }
 }

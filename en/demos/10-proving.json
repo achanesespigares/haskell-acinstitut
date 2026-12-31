@@ -16,7 +16,7 @@
       {
        "e": "(double . (+ 1)) x",
        "l": "compose double (fun y => y + 1) x",
-       "dice": "You start from the left-hand side of what has to be proved. Nobody knows the value of `x`, and there's no need to."
+       "dice": "You start from the left-hand side of what has to be proved. You don't know the value of `x`, and you don't need to."
       },
       {
        "e": "double ((+ 1) x)",
@@ -34,7 +34,7 @@
        "e": "2 * (x + 1)",
        "l": "2 * (x + 1)",
        "por": "equation of double",
-       "dice": "The equation `double x = 2 * x`, with what's inside in the place of `x`. Look at the parentheses: the whole piece is substituted."
+       "dice": "The equation `double x = 2 * x`, with what's inside in place of `x`. Look at the parentheses: the whole piece is substituted."
       },
       {
        "e": "2 * x + 2",
@@ -62,7 +62,7 @@
       {
        "e": "length ([] ++ ys)",
        "l": "len (glue [] ys)",
-       "dice": "First, the smallest case: the solid doll. `[]` goes in the place of `xs`."
+       "dice": "First, the smallest case: the solid doll. `[]` goes in place of `xs`."
       },
       {
        "e": "length ys",
@@ -145,7 +145,7 @@
       {
        "e": "map f (map g [])",
        "l": "apply f (apply g [])",
-       "dice": "The empty list in the place of `xs`."
+       "dice": "The empty list goes in place of `xs`."
       },
       {
        "e": "map f []",
@@ -186,14 +186,14 @@
        "e": "f (g x) : map f (map g xs)",
        "l": "f (g x) :: apply f (apply g xs)",
        "por": "equation 2 of map",
-       "dice": "The outer one applies `f` to that car, already done."
+       "dice": "The outer one applies `f` to the car that `g` has just made."
       },
       {
        "e": "f (g x) : map (f . g) xs",
        "l": "f (g x) :: apply (compose f g) xs",
        "por": "induction hypothesis",
        "t": "rw [ih]",
-       "dice": "What comes behind, `map f (map g xs)`, is exactly the left-hand side of the hypothesis. It's replaced by the right-hand side."
+       "dice": "What comes after the first car, `map f (map g xs)`, is exactly the left-hand side of the hypothesis. You replace it with the right-hand side."
       },
       {
        "e": "(f . g) x : map (f . g) xs",

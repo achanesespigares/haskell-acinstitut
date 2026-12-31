@@ -260,9 +260,9 @@ When is laziness expensive, and how do you find out where the memory is being us
 
 1. `[1,2,4,8,16]`.
 
-2. `[1,2,3,1,2,3,1]` and `"aaa"`: a list of letters is printed as text.
+2. `[1,2,3,1,2,3,1]` and `"aaa"`: a list of characters is printed as text.
 
-3. With `takeWhile`, which stops at the first one that doesn't satisfy it:
+3. With `takeWhile`, which stops at the first number that doesn't satisfy the condition:
 
    ```text
    takeWhile (< 100) [7, 14 ..]

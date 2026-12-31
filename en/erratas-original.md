@@ -48,9 +48,9 @@ En inglés están ya corregidas (ver `en/diferencias.txt`), salvo las que dicen 
 - `capitulos/10-demostrar.md`, nota del paso 8. No es «el único renglón que no sale de una ecuación»: el 3 y el 9 son de álgebra.
 - `capitulos/11-data.md`, apartado 5. «`siguiente` y `nombre` hacen lo mismo de dos maneras»: una da un color y la otra un texto.
 - `capitulos/12-maybe-either.md`, apartado 5. ``7 `div` 0`` paraba el programa en el capítulo 1, no en el 3.
-- `capitulos/13-arboles.md`, apartado 5. «La ecuación de en medio» es la primera guarda de la segunda.
+- `capitulos/13-arboles.md`, apartado 5. «La ecuación de en medio» es la primera guarda de la segunda. Y al meter el 25, la rama del 10 la comparte la otra guarda, `Nodo i y (inserta x d)`.
 - `capitulos/14-clases.md`, apartado 7. «Primero la rama derecha…» contradice el visualizador de encima: la derecha se queda pendiente y se calcula la última.
-- `capitulos/15-map-set.md`, solución 8. `fmap fst` saca el nombre de la pareja, no de dentro del `Just`.
+- `capitulos/15-map-set.md`, solución 8. `fmap fst` saca el nombre de la pareja, no de dentro del `Just`. Apartado 5: «6,6 milisegundos de media (la recorre)»: de media recorre la mitad.
 - `capitulos/18-cara.md`. «Como en el capítulo 8»: el 8 no nombra `+RTS -s`.
 - `capitulos/19-io.md`, solución 4. El mensaje citado sale con `main :: IO ()` encima; sin firma, GHC dice `IO t0`. La grieta: las hojas de un árbol no llevan números en este libro. Y «los quince capítulos anteriores» son dieciocho.
 - `capitulos/20-functor.md`, apartado 1. La que no usa `(* 2)` es la primera ecuación, no «la segunda línea».
@@ -64,3 +64,4 @@ En inglés están ya corregidas (ver `en/diferencias.txt`), salvo las que dicen 
 - `capitulos/00-como-leer.md`. Ya no hay tarjetas «con borde discontinuo»: los doce libros están publicados (en inglés se habla de las que llevan «(in Spanish)»).
 - `index.md` y `README.md`. En la lista de libros de la colección faltan los de C++ y Go. Y el párrafo del laboratorio separa «Los 27 capítulos, por partes:» de su tabla (en inglés, arreglado).
 - `capitulos/25-medir.md`, visualizador 1. Con una lista vacía dice «entrega su primer elemento y deja el resto pendiente: `[]`».
+- `herramientas/evaluador.mjs`. «Eso no es un patrón y hay «=»» no se entiende: encajaría «se esperaba un patrón», como en los otros mensajes (en inglés, arreglado).

@@ -158,17 +158,17 @@ main = do
 
 `fromList "imps"`: eleven letters, but only four different ones, in order. The ones in common with “missouri” are `"ims"`, and the `p` isn't in “missouri”. A set of letters is printed as text, because that's how `Show` prints lists of letters.
 
-To remove the repeated items from a list, this is the shortest way: `Set.toList (Set.fromList xs)`. What's more, it comes out sorted.
+To remove the repeated items from a list, this is the shortest way: `Set.toList (Set.fromList xs)`. What's more, the result is sorted.
 
 ### 5 · Why it doesn't get lopsided
 
-Inside, `Map` and `Set` are search trees, like the ones in chapter 13, with one more piece of data at each node: **how many nodes there are from it down**, counting itself. When you insert or delete, the library checks whether one branch has grown too much compared with the other, and if so it rotates a piece of the tree to straighten it out. The library's documentation says they're *size balanced binary trees*: trees balanced by the number of nodes.
+Inside, `Map` and `Set` are search trees, like the ones in chapter 13, with one more piece of data at each node: **how many nodes there are from it down**, including that one. When you insert or delete, the library checks whether one branch has grown too much compared with the other, and if so it rotates a piece of the tree to straighten it out. The library's documentation says they're *size balanced binary trees*: trees balanced by the number of nodes.
 
 That way, searching, inserting, and deleting always cost around log₂ *n* questions: about 20 with a million keys, whatever order they arrive in. Measured with GHC, with a million pairs:
 
 | | Looking for one key |
 |---|---|
-| In the list, with `lookup` | About 6.6 milliseconds on average (it goes through the whole list) |
+| In the list, with `lookup` | About 6.6 milliseconds on average (it goes through the list pair by pair) |
 | In the map, with `Map.lookup` | Around one microsecond |
 
 Thousands of times faster. The exact numbers change from one computer to another; the difference doesn't.
@@ -307,5 +307,5 @@ Haskell doesn't do a calculation until somebody needs it. Who decides when it's 
          | otherwise     = Just q
    ```
 
-   `fmap fst` keeps only the name from the pair inside the `Just`, without opening the `Just` by hand: you'll see it in chapter 20.
+   `fmap fst` keeps only the word from the pair inside the `Just`, without opening the `Just` by hand: you'll see it in chapter 20.
 ::::

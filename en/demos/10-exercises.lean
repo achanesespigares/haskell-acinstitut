@@ -66,7 +66,7 @@ theorem e6 (xs ys zs : List α) : glue (glue xs ys) zs = glue xs (glue ys zs) :=
       _ = x :: glue (glue xs ys) zs := by rfl
       _ = x :: glue xs (glue ys zs) := by rw [ih]
       _ = glue (x :: xs) (glue ys zs) := by rfl
--- 7 (it uses the one in the section: the len of glue)
+-- 7 (it uses the theorem from section 4: the len of glue)
 theorem t2 (xs ys : List α) : len (glue xs ys) = len xs + len ys := by
   induction xs with
   | nil => show len ys = 0 + len ys; omega

@@ -4,7 +4,7 @@ throw new Error("línea " + lin + ": " + m);⟹throw new Error("line " + lin + "
 falla("se esperaba «" + v + "»")⟹falla("“" + v + "” was expected")
 "línea " + t.lin + ", columna " + t.col + ": " + m + " y hay «" + (T[p] ? T[p].v : "el final") + "»"⟹"line " + t.lin + ", column " + t.col + ": " + m + ", but there's “" + (T[p] ? T[p].v : "the end") + "”"
 "se esperaba una expresión"⟹"an expression was expected"
-"eso no es un patrón"⟹"that isn't a pattern"
+"eso no es un patrón"⟹"a pattern was expected"
 "no sé seguir leyendo aquí"⟹"I can't read any further"
 "no se puede enseñar una función"⟹"a function can't be shown"
 "línea " + x.lin + ": el evaluador aún no sabe de patrones a la izquierda de un ="⟹"line " + x.lin + ": the evaluator doesn't know yet about patterns to the left of an ="

@@ -56,7 +56,7 @@ La misma ecuación, de derecha a izquierda: `[]` es lo que da cualquier `map` co
 Un vagón delante. La hipótesis dice que la ley ya vale para el resto, `xs`.⟹One car in front. The hypothesis says that the law already holds for the rest, `xs`.
 El `map` de dentro aplica `g` al primer vagón.⟹The inner `map` applies `g` to the first car.
 El de fuera le aplica `f` a ese vagón ya hecho.⟹The outer one applies `f` to the car that `g` has just made.
-Lo de detrás, `map f (map g xs)`, es justo el lado izquierdo de la hipótesis. Se cambia por el derecho.⟹What comes after it, `map f (map g xs)`, is exactly the left-hand side of the hypothesis. You replace it with the right-hand side.
+Lo de detrás, `map f (map g xs)`, es justo el lado izquierdo de la hipótesis. Se cambia por el derecho.⟹What comes after the first car, `map f (map g xs)`, is exactly the left-hand side of the hypothesis. You replace it with the right-hand side.
 `f (g x)` es `(f . g) x`, leyendo la definición del punto de derecha a izquierda.⟹`f (g x)` is `(f . g) x`, reading the definition of the dot from right to left.
 Un vagón hecho con `f . g`, delante del `map` del resto: eso es `map (f . g) (x : xs)`. Lado derecho.⟹A car made with `f . g`, in front of the `map` of the rest: that's `map (f . g) (x : xs)`. The right-hand side.
 # ── 20

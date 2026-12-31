@@ -12,7 +12,7 @@
    "pasos": [
     {
      "e": "fmap id Nothing",
-     "dice": "First case: the empty bag. You start from the left-hand side, with `Nothing` in the place of `m`."
+     "dice": "First case: the empty bag. You start from the left-hand side, with `Nothing` in place of `m`."
     },
     {
      "e": "Nothing",
@@ -26,7 +26,7 @@
    "pasos": [
     {
      "e": "fmap id (Just x)",
-     "dice": "Second case: a bag with something inside, called `x`. Nobody knows what it is, and there's no need to."
+     "dice": "Second case: a bag with something inside, called `x`. You don't know what it is, and you don't need to."
     },
     {
      "e": "Just (id x)",
@@ -36,7 +36,7 @@
     {
      "e": "Just x",
      "por": "definition of id",
-     "dice": "`id x = x`. It has reached the right-hand side: the bag comes back just as it went."
+     "dice": "`id x = x`. You've reached the right-hand side: the bag comes back just as it was."
     }
    ]
   }
@@ -44,6 +44,6 @@
  "comprobado": {
   "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "fuente": "20-functor.json",
-  "huella": "7e6efa49f7bfb0ad"
+  "huella": "76181612c7e7c7e9"
  }
 }

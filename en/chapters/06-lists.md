@@ -55,7 +55,7 @@ error: [GHC-39999]
     • No instance for ‘Num String’ arising from the literal ‘1’
 ```
 
-What about `String`? It's time to let you in on the secret: a string is **a list of letters**. `"hello"` is the same as `['h', 'e', 'l', 'l', 'o']`, which is the same as `'h' : 'e' : 'l' : 'l' : 'o' : []`. Everything you learn here works for strings too.
+What about `String`? It's time to let you in on the secret: a string is **a list of characters**. `"hello"` is the same as `['h', 'e', 'l', 'l', 'o']`, which is the same as `'h' : 'e' : 'l' : 'l' : 'o' : []`. Everything you learn here works for strings too.
 
 ### 2 · Opening the list with a pattern
 
@@ -166,9 +166,9 @@ In short, with a list of a thousand items:
 
 That's why, in Haskell, **you go through lists from beginning to end**, with recursion, and almost never ask for an item by its position. If you find yourself writing a lot of `!!`s, you probably need a different tool. There are some, and they come in chapter 15.
 
-### 6 · Texts, letter by letter
+### 6 · Strings, letter by letter
 
-Since a string is a list of letters, it opens with the same pattern. How many a's does a word have? Take *saga*, for example.
+Since a string is a list of characters, it opens with the same pattern. How many a's does a word have? Take *saga*, for example.
 
 ```haskell
 countA :: String -> Int
@@ -288,7 +288,7 @@ They're **the same function**, letter for letter. Only one thing changes: what's
 
 ## Answers
 
-1. `5 : 10 : []` and `'h' : 'i' : []`. `'l' : "ove"` is `"love"`: a string is a list of letters, and one is hooked onto the front. `[] : []` is `[[]]`: a list with one car, which has an empty list inside.
+1. `5 : 10 : []` and `'h' : 'i' : []`. `'l' : "ove"` is `"love"`: a string is a list of characters, and one is hooked onto the front. `[] : []` is `[[]]`: a list with one car, which has an empty list inside.
 
 2. Each car counts as one, and it doesn't matter what it carries:
 

@@ -64,7 +64,7 @@ fmap f (Just x) = Just (f x)
 
 It's the `case` from chapter 12, written just once. In the first equation, `(* 2)` isn't even used: with an empty bag there's nothing to clean.
 
-You'd already seen it without its name. In exercise 8 of chapter 15, `fmap fst` took the name out of the pair that came inside a `Just`: `fmap fst (Just ("the", 2))` is `Just "the"`, and `fmap fst Nothing` is `Nothing`.
+You'd already seen it without its name. In exercise 8 of chapter 15, `fmap fst` took the word out of the pair that came inside a `Just`: `fmap fst (Just ("the", 2))` is `Just "the"`, and `fmap fst Nothing` is `Nothing`.
 
 With an `Either`, `fmap` only touches the `Right`. `fmap (+ 1) (Right 5)` gives `Right 6`, and `fmap (+ 1) (Left "no data")` gives `Left "no data"`: the reason for the failure goes through untouched. With lists, `fmap` is `map`. And it works with the maps from chapter 15 too: `fmap (* 2)` doubles each value and leaves the keys.
 
@@ -331,7 +331,7 @@ has type `Maybe (Maybe String)`: a bag inside another bag, which you'd have to o
 
    With `hello`, it prints `HELLO`. `fmap (map toUpper) getLine >>= putStrLn` works too, but `>>=` belongs to chapter 21.
 
-5. `[('a',1),('a',2),('b',1),('b',2)]`: four pairs, each letter with each number. A string is a list of letters, and `<*>` in lists gives every combination.
+5. `[('a',1),('a',2),('b',1),('b',2)]`: four pairs, each letter with each number. A string is a list of characters, and `<*>` in lists gives every combination.
 
 6. With a type that has three fields and another check:
 

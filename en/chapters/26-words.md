@@ -29,7 +29,7 @@ You don't have to know Spanish to follow the chapter: whenever a word matters, i
 ## The idea
 
 :::{important} The pieces from before, a real book, and the exact count
-The program is the pieces from the previous chapters: the pure functions from chapter 22 count, and `IO` only reads the file and writes the result.
+The program is the pieces from the previous chapters: the pure functions from chapter 22 count, and `IO` only reads the file and prints the result.
 
 To trust the count there are two tests: that we get the same result as in C and in Rust, and that QuickCheck (chapter 23) can't find a text in which a goat gets lost. And so that it doesn't take a year, we measure it (chapter 25) and change what's expensive: **how the text is stored**.
 :::
@@ -97,7 +97,7 @@ wordsIn text = words (map clean text)
 frequencies :: [String] -> Map.Map String Int
 frequencies ws = Map.fromListWith (+) [(w, 1) | w <- ws]
 
--- from most to fewest times; if they tie, in alphabetical order
+-- from most to least frequent; if two tie, in alphabetical order
 top :: Int -> Map.Map String Int -> [(String, Int)]
 top k m = take k (sortOn (\(w, n) -> (Down n, w)) (Map.toList m))
 ```
@@ -236,7 +236,7 @@ The output is the same, with `LC_ALL=C` too. Medians of seven runs on the test m
 | `String`, with the sum of the counts | 0.48 s | 771 MB | 5.1 MB |
 | `Text` | 0.19 s | 251 MB | 3.6 MB |
 
-With `Text`, it's two and a half times faster. Reading the file hardly counts: one thousandth of a second. But it still takes six or seven times as long as C and Rust. The `String` wasn't the only small boat: C and Rust store the words in hash tables, and `Map` is a tree (chapter 15), which compares each new word with several of the ones it already has. The profiler (chapter 25) shows where the time goes in the version with `Text`: about two thirds of it on putting the words into the `Map`, and one third on splitting the text.
+With `Text`, it's two and a half times faster. Reading the file hardly counts: one thousandth of a second. But the program still takes six or seven times as long as the ones in C and Rust. The `String` wasn't the only small boat: C and Rust store the words in hash tables, and `Map` is a tree (chapter 15), which compares each new word with several of the ones it already has. The profiler (chapter 25) shows where the time goes in the version with `Text`: about two thirds of it is spent putting the words into the `Map`, and one third splitting the text.
 
 ::::{div}
 :class: afondo
@@ -325,7 +325,7 @@ The math on the board is something else: expressions that are transformed into o
 
 2. **No lowercase.** If `clean` doesn't turn the letters into lowercase, are there more different words or fewer? How many times do `que` and `Que` appear then?
 
-3. **The other way around.** If `top` sorts with `sortOn snd`, which word comes out first? Why that one, if there are thousands that appear just once?
+3. **The other way around.** If `top` sorts with `sortOn snd`, which word comes first? Why that one, if there are thousands that appear just once?
 
 4. **Just once.** How many words appear just once in all of *Don Quixote*? Write it with `Map.filter`.
 
@@ -335,7 +335,7 @@ The math on the board is something else: expressions that are transformed into o
 
 ::::{div}
 :class: afondo
-7. **The exact cut.** If *Don Quixote* is cut exactly in the middle, without moving letters, what counts come out? Which word is split?
+7. **The exact cut.** If *Don Quixote* is cut exactly in the middle, without moving letters, what counts do you get? Which word is split?
 
 8. **Zipf.** If Zipf's law held to the letter, a word's rank times its count would always give the same number. Calculate that product from rank 2 to rank 1000. Between which values does it stay? What about rank 1?
 ::::

@@ -8,7 +8,7 @@
 <span>Terminal</span><span>ghc y el programa</span>⟹<span>Terminal</span><span>ghc and the program</span>
 aria-label="Paso atrás">◀</button><button class="pri paso">Paso ▶</button>⟹aria-label="Step back">◀</button><button class="pri paso">Step ▶</button>
 <button class="repro">Reproducir</button><button class="reini">Reiniciar</button><span class="th-cuenta">⟹<button class="repro">Play</button><button class="reini">Restart</button><span class="th-cuenta">
-xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1]⟹xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]
+xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1]⟹xs.slice(0, -1).join(", ") + (xs.length > 2 ? ", and " : " and ") + xs[xs.length - 1]
 # ── lo que dice GHC, con otras palabras
 "nadie ha definido `" + m[1] + "`"⟹"nobody has defined `" + m[1] + "`"
 [/Expected: (.+)\s+Actual: (.+)/, m => "ahí tiene que ir algo de tipo `" + m[1].trim() + "`, y lo que hay es de tipo `" + m[2].trim() + "`"],⟹[/Expected: (.+)\s+Actual: (.+)/, m => "something of type `" + m[1].trim() + "` has to go there, and what's there is of type `" + m[2].trim() + "`"],
@@ -39,7 +39,7 @@ chapa(f.pide) : "otra cosa"⟹chapa(f.pide) : "something else"
 " Es lo que anunciaba la firma, "⟹" That's what the signature announced, "
 " quiere algo de tipo " + cod(o[0]) + " a cada lado, y lo tiene" : " quiere " + cod(o[0]) + " a la izquierda y " + cod(o[1]) + " a la derecha, y lo tiene") + ". El resultado es de tipo "⟹" wants something of type " + cod(o[0]) + " on each side, and gets it" : " wants " + cod(o[0]) + " on the left and " + cod(o[1]) + " on the right, and gets them") + ". The result is of type "
 " pedía algo de tipo " + cod(partes(fn.tipo)[0]) + ", y " + (arg ? cod(trozoT(arg)) : "lo que le dan") + " lo es. <b>Encajan</b>: " + x + " es de tipo "⟹" was asking for something of type " + cod(partes(fn.tipo)[0]) + ", and " + (arg ? cod(trozoT(arg)) : "what it's given") + " is just that. <b>They fit</b>: " + x + " is of type "
-x + " es una función: recibe algo de tipo " + lista(ps.slice(0, -1).map(cod)) + " y devuelve algo de tipo "⟹x + " is a function: what it receives is of type " + lista(ps.slice(0, -1).map(cod)) + ", and what it returns is of type "
+x + " es una función: recibe algo de tipo " + lista(ps.slice(0, -1).map(cod)) + " y devuelve algo de tipo "⟹x + " is a function: it receives " + (ps.length > 2 ? "values of types " : "something of type ") + lista(ps.slice(0, -1).map(cod)) + ", and returns something of type "
 return x + " es de tipo " + cod(f.tipo) + "." + cola;⟹return x + " is of type " + cod(f.tipo) + "." + cola;
 # ── la memoria
 '<span class="th-rama">→ ' + (r.rama ? "la rama de " : "los de ")⟹'<span class="th-rama">→ ' + (r.rama ? "the branch of " : "the cars of ")

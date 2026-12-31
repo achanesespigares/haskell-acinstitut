@@ -10,7 +10,7 @@
 04-deciding.md | cifras | Se dice que en España las notas van de 0 a 10 y se aprueba con un 5. Y que los grados del ejemplo son Celsius.
 05-recursion.md | cifras | «580 000 millones de años» son «580 billion years».
 06-lists.md | cifras | «los años 50» son «the 1950s».
-06-lists.md | texto | El ejemplo de contar letras es «saga» y no «casa»: la misma forma y los mismos pasos. Corregido un error del original: para llegar a un gen, la célula no recorre la cadena desde un extremo.
+06-lists.md | texto | El ejemplo de contar letras es «saga» y no «casa»: la misma forma y los mismos pasos. Corregido un error del original: para llegar a un gen, la célula no recorre la cadena desde un extremo. Y un texto es «a list of characters», no de letras: también lleva espacios.
 07-map-filter.md | texto | «hello» y no «hola»: una letra más en las cuentas que la miden, vueltas a ejecutar. Corregidos tres errores del original: `todas` no es del capítulo 6; lo de `filter (< 5) [1 ..]` pasa en GHCi, no en un programa compilado; y el ejemplo de `a` y `b` es de dos tipos iguales.
 08-folding.md | texto | Corregidos dos errores del original: las restas de la tabla, en Lean, son con `Int`; y otras cuentas no siempre dan distinto por los dos lados (el producto da lo mismo).
 09-partial-application.md | cifras | «1.º de Bachillerato» es «11th grade». Corregido un error del original: en el capítulo 2, `precio` no vale 12.
@@ -18,7 +18,7 @@
 10-proving.md | texto | Corregido un error del original: el paso 8 no es el único que no sale de una ecuación (hay dos de álgebra). Y GHC no avisa de que la regla sea falsa, que no es lo mismo que no protestar.
 11-data.md | texto | Corregidos dos errores del original: Hope se creó en Edimburgo, pero no se presentó allí; y `next` y `name` no hacen lo mismo.
 12-maybe-either.md | cifras | Corregido un error del original: ``7 `div` 0`` paraba el programa en el capítulo 1, no en el 3.
-13-trees.md | cifras | En la solución 6 se nombra el 30 una vez menos. Corregidos dos errores del original: 1, 3, 7, 15 no se doblan (se doblan y se suma uno), y la ecuación que se cita es la primera guarda.
+13-trees.md | cifras | En la solución 6 se nombra el 30 una vez menos. Corregidos dos errores del original: 1, 3, 7, 15 no se doblan (se doblan y se suma uno), y la línea que se cita es la segunda guarda, que es la que comparte la rama del 10.
 14-classes.md | cifras | En la solución 6, «todo por 0 es 0» va también en cifras.
 14-classes.md | texto | El ejercicio 1 es «el semáforo en minúsculas» en vez de «en español». Corregidos dos errores del original: el orden en que `foldr` recorre el árbol, y que `mod` puede dar 0.
 15-map-set.md | texto | Las palabras contadas son the, cat, the, tree, y las letras, las de «data»: los mismos pasos y las mismas cuentas que «la casa la luz» y «pala». Corregidos tres errores del original: para contar las letras de «abracadabra» no sirve `count` tal cual; `fmap fst` saca el nombre de la pareja, no del `Just`; y el tamaño que guarda cada nodo lo cuenta también a él.

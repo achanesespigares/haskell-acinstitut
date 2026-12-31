@@ -31,7 +31,7 @@ A program has a **space leak** when it takes up much more memory than it needs t
 - **the pot on the counter**: data that has already been used, but that somebody is still holding on to because they're going to need it later.
 :::
 
-Both are measured in the same way. All the numbers in this chapter come from compiling with `-rtsopts` and running with `+RTS -s`, the same way as the ones in chapter 8: when it finishes, the program tells you the largest amount of memory it ever had in use (`maximum residency`).
+Both are measured in the same way. All the numbers in this chapter come from compiling with `-rtsopts` and running with `+RTS -s`, like the ones in chapter 8: when it finishes, the program tells you the largest amount of memory it ever had in use (`maximum residency`).
 
 ## Building it
 

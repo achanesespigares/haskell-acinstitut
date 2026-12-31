@@ -146,7 +146,7 @@ main = print (Fraction 1 2 == Fraction 2 4, Fraction 1 2 /= Fraction 2 4)
 
 `(True,False)`. Notice two things:
 
-- Inside the instance there are two different `==`. The one on the left compares two fractions: it's the one being defined. The one on the right compares two `Int`s: it's the one integers already have. Each type has its own button.
+- Inside the instance there are two different `==`s. The one on the left compares two fractions: it's the one being defined. The one on the right compares two `Int`s: it's the one integers already have. Each type has its own button.
 - We haven't written `/=`. The `Eq` class provides it **by default**: `x /= y = not (x == y)`. That's why `MINIMAL` asked for only one of the two.
 
 ### 5 · Printing your way: `Show`

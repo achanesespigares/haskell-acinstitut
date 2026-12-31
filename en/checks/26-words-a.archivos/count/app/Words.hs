@@ -17,6 +17,6 @@ wordsIn text = words (map clean text)
 frequencies :: [String] -> Map.Map String Int
 frequencies ws = Map.fromListWith (+) [(w, 1) | w <- ws]
 
--- from most to fewest times; if they tie, in alphabetical order
+-- from most to least frequent; if two tie, in alphabetical order
 top :: Int -> Map.Map String Int -> [(String, Int)]
 top k m = take k (sortOn (\(w, n) -> (Down n, w)) (Map.toList m))

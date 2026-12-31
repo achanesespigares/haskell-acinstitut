@@ -16,14 +16,14 @@ note steps = first (foldl step (30, 0, 0) steps)
 first :: (Int, Int, Int) -> Int
 first (n, _, _) = n
 
-antes :: Step -> Step -> [Step] -> Bool
-antes a b ps = length (takeWhile (/= a) ps) < length (takeWhile (/= b) ps)
+before :: Step -> Step -> [Step] -> Bool
+before a b ps = length (takeWhile (/= a) ps) < length (takeWhile (/= b) ps)
 
 main :: IO ()
 main = do
   print (note [MartaReads, MartaWrites, JoanReads, JoanWrites], note [MartaReads, JoanReads, MartaWrites, JoanWrites])
   print (note [MartaReads, JoanReads, JoanWrites, MartaWrites], note [JoanReads, JoanWrites, MartaReads, MartaWrites])
   let orders = nub [ps | ps <- permutations [MartaReads, MartaWrites, JoanReads, JoanWrites]
-                       , antes MartaReads MartaWrites ps, antes JoanReads JoanWrites ps]
+                       , before MartaReads MartaWrites ps, before JoanReads JoanWrites ps]
   print (length orders, length (filter (\ps -> note ps == 40) orders), length (filter (\ps -> note ps == 50) orders))
   mapM_ (\ps -> putStrLn (show ps ++ " -> " ++ show (note ps))) (sort orders)

@@ -206,7 +206,7 @@ GHC doesn't let it through. The signature promises an `Int`, and `putStrLn "Hell
 
 - `program.hs:2:12: error:` is the place: the file, line 2, column 12.
 - `[GHC-83865]` is the number of the error. At [errors.haskell.org](https://errors.haskell.org/messages/GHC-83865/) there's a page for each one, with examples.
-- `expected type ‘Int’` is what it expected; `actual type ‘IO ()’` is what it found.
+- `expected type ‘Int’` is what GHC expected; `actual type ‘IO ()’` is what it found.
 
 This is, by far, the error you'll see most often: **the types don't match**. Here's another one just like it.
 

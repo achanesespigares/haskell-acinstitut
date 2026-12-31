@@ -12,7 +12,7 @@ subtitle: The cake order
 
 You walk into the bakery, order a chocolate cake, and look at your watch: thirty seconds. That was fast! But you don't have any cake. The baker has only written down the order in her notebook. To find out how long a cake takes you have to keep timing until it's in your hands.
 
-And just once isn't enough. One day the oven was already hot; another day, there was a line. If you want the bakery to work faster, don't just give it a new mixer without asking. The baker writes down how long each thing takes, and it turns out that almost all the time is spent on the oven.
+And just once isn't enough. One day the oven was already hot; another day, there was a line. If you want the bakery to work faster, don't just give it a new mixer without asking. The baker writes down how long each thing takes, and it turns out that the cake spends almost all the time in the oven.
 
 ## The question
 
@@ -340,7 +340,7 @@ The word counter has appeared in chapters 22, 23, and 25, always with toy exampl
 
 2. The average is 0.272 and the median is 0.10. The median describes it better: the 0.95 is an odd measurement (another program, the garbage collector), and it drags the average up to almost triple.
 
-3. With plain `ghc`, all nine take the same, about 0.09 s: each pass calculates it again. With `-O1`, the first one takes 0.004 s and the others take 0: GHC sees that `sumTo 10000000` is the same on every pass, takes it out, and calculates it just once. You're measuring the second cake, which was already made. That's why each pass in section 2 uses a different number.
+3. With plain `ghc`, all nine take the same, about 0.09 s: each pass calculates it again. With `-O1`, the first one takes 0.004 s and the others take 0: GHC sees that `sumTo 10000000` is the same on every pass, moves it out of the passes, and calculates it just once. You're measuring the second cake, which was already made. That's why each pass in section 2 uses a different number.
 
 4. `evaluate xs` (almost nothing: the first layer), then `evaluate (length xs)` (it goes through the million cars: 0.012 s), and then `evaluate (force xs)` (it also doubles each number: 0.12 s).
 

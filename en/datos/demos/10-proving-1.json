@@ -10,7 +10,7 @@
    "pasos": [
     {
      "e": "(double . (+ 1)) x",
-     "dice": "You start from the left-hand side of what has to be proved. Nobody knows the value of `x`, and there's no need to."
+     "dice": "You start from the left-hand side of what has to be proved. You don't know the value of `x`, and you don't need to."
     },
     {
      "e": "double ((+ 1) x)",
@@ -25,7 +25,7 @@
     {
      "e": "2 * (x + 1)",
      "por": "equation of double",
-     "dice": "The equation `double x = 2 * x`, with what's inside in the place of `x`. Look at the parentheses: the whole piece is substituted."
+     "dice": "The equation `double x = 2 * x`, with what's inside in place of `x`. Look at the parentheses: the whole piece is substituted."
     },
     {
      "e": "2 * x + 2",
@@ -38,6 +38,6 @@
  "comprobado": {
   "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "fuente": "10-proving.json",
-  "huella": "bb350de94c731452"
+  "huella": "9846a13815048b79"
  }
 }

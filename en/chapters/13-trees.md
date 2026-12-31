@@ -182,7 +182,7 @@ main = do
 {"archivo":"datos/trazas/13-trees-5.json","evaluador":{"comparte":true},"config":{"etiqueta":"inserting","idea":"Look at the memory: new doesn't copy the branch with the 10, it shares it with old. Only the nodes on the way are made.","titulo":"Putting in the 25"}}
 ```
 
-Read the line of the first guard: `Node (insert x l) y r`. It makes a new node, with the same `y` and **the same** `r`, without copying it. Only the nodes on the way to the 25 are remade, the 20 and the 30. The branch with the 10 is shared by both trees, like the cars of `12 : receipt` in chapter 6.
+Read the line of the second guard: `Node l y (insert x r)`. It makes a new node, with the same `y` and **the same** `l`, without copying it. Only the nodes on the way to the 25 are remade, the 20 and the 30. The branch with the 10 is shared by both trees, like the cars of `12 : receipt` in chapter 6.
 
 That's why `old` is still intact, and you can go on using it. It's the highway: the new exit only changes the signs on the way to it.
 

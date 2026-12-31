@@ -63,7 +63,7 @@ The types you'll use most:
 | `Integer` | an integer, as big as it needs to be | `7`, `1267650600228229401496703205376` |
 | `Double` | a number with decimals | `2.5`, `7.0` |
 | `Bool` | true or false | `True`, `False` |
-| `Char` | a character (a letter, a sign…), in single quotes | `'a'`, `'?'` |
+| `Char` | a character (a letter, a symbol…), in single quotes | `'a'`, `'?'` |
 | `String` | a piece of text, in double quotes | `"hello"`, `""` |
 
 The double colon, `::`, is read “is of type”.
@@ -88,7 +88,7 @@ main = print short
 {"archivo":"datos/trazas/03-types-1.json","evaluador":{"tipos":"short"},"config":{"etiqueta":"types","idea":"What type each piece has, and how they join. Each color is a type.","titulo":"Is it a short string?"}}
 ```
 
-It's a `Bool`. The types fit together like the pieces of a jigsaw puzzle: what comes out of one has to be what the next one asks for.
+It's a `Bool`. The parts of a program fit together like the pieces of a jigsaw puzzle: what comes out of one has to be what the next one asks for.
 
 (The types come from GHC. The order, from the small pieces to the big ones, is ours, so that it's easy to see.)
 
@@ -192,11 +192,11 @@ main = do
 
 A negative number. The `Int` clock doesn't start at 0: half of its hours are negative. After the last one, 9,223,372,036,854,775,807, comes the first one: −9,223,372,036,854,775,808.
 
-And there's the mystery solved. Taking 2¹⁰⁰ steps on a clock with 2⁶⁴ hours means going around an **exact** number of times, because 2¹⁰⁰ is 2⁶⁴ multiplied by 2³⁶. After going around 2³⁶ times, the hand is where it started: at 0.
+Mystery solved! Taking 2¹⁰⁰ steps on a clock with 2⁶⁴ hours means going around an **exact** number of times, because 2¹⁰⁰ is 2⁶⁴ multiplied by 2³⁶. After going around 2³⁶ times, the hand is where it started: at 0.
 
 So does one calculation have two results? No. They are **two different calculations**: one on the clock and the other on the roll. The type is part of the question.
 
-Which one should you use? To count everyday things, `Int`, which is faster. It's the one `length` returns. If the numbers can get huge, use `Integer`. And be careful: when the clock wraps around, Haskell **doesn't warn you**.
+Which one should you use? To count everyday things, use `Int`, which is faster. It's the one `length` returns. If the numbers can get huge, use `Integer`. And be careful: when the clock wraps around, Haskell **doesn't warn you**.
 
 ### 6 · Three ways of dividing
 

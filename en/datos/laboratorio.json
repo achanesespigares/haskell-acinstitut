@@ -656,7 +656,7 @@
 {
 "nombre": "18-space-leaks-2",
 "capitulo": "Chapter 18 · When laziness is expensive",
-"titulo": "Washing up as you go",
+"titulo": "Doing the dishes as you go",
 "codigo": "addUp :: Int -> [Int] -> Int\naddUp !acc []       = acc\naddUp !acc (x : xs) = addUp (acc + x) xs\n\nmain :: IO ()\nmain = print (addUp 0 [12, 7, 30, 5])\n"
 },
 {
@@ -693,7 +693,7 @@
 {
 "nombre": "19-io-4",
 "capitulo": "Chapter 19 · Talking to the world: IO",
-"titulo": "Reading, calculating, writing",
+"titulo": "Reading, calculating, printing",
 "codigo": "isPalindrome :: String -> Bool\nisPalindrome s = s == reverse s\n\nmain :: IO ()\nmain = do\n  word <- getLine\n  print (isPalindrome word)\n",
 "entrada": "noon\n"
 },

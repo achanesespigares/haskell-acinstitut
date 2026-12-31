@@ -104,7 +104,7 @@ grade n
 Now the second line is only seen by the grades that didn't drop into the first one. That's why it's enough to write `n >= 5`, and there's no need to add “and less than 9”.
 
 :::{note} Didn't you say that the order doesn't matter?
-In chapter 1 we saw that definitions can be written in any order. And that's still the case: `grade` can go before or after `main`. The options that do have an order are the ones **inside** a single function, because each of them carries a hidden “if none of the previous ones holds”.
+In chapter 1 we saw that definitions can be written in any order. And that's still the case: `grade` can go before or after `main`. Order does matter for the options **inside** a single function, because each of them carries a hidden “if none of the previous ones holds”.
 :::
 
 ### 3 · If there's no bucket at the end

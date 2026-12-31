@@ -124,7 +124,7 @@ And since arrows group to the right, the type of `map` can also be read like thi
 map :: (a -> b) -> ([a] -> [b])
 ```
 
-`map` receives a function on cars and returns **a function on trains**. That's why `map toUpper` already had a type in chapter 7: it's the function `String -> String` that turns a whole text into uppercase.
+`map` receives a function on cars and returns **a function on trains**. That's why `map toUpper` already had a type in chapter 7: it's the function `String -> String` that turns a whole string into uppercase.
 
 ### 5 · Hooking functions together: the dot
 
@@ -236,7 +236,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, `partial` is in t
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"lean","ruta":"/capitulos/funciones","texto":"add3 1 is a function waiting for the other two numbers: the same partial application, in a language where you also prove things."},
-{"libro":"python","ruta":"/chapters/functions-as-values","texto":"“Functions that make functions”: there multiplier(2) returns a function that doubles, by writing a closure by hand. Here add 10 does it by itself."},
+{"libro":"python","ruta":"/chapters/functions-as-values","texto":"“Functions that make functions”: there multiplier(2) returns a function that doubles, but you write the closure by hand. Here add 10 does it by itself."},
 {"libro":"rust","ruta":"/capitulos/closures","texto":"There compose(f, g) is written with a closure, and it's checked that composing isn't commutative. Here it's built in: the dot."}
 ]}
 ```

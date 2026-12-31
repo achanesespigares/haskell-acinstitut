@@ -202,7 +202,7 @@ main = do
 
 Here nobody takes any lock. Each transaction reads what it needs and writes its changes down separately, on a draft. When it finishes, GHC checks whether any of the `TVar`s it read has changed in the meantime. If not, it copies the draft all at once. If so, it throws away the draft and starts again.
 
-To make that possible, a transaction can only contain things that can be undone. And the type makes sure of it: `atomically` receives an `STM a`, not an `IO a`. A transaction that wants to write on the screen doesn't compile:
+To make that possible, a transaction can only contain things that can be undone. And the type makes sure of it: `atomically` receives an `STM a`, not an `IO a`. A transaction that wants to print something on the screen doesn't compile:
 
 ```text
 main :: IO ()
@@ -222,7 +222,7 @@ ioinstm.hs:8:5: error: [GHC-83865]
     • In a stmt of a 'do' block: putStrLn "about to take out"
 ```
 
-What's written on the screen can't be erased if the transaction has to be repeated. It's the border from chapter 19, between what's pure and what touches the world, now with a third side: what can be repeated.
+What's been printed on the screen can't be erased if the transaction has to be repeated. It's the border from chapter 19, between what's pure and what touches the world, now with a third side: what can be repeated.
 
 ### 5 · Waiting until there's enough
 

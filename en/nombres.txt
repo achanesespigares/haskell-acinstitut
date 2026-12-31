@@ -760,7 +760,7 @@ $383633 palabras, 22943 distintas⟹383633 words, 22943 different
 "prop_corte justo"⟹"prop_cut exact"
 ": pasa con "⟹": passes with "
 " semillas de 50"⟹" seeds out of 50"
--- de más a menos veces; si empatan, en orden alfabético⟹-- from most to fewest times; if they tie, in alphabetical order
+-- de más a menos veces; si empatan, en orden alfabético⟹-- from most to least frequent; if two tie, in alphabetical order
 -- las reglas de la especificación común dan lo mismo que isAlpha y toLower⟹-- the rules of the common specification give the same as isAlpha and toLower
 -- ejercicio 1⟹-- exercise 1
 -- ejercicio 2: sin pasar a minúsculas⟹-- exercise 2: without turning into lowercase
