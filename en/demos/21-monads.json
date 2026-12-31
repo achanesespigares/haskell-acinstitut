@@ -89,7 +89,7 @@
        "e": "Nothing",
        "l": "none",
        "por": "definition of >>=",
-       "dice": "Nor `g`."
+       "dice": "Nor does it let `g` through."
       },
       {
        "e": "Nothing >>= (\\x -> f x >>= g)",

@@ -22,7 +22,7 @@
     {
      "e": "Nothing",
      "por": "definition of >>=",
-     "dice": "Nor `g`."
+     "dice": "Nor does it let `g` through."
     },
     {
      "e": "Nothing >>= (\\x -> f x >>= g)",
@@ -59,6 +59,6 @@
  "comprobado": {
   "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "fuente": "21-monads.json",
-  "huella": "08402d3e2fb449bb"
+  "huella": "c9213b7091eb553d"
  }
 }

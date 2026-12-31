@@ -16,7 +16,7 @@
       {
        "e": "(double . (+ 1)) x",
        "l": "compose double (fun y => y + 1) x",
-       "dice": "You start from the left-hand side of what has to be proved. Nobody knows what `x` is worth, and there's no need to."
+       "dice": "You start from the left-hand side of what has to be proved. Nobody knows the value of `x`, and there's no need to."
       },
       {
        "e": "double ((+ 1) x)",

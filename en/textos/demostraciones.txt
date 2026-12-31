@@ -28,7 +28,7 @@ aplicar una lambda, al revés⟹applying a lambda, backward
 Sumar uno y doblar⟹Add one and double
 para cualquier número x⟹for any number x
 Cuenta con letras⟹A calculation with letters
-Se empieza por el lado izquierdo de lo que hay que demostrar. No se sabe cuánto vale `x`, y no hace falta.⟹You start from the left-hand side of what has to be proved. Nobody knows what `x` is worth, and there's no need to.
+Se empieza por el lado izquierdo de lo que hay que demostrar. No se sabe cuánto vale `x`, y no hace falta.⟹You start from the left-hand side of what has to be proved. Nobody knows the value of `x`, and there's no need to.
 La definición del punto, `(f . g) x = f (g x)`, con `f = doble` y `g = (+ 1)`. Es el mismo paso que daba la pizarra en el capítulo 9, pero con una `x` en lugar de un 5.⟹The definition of the dot, `(f . g) x = f (g x)`, with `f = double` and `g = (+ 1)`. It's the same step the board took in chapter 9, but with an `x` instead of a 5.
 `(+ 1) x` quiere decir `x + 1`.⟹`(+ 1) x` means `x + 1`.
 La ecuación `doble x = 2 * x`, con lo de dentro en el sitio de `x`. Fíjate en los paréntesis: se sustituye el trozo entero.⟹The equation `double x = 2 * x`, with what's inside in the place of `x`. Look at the parentheses: the whole piece is substituted.
@@ -96,7 +96,7 @@ Agrupar los pasos da igual⟹How you group the steps doesn't matter
 un `Maybe` es `Nothing` o es `Just x`. Así que da igual hacer primero `m >>= f` y luego `>>= g`, o meter el segundo paso dentro del primero: los paréntesis de una cadena de `>>=` **no importan**.⟹a `Maybe` is either `Nothing` or `Just x`. So it's the same to do `m >>= f` first and then `>>= g`, or to put the second step inside the first: the parentheses in a chain of `>>=` **don't matter**.
 Se empieza por el lado izquierdo: primero `f`, y después `g`.⟹You start from the left-hand side: first `f`, and then `g`.
 El `Nothing` de dentro no deja pasar a `f`.⟹The `Nothing` inside doesn't let `f` through.
-Ni a `g`.⟹Nor `g`.
+Ni a `g`.⟹Nor does it let `g` through.
 La misma ecuación, leída de derecha a izquierda: `Nothing` es `Nothing >>= cualquier cosa`. Es el lado derecho.⟹The same equation, read from right to left: `Nothing` is `Nothing >>= anything`. It's the right-hand side.
 Ahora hay algo dentro.⟹Now there's something inside.
 `Just x >>= f = f x`, en el paréntesis de dentro. No se sabe qué da `f x`, y no hace falta.⟹`Just x >>= f = f x`, in the inner parentheses. Nobody knows what `f x` gives, and there's no need to.
