@@ -605,6 +605,7 @@ ordenes⟹orders
 [24] suma⟹add
 [24] mete⟹deposit
 [24] saca⟹withdraw
+[24] antes⟹before
 [24]{saldo} s⟹b
 [24]{hucha} s⟹b
 ingresa⟹deposits

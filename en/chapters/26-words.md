@@ -10,7 +10,7 @@ subtitle: Sancho's goats
 
 ## Starting point
 
-It's night, in chapter XX of the first part of *Don Quixote*. There are blows sounding in the dark, nobody knows what they are, and Sancho, scared to death, tells a story to pass the time. The shepherd Lope Ruiz has to cross the river Guadiana with his flock, and the only boat he finds is *so small that it could only hold one person and one goat*. The fisherman takes one goat across, comes back, takes another…
+It's night, in chapter XX of the first part of *Don Quixote*. Something is pounding in the dark, nobody knows what, and Sancho, scared to death, tells a story to pass the time. The shepherd Lope Ruiz has to cross the river Guadiana with his flock, and the only boat he finds is *so small that it could only hold one person and one goat*. The fisherman takes one goat across, comes back, takes another…
 
 Sancho warns his master: *let your worship keep count of the goats the fisherman is taking across, for if one escapes the memory there will be an end of the story*. Don Quixote loses patience: *Take it for granted he brought them all across*; one at a time, they won't be done in a year. Sancho asks him how many have gone across so far. Don Quixote doesn't know, and that's where the story ends.
 
@@ -20,9 +20,9 @@ That's what counting is: not losing a single goat. And if the boat only takes on
 
 ## The question
 
-The word counter has appeared in chapters 22, 23, and 25, always with toy texts. Now it's the turn of all of *Don Quixote*, in the original Spanish: more than two million characters.
+The word counter has appeared in chapters 22, 23, and 25, always with toy texts. Now it's time for all of *Don Quixote*, in the original Spanish: more than two million characters.
 
-How many words does it have, how many different ones, and which ones appear the most? And one condition: the answer has to be **the same**, letter for letter, as the one in the C and Rust books, which count the same text with the same rules.
+How many words does it have, how many different ones, and which ones appear the most? And one condition: the answer has to be **the same**, letter for letter, as the answer in the C and Rust books, which count the same text with the same rules.
 
 You don't have to know Spanish to follow the chapter: whenever a word matters, its meaning is next to it.
 
@@ -31,7 +31,7 @@ You don't have to know Spanish to follow the chapter: whenever a word matters, i
 :::{important} The pieces from before, a real book, and the exact count
 The program is the pieces from the previous chapters: the pure functions from chapter 22 count, and `IO` only reads the file and writes the result.
 
-To trust the count there are two tests: that it comes out the same as in C and in Rust, and that QuickCheck (chapter 23) can't find a text in which a goat gets lost. And so that it doesn't take a year, we measure it (chapter 25) and change what's expensive: **how the text is stored**.
+To trust the count there are two tests: that we get the same result as in C and in Rust, and that QuickCheck (chapter 23) can't find a text in which a goat gets lost. And so that it doesn't take a year, we measure it (chapter 25) and change what's expensive: **how the text is stored**.
 :::
 
 ## Building it
@@ -43,12 +43,12 @@ The text is `textos/quijote.txt`, the same file in all the books in the collecti
 The rules are the same in all the books:
 
 - **Letter**: from `a` to `z`, from `A` to `Z`, and letters with an accent, two dots, or a tilde: `á`, `Ñ`, `ü`…
-- **Word**: a run of letters in a row. Everything else cuts it: spaces, punctuation, hyphens, dashes, numbers.
-- **Lowercase**: `Que` and `que` are the same word. Accents are kept: `está` (“is”) and `esta` (“this”) are two.
-- **Order**: from most to fewest times; if two tie, in alphabetical order.
+- **Word**: a run of letters. Anything else ends it: spaces, punctuation, hyphens, dashes, numbers.
+- **Lowercase**: `Que` and `que` are the same word. Accents are kept: `está` (“is”) and `esta` (“this”) are two different words.
+- **Order**: from most frequent to least frequent; if two tie, in alphabetical order.
 - **Output**: `N words, M different` and the first ten, each one with its count in seven columns.
 
-`isAlpha` and `toLower`, from `Data.Char`, know all the letters in Unicode. In this text they give exactly those rules: checked with every one of its 2,110,705 characters. (`isAlpha` is the same as `isLetter`, another function from `Data.Char`.) So `clean` is the one from chapter 22, and the counting, the one from chapter 15:
+`isAlpha` and `toLower`, from `Data.Char`, know all the letters in Unicode. In this text they give exactly those rules: checked with every one of its 2,110,705 characters. (`isAlpha` is the same as `isLetter`, another function from `Data.Char`.) So `clean` is the one from chapter 22, and the counting is the one from chapter 15:
 
 ```haskell
 import Data.Char (isAlpha, toLower)
@@ -68,7 +68,7 @@ main = print (Map.toList (count (words (map clean "¡Ya, ya!"))))
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/26-words-1.json","config":{"etiqueta":"a phrase","idea":"The punctuation turns into spaces and the Y, into a y. Then words splits it, and count notes down each word in the Map. (“¡Ya, ya!” is something like “All right, all right!”)","titulo":"¡Ya, ya!"}}
+{"archivo":"datos/trazas/26-words-1.json","config":{"etiqueta":"a phrase","idea":"The punctuation turns into spaces, and the Y turns into a y. Then words splits the text, and count writes down each word in the Map. (“¡Ya, ya!” is something like “All right, all right!”)","titulo":"¡Ya, ya!"}}
 ```
 
 `[("ya",2)]`: two goats, and none lost.
@@ -105,7 +105,7 @@ top k m = take k (sortOn (\(w, n) -> (Down n, w)) (Map.toList m))
 - `sortOn f`, from `Data.List`, sorts a list by what `f` gives for each item.
 - `Down n`, from `Data.Ord`, reverses the order: the largest number goes first. With the pair `(Down n, w)`, if two words appear the same number of times, the word decides.
 
-`Main.hs` reads the file and writes. `printf`, from `Text.Printf`, writes like the one in C: `%7d` is a number in seven columns.
+`Main.hs` reads the file and prints the result. `printf`, from `Text.Printf`, works like the one in C: `%7d` is a number in seven columns.
 
 ```text
 module Main (main) where
@@ -148,7 +148,7 @@ $ cabal run -v0 count
 
 ### 3 · Reading in UTF-8
 
-`readFile` turns the file's bytes into characters according to the terminal's settings. It's almost always UTF-8, but not always. With `LC_ALL=C`, the most basic terminal in Unix, it only understands ASCII:
+`readFile` turns the file's bytes into characters according to the terminal's settings. The encoding is almost always UTF-8, but not always. With `LC_ALL=C`, the most basic setting in Unix, `readFile` only understands ASCII:
 
 ```text
 $ LC_ALL=C cabal run -v0 count
@@ -171,14 +171,14 @@ With this change, the program gives the same output with `LC_ALL=C` too.
 
 ### 4 · Is the count right?
 
-Coming out the same as in C and in Rust is a strong test, but on a single text. QuickCheck (chapter 23) tries many. The texts are made with letters and punctuation marks from Spanish:
+Getting the same result as in C and in Rust is a strong test, but it's only one text. QuickCheck (chapter 23) tries many. The texts are made with letters and punctuation marks from Spanish:
 
 ```text
 text :: Gen String
 text = listOf (elements "aAáÁñÑ ,.¡!-\n")
 ```
 
-The first property compares the count with the `Map` with the slow count from chapter 25, the one that goes through the words once for each different word. There's no simpler way of counting, and that's why it works as a reference:
+The first property compares the `Map` count with the slow count from chapter 25, the one that goes through the words once for each different word. There's no simpler way of counting, and that's why it works as a reference:
 
 ```text
 slowCount :: [String] -> Map.Map String Int
@@ -202,7 +202,7 @@ prop_total = forAll text (\t -> sum (Map.elems (frequencies (wordsIn t))) == len
 
 And the same with 50 different seeds: both always pass.
 
-`prop_total` is good for something else. `Main.hs` uses `ws` twice, for `length` and for `frequencies`. Until both have finished, the entire list of 383,633 words stays in memory: it's the expensive laziness of chapter 18. If the sum of the counts is the number of words, the program can use the sum:
+`prop_total` is good for something else. `Main.hs` uses `ws` twice, for `length` and for `frequencies`. Until one of the two has finished, the entire list of 383,633 words stays in memory: it's the expensive laziness of chapter 18. If the sum of the counts is the number of words, the program can use the sum:
 
 ```text
   let m = frequencies (wordsIn text)
@@ -213,7 +213,7 @@ The output is the same, and `+RTS -s` (chapter 18) says how much it takes up at 
 
 ### 5 · How long does it take?
 
-Compiled with Cabal, which optimizes with `-O1` (chapter 25), the program takes 0.48 seconds. On the same type of machine, the C program takes 29 thousandths of a second and the Rust one, 27, counting from when the text has already been read.
+Compiled with Cabal, which optimizes with `-O1` (chapter 25), the program takes 0.48 seconds. On the same type of machine, the C program takes 29 thousandths of a second and the Rust one takes 27, not counting the time to read the text.
 
 Where's the difference? A `String` is a list of characters (chapter 6): each letter goes in a car of its own, with its hook to the next one. It's the fisherman's boat, one goat at a time. The package `text`, which comes with GHC, has the type **`Text`**: the entire text in a single block of memory, as in C and in Rust.
 
@@ -236,7 +236,7 @@ The output is the same, with `LC_ALL=C` too. Medians of seven runs on the test m
 | `String`, with the sum of the counts | 0.48 s | 771 MB | 5.1 MB |
 | `Text` | 0.19 s | 251 MB | 3.6 MB |
 
-With `Text`, two and a half times faster. Reading the file hardly counts: one thousandth of a second. But it still takes about six times as long as C and Rust. That isn't the only small boat: C and Rust store the words in hash tables, and `Map` is a tree (chapter 15), which compares each new word with several of the ones it already has. The profiler (chapter 25) splits the time of the version with `Text` almost in half: splitting the text into words, and putting them into the `Map`.
+With `Text`, it's two and a half times faster. Reading the file hardly counts: one thousandth of a second. But it still takes six or seven times as long as C and Rust. The `String` wasn't the only small boat: C and Rust store the words in hash tables, and `Map` is a tree (chapter 15), which compares each new word with several of the ones it already has. The profiler (chapter 25) shows where the time goes in the version with `Text`: about two thirds of it on putting the words into the `Map`, and one third on splitting the text.
 
 ::::{div}
 :class: afondo
@@ -285,7 +285,7 @@ main = do
 - `evaluate (force …)` is the lesson from chapter 25. Without it, the thread would leave the order in the box, not yet done, and `main` would do the counting when printing: just one boat.
 - `Map.unionWith (+)` puts the two `Map`s together and adds the counts of the words that are in both.
 
-In `count.cabal`, the program has `ghc-options: -threaded -with-rtsopts=-N2`: real threads, on two processors. The output is the same, and it takes 0.125 seconds instead of 0.19: one and a half times faster, not twice. The Rust program, with two threads, also falls well short of taking half the time: from 26 to 16 thousandths. Reading the file, putting the counts together, and sorting them are done by a single thread.
+In `count.cabal`, the program has `ghc-options: -threaded -with-rtsopts=-N2`: real threads, on two processors. The output is the same, and it takes 0.125 seconds instead of 0.19: one and a half times faster, not twice. The Rust program, with two threads, doesn't get down to half the time either: it goes from 26 to 16 thousandths. Reading the file, putting the counts together, and sorting them are done by a single thread.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -301,7 +301,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. Python gives the same output
 
 ## Connections
 
-- **Zipf's law.** George Kingsley Zipf, a philologist at Harvard, described it in *The Psycho-Biology of Language* (1935) and came back to it in *Human Behavior and the Principle of Least Effort* (1949): in a text, the second most frequent word appears more or less half as many times as the first, the third a third as many, and so on. A few words appear an enormous number of times, and most of them, almost never. Exercise 8 checks it with *Don Quixote*.
+- **Zipf's law.** George Kingsley Zipf, a philologist at Harvard, described it in *The Psycho-Biology of Language* (1935) and came back to it in *Human Behavior and the Principle of Least Effort* (1949): in a text, the second most frequent word appears more or less half as many times as the first, the third a third as many, and so on. A few words appear an enormous number of times, and most hardly ever appear. Exercise 8 checks it with *Don Quixote*.
 - **Project Gutenberg.** It's a library of books in the public domain, free and made by volunteers. The *Don Quixote* in this chapter is its transcription by Joaquín Cuenca Abela and an anonymous volunteer.
 - **Cervantes, 1605 and 1615.** The two parts of *Don Quixote* came out ten years apart, and the file has both. The story of the goats is in the first.
 
@@ -317,7 +317,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. Python gives the same output
 
 The counter now reads an entire book, gives the same counts as C and Rust, and QuickCheck hasn't found a text in which it loses a goat. But all it does is count: the text goes in as data and comes out as numbers.
 
-The mathematics on the board is something else: expressions that are transformed into other expressions. The `data` from chapter 11 and the trees from chapter 13 let you write `x² · sin x` as a piece of data. Can a program differentiate it, as on the board, and simplify what comes out?
+The math on the board is something else: expressions that are transformed into other expressions. The `data` from chapter 11 and the trees from chapter 13 let you write `x² · sin x` as a piece of data. Can a program differentiate it, as on the board, and simplify the result?
 
 ## Exercises
 
@@ -337,7 +337,7 @@ The mathematics on the board is something else: expressions that are transformed
 :class: afondo
 7. **The exact cut.** If *Don Quixote* is cut exactly in the middle, without moving letters, what counts come out? Which word is split?
 
-8. **Zipf.** If Zipf's law held to the letter, a word's rank times its count would always give the same. Calculate that product from rank 2 to rank 1000. Between which values does it stay? And at rank 1?
+8. **Zipf.** If Zipf's law held to the letter, a word's rank times its count would always give the same number. Calculate that product from rank 2 to rank 1000. Between which values does it stay? What about rank 1?
 ::::
 
 ## Answers
@@ -348,7 +348,7 @@ The mathematics on the board is something else: expressions that are transformed
    print (Map.lookup "quijote" m, Map.lookup "sancho" m)
    ```
 
-2. More: 24,484 different ones instead of 22,943, because `Que` and `que`, `Sancho` and `sancho`, count separately. `que` appears 20,668 times and `Que`, 101: between the two, the 20,769 from before.
+2. More: 24,484 different ones instead of 22,943, because `Que` and `que`, or `Sancho` and `SANCHO`, count separately. `que` appears 20,668 times and `Que` appears 101: between the two, the 20,769 from before.
 
 3. `abades` (“abbots”). `sortOn snd` puts first the ones that appear the fewest times, and among the ones that appear just once, it leaves the order they came in. `Map.toList` gives them in alphabetical order, and the first one that appears once is `abades`. `sortOn` keeps ties in their original order.
 

@@ -13,7 +13,7 @@ Choose an example from the book or write your program, and press **Run and see i
 {}
 ```
 
-When you press it, two things happen at the same time:
+When you press the button, two things happen at the same time:
 
 - Your program travels to the [Haskell Playground](https://play.haskell.org), at play.haskell.org, where it's compiled and run by GHC 9.14.2, the same GHC as in this book. The errors and what the program prints come back from there.
 - Here, in your browser, the book's evaluator rewrites it step by step, as in the chapters, and the viewer draws it with the board and the memory.
@@ -23,11 +23,11 @@ You'll only see it step by step if the evaluator prints **the same as GHC**. If 
 If your program uses `getLine`, a second box appears for what gets typed, one line for each `getLine`. The Playground has no keyboard: before the program is sent, each `getLine` is replaced by another action that gives those lines one by one.
 
 :::{note} How do I know that the evaluator isn't wrong?
-An evaluator made by hand could be wrong without anybody noticing. In the chapters, each trace is checked twice: that it prints the same as GHC, and that it uses the equations in the same order as GHCi's debugger. Besides, GHCi tells it the type of each number.
+An evaluator made by hand could be wrong without anybody noticing. In the chapters, each trace is checked twice: that it prints the same as GHC, and that it uses the equations in the same order as GHCi's debugger. GHCi also tells the evaluator the type of each number.
 
-In the lab there is no GHCi: the first check remains, on every run. The evaluator reads the types from the program itself: from the signatures, such as `area :: Shape -> Double`, and from the fields of each `data`. With that, it knows whether a number is an `Int`, an `Integer` or a `Double`, which type `maxBound` has and which monad a `do` belongs to, be it `IO`, `Maybe` or `Either`.
+There's no GHCi in the lab, so only the first check is left, and it's done on every run. The evaluator reads the types from the program itself: from the signatures, such as `area :: Shape -> Double`, and from the fields of each `data`. With that, it knows whether a number is an `Int`, an `Integer`, or a `Double`, which type `maxBound` has, and which monad a `do` belongs to: `IO`, `Maybe`, or `Either`.
 
-It has been tested with the programs in the chapters: the 118 that compile print the same as GHC, and step by step, one by one, they match their chapter. If your program has no signatures, the evaluator may be missing some type. Write them, as in chapter 3: they help GHC, whoever reads the program and the evaluator too.
+It has been tested with the programs in the chapters: the 118 that compile print the same as GHC, and their steps match the ones in their chapter, one by one. If your program has no signatures, the evaluator may be missing some type. Write them, as in chapter 3: they help GHC, whoever reads the program, and the evaluator too.
 
 It's also checked that the errors that come back from the Playground are drawn the same as in the chapters, and that replacing `getLine` doesn't change what the program prints. All of this is repeated every time the book changes.
 :::
@@ -44,7 +44,7 @@ The Playground has no keyboard. A program with `getLine` stops with *hGetLine: e
 
 ## 3 · On your computer
 
-To work for real, with your own files and with Cabal (chapter 22), install GHC with [GHCup](https://www.haskell.org/ghcup/). On Linux, macOS, FreeBSD and WSL2, in a terminal and without being an administrator:
+To work for real, with your own files and with Cabal (chapter 22), install GHC with [GHCup](https://www.haskell.org/ghcup/). On Linux, macOS, FreeBSD, and WSL2, type this in a terminal. You don't need to be an administrator:
 
 ```text
 curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | sh
@@ -52,7 +52,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | sh
 
 On Windows, the command for PowerShell is on the [GHCup installation page](https://www.haskell.org/ghcup/install/).
 
-GHCup installs the version of GHC it recommends, which doesn't have to be the one in the book. To have the same one:
+GHCup installs the version of GHC it recommends, which may not be the one in this book. To get the same one:
 
 ```text
 ghcup install ghc 9.14.2

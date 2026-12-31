@@ -23,21 +23,21 @@ Can the computer play the part of the toddler with the remote: try hundreds of r
 ## The idea
 
 :::{important} One property, a hundred cases
-A **property** is a function that gives a `Bool` and that should give `True` with **any** data. QuickCheck looks at the type of its arguments, makes random data of that type, and tries it with a hundred.
+A **property** is a function that gives a `Bool` and that should give `True` with **any** data. QuickCheck looks at the type of its arguments, makes random data of that type, and tests the property with a hundred cases.
 
-If they all give `True`, it says `+++ OK, passed 100 tests.` If one gives `False`, it **shrinks** the data that failed, removing and simplifying as long as it keeps failing, and shows you the simplest one it finds: a **counterexample**.
+If they all give `True`, it says `+++ OK, passed 100 tests.` If one gives `False`, it **shrinks** the data that failed, removing and simplifying as long as it keeps failing, and shows you the simplest case it finds: a **counterexample**.
 :::
 
 It's the half of chapter 10 that was missing. There, a single example that fails was enough to know that something is false. QuickCheck is a machine for finding that example.
 
 :::{note} To compile the programs in this chapter
-QuickCheck doesn't come with GHC: it's a Hackage package. The handiest thing is a project like the one in chapter 22, with QuickCheck on the card:
+QuickCheck doesn't come with GHC: it's a Hackage package. The easiest way is a project like the one in chapter 22, with QuickCheck on the card:
 
 ```text
     build-depends:    base ^>=4.22, containers ^>=0.8, QuickCheck ^>=2.19
 ```
 
-and `cabal run`. The first time, Cabal downloads QuickCheck and the two packages it needs, `random` and `splitmix`.
+Then use `cabal run`. The first time, Cabal downloads QuickCheck and the two packages it needs, `random` and `splitmix`.
 
 If you'd rather stick with plain `ghc`, install it with `cabal install --lib QuickCheck containers`. With just `--lib QuickCheck`, GHC can no longer see `containers`, and `import Data.Map` stops compiling: *It is a member of the hidden package ‘containers-0.8.1’*.
 :::
@@ -66,7 +66,7 @@ main = print (prop_twice [1, 2])
 {"archivo":"datos/trazas/23-quickcheck-1.json","config":{"etiqueta":"a property","idea":"A property is a function like any other. Watch rev turn the train around, turn it around again, and == compare the result with the one it started from.","titulo":"Turning around twice"}}
 ```
 
-`True`. Nothing new: `prop_twice` is a function, and with `[1, 2]` it gives `True`. Its name starts with `prop_` by custom, so that you can see it's a property.
+`True`. Nothing new: `prop_twice` is a function, and with `[1, 2]` it gives `True`. Its name starts with `prop_` by convention, so that you can see it's a property.
 
 What's new is who chooses the data. Instead of `[1, 2]`, let QuickCheck choose:
 
@@ -88,14 +88,14 @@ main = quickCheck prop_twice
 +++ OK, passed 100 tests.
 ```
 
-`quickCheck` has read `[Int]` in the signature of `prop_twice` and has made a hundred lists of integers: the empty one, short ones, longer ones, with negatives. With all of them it gave `True`.
+`quickCheck` read `[Int]` in the signature of `prop_twice` and made a hundred lists of integers: the empty one, short ones, longer ones, with negatives. With all of them it gave `True`.
 
-That isn't a proof. In chapter 10 we said it's true for any finite list, and it is. But QuickCheck's hundred lists are only a hundred. The fact that they pass says that it hasn't found a failure, not that there isn't one.
+That isn't a proof. In chapter 10 we said it's true for any finite list, and it is. But QuickCheck's hundred lists are only a hundred. If they pass, it means that QuickCheck hasn't found a failure, not that there isn't one.
 
 ### 2 · A counterexample, shrunk
 
 :::{tip} Predict
-In chapter 10, somebody thought that turning around two trains hooked together is the same as turning each one around and hooking them together. What will QuickCheck say?
+In chapter 10, somebody thought that reversing two trains hooked together is the same as reversing each one and hooking them together. What will QuickCheck say?
 :::
 
 ```text
@@ -114,7 +114,7 @@ main = quickCheck prop_reverse
 
 You read it like this: it failed on the third test (*after 3 tests*), it shrank the data four times (*4 shrinks*), and the counterexample is `xs = [0]` and `ys = [1]`, one per line.
 
-It's the toddler with the remote. The pair of lists that failed first was longer. QuickCheck tried removing cars and changing their numbers for simpler ones, and it kept the smallest case that still failed: one car in each train. In chapter 10, we looked for the counterexample ourselves, `[1, 2]` and `[3]`. Here it found one by itself:
+It's the toddler with the remote. The pair of lists that failed first was longer. QuickCheck tried removing cars and replacing their numbers with simpler ones, and it kept the smallest case that still failed: one car in each train. In chapter 10, we looked for the counterexample ourselves, `[1, 2]` and `[3]`. Here it found one by itself:
 
 ```haskell
 rev :: [Int] -> [Int]
@@ -144,7 +144,7 @@ prop_reverseGood xs ys = rev (xs ++ ys) == rev ys ++ rev xs
 
 ### 3 · What it doesn't see
 
-Now, Euler. His formula n² + n + 41 gives primes for n = 0, 1, 2… up to 39. The property has a condition: `n` can't be negative.
+Now for Euler. His formula n² + n + 41 gives primes for n = 0, 1, 2… up to 39. The property has a condition: `n` can't be negative.
 
 ```text
 isPrime :: Int -> Bool
@@ -157,7 +157,7 @@ main :: IO ()
 main = quickCheck prop_euler
 ```
 
-You read `==>` as “if…, then…”. When QuickCheck makes a negative `n`, the condition isn't satisfied and that case **is discarded**: it neither passes nor fails, it doesn't count. That's why the property no longer gives a `Bool`, but a `Property`, QuickCheck's type for properties with conditions.
+You read `==>` as “if…, then…”. When QuickCheck makes a negative `n`, the condition isn't satisfied and that case **is discarded**: it neither passes nor fails. It just doesn't count. That's why the property no longer gives a `Bool`, but a `Property`, QuickCheck's type for properties with conditions.
 
 ```text
 *** Failed! Falsified (after 53 tests):
@@ -206,14 +206,14 @@ main :: IO ()
 main = quickCheck prop_fmapId
 ```
 
-QuickCheck knows how to make integers and lists, but not pairs of this kind: `Pair` is ours. The instance of **`Arbitrary`** teaches it: a random pair is two random pieces of data, put together with `<$>` and `<*>`, the ones from chapter 20. QuickCheck's generators are an `Applicative` too. And you need `deriving Show` so that it can print the counterexample.
+QuickCheck knows how to make integers and lists, but not pairs of this kind: `Pair` is ours. The instance of **`Arbitrary`** teaches it how: a random pair is two random pieces of data, put together with `<$>` and `<*>`, the ones from chapter 20. QuickCheck's generators are an `Applicative` too. And you need `deriving Show` so that it can print the counterexample.
 
 ```text
 *** Failed! Falsified (after 2 tests):
 Pair (-1) 1
 ```
 
-This time it hasn't shrunk anything: with a type of our own, QuickCheck doesn't know how to simplify it unless we tell it (section 6). Even so, you can see the failure:
+This time it didn't shrink anything: with a type of our own, QuickCheck doesn't know how to simplify it unless we tell it (section 6). Even so, you can see the failure:
 
 ```haskell
 data Pair a = Pair a a deriving (Show, Eq)
@@ -234,7 +234,7 @@ main = print (fmap id (Pair 0 1), prop_fmapId (Pair 0 1))
 
 `(Pair 1 0,False)`. `fmap id` turns the pair around, and the first law says that it shouldn't do anything.
 
-The fractions from chapter 14, with their `==` of cross products, and the transitive law: if a = b and b = c, then a = c.
+Now take the fractions from chapter 14, whose `==` compares cross products, and test the transitive law: if a = b and b = c, then a = c.
 
 ```text
 data Fraction = Fraction Int Int deriving Show
@@ -259,7 +259,7 @@ Fraction 0 0
 Fraction (-1) 1
 ```
 
-1/1 = 0/0 and 0/0 = −1/1, but 1/1 isn't −1/1. The culprit, as in chapter 14, is the `Fraction 0 0` in the middle: with denominator 0, all the cross products give 0. With fifty seeds, QuickCheck brings it down 43 times, and in all of them the fraction in the middle has denominator 0. The other 7 times it gives up, for a reason you'll see in exercise 8.
+1/1 = 0/0 and 0/0 = −1/1, but 1/1 isn't −1/1. The culprit, as in chapter 14, is the `Fraction 0 0` in the middle: with a 0 on the top and on the bottom, all its cross products give 0. With fifty seeds, QuickCheck brings it down 43 times, and in all of them the fraction in the middle is `Fraction 0 0`. The other 7 times it gives up, for a reason you'll see in exercise 8.
 
 ### 5 · What was missing in chapter 22
 
@@ -298,7 +298,7 @@ main = quickCheck prop_same
 "\15034"
 ```
 
-A text with a single character, number 15034: that's how `show` prints characters that aren't ASCII. It's a Chinese character. `isAlpha` says that it's a letter, and `clean` leaves it; `clean2` changes it to a space. QuickCheck chooses one in every four characters from all of Unicode, and that's why it finds what you wouldn't have typed. In English, the failure is much closer to home:
+A string with a single character, number 15034: that's how `show` prints characters that aren't ASCII. It's a Chinese character. `isAlpha` says that it's a letter, and `clean` leaves it alone; `clean2` changes it to a space. QuickCheck chooses one in every four characters from all of Unicode, and that's why it finds what you wouldn't have typed. In English, the failure is much closer to home:
 
 ```haskell
 import Data.Char (isAlpha, toLower)
@@ -328,7 +328,7 @@ main = print (wordsIn "café", wordsIn2 "café")
 {"archivo":"datos/trazas/23-quickcheck-4.json","config":{"etiqueta":"the é","idea":"The two cleaners with the same word. Notice what each one does with the é.","titulo":"“café”, with both cleaners","entera":true}}
 ```
 
-`(["caf\233"],["caf"])`. The `\233` is the é, printed by `show` with its number, like the 15034 from before. The old one leaves the é; the new one changes it to a space, and `caf` is what's left.
+`(["caf\233"],["caf"])`. The `\233` is the é, printed by `show` with its number, like the 15034 from before. The old one keeps the é; the new one changes it to a space, and `caf` is what's left.
 
 The property doesn't say which of the two is right. It says that they **don't do the same thing**, and gives you the case so that you can see it. Here, the right one is the old one: `clean2` stays in the drawer, and `prop_same` stays in the project, for the next change.
 
@@ -336,7 +336,7 @@ The property doesn't say which of the two is right. It says that they **don't do
 :class: afondo
 ### 6 · Inside QuickCheck
 
-**What it makes.** `collect` notes down each case on a list, and at the end QuickCheck says how many there were of each kind. With the length of the lists:
+**What it makes.** `collect` writes down each case on a list, and at the end QuickCheck says how many there were of each kind. With the length of the lists:
 
 ```text
 main :: IO ()
@@ -352,7 +352,7 @@ main = quickCheck (\xs -> collect (length xs) (prop_twice xs))
 …
 ```
 
-Lists of all sizes, from the empty one to several dozen cars. QuickCheck raises a **size** from one test to the next, from 0 to 99: that's what limits the `Int`s in section 3 and the length of these lists.
+Lists of all sizes, from the empty one to several dozen cars. QuickCheck increases a **size** from one test to the next, from 0 to 99: that's what limits the `Int`s in section 3 and the length of these lists.
 
 **Custom generators.** A generator is a piece of data of type `Gen a`, and `Gen` is a monad: you can write it with `do`, as in chapter 21. These fractions have their numerator and denominator between 0 and 2:
 
@@ -377,7 +377,7 @@ Fraction 0 0
 Fraction 0 1
 ```
 
-**Teaching it to shrink.** `shrink` gives, for a piece of data, a list of simpler data to try. For a pair: the pairs you get by shrinking its two numbers, with the `shrink` QuickCheck already has for tuples of two:
+**Teaching it to shrink.** `shrink` gives, for a piece of data, a list of simpler data to try. For a pair, that means the pairs you get by shrinking its two numbers, with the `shrink` QuickCheck already has for tuples of two:
 
 ```text
 instance Arbitrary a => Arbitrary (Pair a) where
@@ -390,7 +390,7 @@ instance Arbitrary a => Arbitrary (Pair a) where
 Pair 0 1
 ```
 
-Now it does: the simplest pair that you can turn around and notice the difference. Sometimes you get `Pair 1 0`, which is just as simple.
+Now it does shrink it, down to the simplest pair where turning it around makes a difference. Sometimes you get `Pair 1 0`, which is just as simple.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -398,7 +398,7 @@ Now it does: the simplest pair that you can turn around and notice the differenc
 | | Haskell | Python | Lean 4 |
 |---|---|---|---|
 | The property | `prop_reverse xs ys = …`, a function that gives a `Bool` | `def prop_reverse(xs, ys): return …`, the same | A statement: `rev (xs ++ ys) = rev xs ++ rev ys` |
-| Testing it with random data | `quickCheck prop_reverse` | By hand: a loop with `random` | It doesn't come with Lean: the Plausible package brings it |
+| Testing it with random data | `quickCheck prop_reverse` | By hand: a loop with `random` | It doesn't come with Lean: it's in the Plausible package |
 | Shrinking the counterexample | QuickCheck does it by itself | The loop gives the first one that fails, without shrinking | — |
 | Checking the counterexample | `prop_reverse [0] [1]` gives `False` | `prop_reverse([0], [1])` gives `False` | `#eval` of the two sides gives `false` |
 | Proving the right one | By hand, with equalities (chapter 10) | You can't | `induction` and `simp`; with the false one, a goal is left unsolved |
@@ -422,7 +422,7 @@ Checked with GHC 9.14.2 and QuickCheck 2.19, Python 3.13 (just the standard libr
 
 ## What is still missing
 
-Everything QuickCheck has tested in this chapter is pure functions: with the same data they always give the same thing, and that's why a counterexample can be repeated and shrunk. But a large program does several things at once. If two parts take money out of the same piggy bank from chapter 22 at the same time, the result may depend on which one gets there first.
+All QuickCheck has tested in this chapter is pure functions. With the same data, they always give the same result, and that's why a counterexample can be repeated and shrunk. But a large program does several things at once. If two parts take money out of the same piggy bank from chapter 22 at the same time, the result may depend on which one gets there first.
 
 How do you do several things at once without them getting in each other's way?
 
@@ -489,7 +489,7 @@ How do you do several things at once without them getting in each other's way?
 
 5. It passes all hundred, and it's false: `3037000500 * 3037000500` gives `-9223372036709301616`. With `Int`, the multiplication goes past what fits and wraps around to the negatives. QuickCheck doesn't see it because its `Int`s don't go above 99.
 
-6. It breaks that one too. With `Pair 0 1`, the left side gives `Pair 3 1` and the right side, `Pair 1 3`: each `fmap` turns it around, and the right side does it twice. It fails with any pair of different numbers.
+6. It breaks that one too. With `Pair 0 1`, the left side gives `Pair 3 1` and the right side gives `Pair 1 3`: each `fmap` turns it around, and the right side does it twice. It fails with any pair of different numbers.
 
 ::::{div}
 :class: afondo
@@ -499,7 +499,7 @@ How do you do several things at once without them getting in each other's way?
    shrink (Pair x y) = [Pair a y | a <- shrink x] ++ [Pair x b | b <- shrink y]
    ```
 
-   It shrinks one number at a time, and with fifty seeds it again always ends up at `Pair 0 1` or at `Pair 1 0`.
+   It shrinks one number at a time, and with fifty seeds it still always ends up at `Pair 0 1` or `Pair 1 0`.
 
 8. `*** Gave up! Passed only 1 test; 1000 discarded tests.` With random numbers you almost never get three equal fractions, so `==>` discards almost every case. When it gets to a thousand discarded, QuickCheck gives up. It isn't an `OK`: with just one real case, it hasn't tested anything. For this law you'd need a generator that makes equal fractions on purpose.
 ::::

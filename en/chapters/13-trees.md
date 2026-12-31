@@ -12,13 +12,13 @@ subtitle: The signs on the highway
 
 You set out on a trip along a highway that keeps splitting in two. At each fork there's a sign: some cities to the left, others to the right. You choose one side and forget about the other for good.
 
-You don't go through every city in the country to get to yours: you go through a few interchanges. And when a new exit opens, the whole network isn't rebuilt. The new stretch gets built, and the signs change on the road that leads to it. Everything else stays the same.
+You don't go through every city in the country to get to yours: you go through a few interchanges. And when a new exit opens, nobody rebuilds the whole network. The new stretch gets built, and the signs change on the road that leads to it. Everything else stays the same.
 
 ## The question
 
-The previous chapter ended with a problem. `lookup` looks through your contacts name by name: with a thousand names, looking for somebody who isn't there costs a thousand questions. You open a phone book in the middle, but the train of cars can only be walked from the engine.
+The previous chapter ended with a problem. `lookup` looks through your contacts name by name: with a thousand names, looking for somebody who isn't there costs a thousand questions. You open a phone book in the middle, but you can only go through the train from the engine, car by car.
 
-What shape do the data need to have for each question to throw away half of them?
+What shape does the data need to have for each question to throw away half of it?
 
 ## The idea
 
@@ -32,7 +32,7 @@ data Tree a = Empty | Node (Tree a) a (Tree a)
 A `Tree` is **either** `Empty` **or** a `Node` with a tree on the left, a piece of data in the middle, and another tree on the right. It's the `List` from chapter 11, but each car has **two** tails instead of one.
 :::
 
-If, on top of that, at every node the smaller ones go to the left and the larger ones to the right, the tree is a **search tree**. Each node is a sign.
+If, on top of that, the smaller values go to the left of every node and the larger ones go to the right, the tree is a **search tree**. Each node is a sign.
 
 ## Building it
 
@@ -97,7 +97,7 @@ The call tree **is** the data tree. In chapter 5, `fib` also opened two calls, a
 
 ### 3 · In order
 
-If you write the left branch first, then the data, and then the right branch, what comes out?
+If you write the left branch first, then the data, and then the right branch, what do you get?
 
 ```haskell
 data Tree a = Empty | Node (Tree a) a (Tree a)
@@ -114,7 +114,7 @@ main = print (inOrder (Node (Node Empty 10 Empty) 20 (Node Empty 30 Empty)))
 {"archivo":"datos/trazas/13-trees-3.json","config":{"etiqueta":"in order","idea":"First everything on the left, which is smaller; then the 20; then what's on the right.","titulo":"From tree to list"}}
 ```
 
-`[10,20,30]`: **sorted**. In a search tree, everything on the left is smaller and everything on the right is larger. Read it in that order and out comes the sorted list, without anything having been sorted.
+`[10,20,30]`: **sorted**. In a search tree, everything on the left is smaller and everything on the right is larger. Read it in that order and you get the sorted list, without having sorted anything.
 
 ### 4 · Searching by throwing away half
 
@@ -149,7 +149,7 @@ main = print (isIn 50 members)
 
 40, 60, and 50: three nodes out of seven. The other four aren't even touched. With a list of seven numbers, 50 would have been in the fifth car.
 
-The difference grows fast. A tree with all its levels full doubles its nodes on each level: 1, 3, 7, 15… With 20 levels there's room for more than a million numbers, and any search asks, at most, **20 questions**. In a list of a million, looking for one that isn't there takes a million.
+The difference grows fast. In a tree with all its levels full, each new level doubles the nodes and adds one more: 1, 3, 7, 15… With 20 levels there's room for more than a million numbers, and any search asks, at most, **20 questions**. In a list of a million, looking for one that isn't there takes a million.
 
 ### 5 · Inserting without touching anything
 
@@ -182,7 +182,7 @@ main = do
 {"archivo":"datos/trazas/13-trees-5.json","evaluador":{"comparte":true},"config":{"etiqueta":"inserting","idea":"Look at the memory: new doesn't copy the branch with the 10, it shares it with old. Only the nodes on the way are made.","titulo":"Putting in the 25"}}
 ```
 
-Read the equation in the middle: `Node (insert x l) y r`. It makes a new node, with the same `y` and **the same** `r`, without copying it. Only the nodes on the way to the 25 are remade, the 20 and the 30. The branch with the 10 is shared by both trees, like the cars of `12 : receipt` in chapter 6.
+Read the line of the first guard: `Node (insert x l) y r`. It makes a new node, with the same `y` and **the same** `r`, without copying it. Only the nodes on the way to the 25 are remade, the 20 and the 30. The branch with the 10 is shared by both trees, like the cars of `12 : receipt` in chapter 6.
 
 That's why `old` is still intact, and you can go on using it. It's the highway: the new exit only changes the signs on the way to it.
 
@@ -223,7 +223,7 @@ What counts is the **height**, the number of nodes on the longest path down from
 :class: afondo
 ### 7 · Balancing
 
-If the data already comes sorted in a list, you can build the good tree on purpose: the root is the one in the middle; on the left goes the tree of the first half; on the right, the tree of the second.
+If the data already comes sorted in a list, you can build the good tree on purpose: the root is the item in the middle, the tree of the first half goes on the left, and the tree of the second half goes on the right.
 
 ```text
 balanced :: [a] -> Tree a
@@ -233,7 +233,7 @@ balanced xs = Node (balanced (take m xs)) (xs !! m) (balanced (drop (m + 1) xs))
     m = length xs `div` 2
 ```
 
-With `[1 .. 1000000]` you get a tree of height 20, measured with GHC. Put in one by one with `insert`, in order, they come out lopsided: with ten thousand numbers, the height is ten thousand. With a million you can't even measure it in a reasonable time, because each `insert` goes through the whole tree.
+With `[1 .. 1000000]` you get a tree of height 20, measured with GHC. If you put the numbers in one by one with `insert`, in order, the tree ends up lopsided: with ten thousand numbers, the height is ten thousand. With a million you can't even measure it in a reasonable time, because each `insert` goes through the whole tree.
 
 But data almost never arrives all together: it arrives one item at a time, while the program is already searching. For that, there are trees that **rebalance themselves** when you insert: when one branch grows too much, they rotate a few nodes on the path to straighten it out. They're the ones Haskell's library uses in `Map` and `Set`, in chapter 15.
 ::::
@@ -254,7 +254,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python you can write the 
 
 - **History.** The binary search tree doesn't have a single inventor: around 1960, several people found it independently, among them P. F. Windley, Andrew D. Booth, Andrew Colin, and Thomas N. Hibbard. The problem of the lopsided tree was solved very soon: in 1962, Georgy Adelson-Velsky and Evgenii Landis published the first trees that rebalance themselves, **AVL trees**.
 - **Sharing.** The fact that the old tree is still alive after an insertion is called **persistence**. Chris Okasaki devoted a whole book to it, [*Purely Functional Data Structures*](https://www.cambridge.org/core/product/identifier/9780511530104/type/book) (Cambridge University Press, 1998), with the code in Standard ML and in Haskell. Its second chapter is exactly this: copying the path and sharing the rest, in lists and in search trees.
-- **Mathematics.** A tree with *n* full levels has 2ⁿ − 1 nodes, so about log₂ *N* levels are enough for *N* items. Since 2¹⁰ = 1024, a thousand items fit in 10 levels, and a million in 20. It's the same number as the rounds in a knockout tournament: with 64 teams, six rounds.
+- **Mathematics.** A tree with *n* full levels has 2ⁿ − 1 nodes, so about log₂ *N* levels are enough for *N* items. Since 2¹⁰ = 1024, a thousand items fit in 10 levels, and a million in 20. It's the same as the number of rounds in a single-elimination tournament: with 64 teams, there are six.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
@@ -283,13 +283,13 @@ That `Ord` belongs to the same family as the `Show` and the `Eq` in `deriving`, 
 
 2. **The height.** Write `height :: Tree a -> Int`. With `members` it gives 3; with `lopsided`, 4. `max` will come in handy.
 
-3. **The smallest.** In a search tree, where's the smallest one? Write `smallest :: Tree Int -> Maybe Int`. With `members` it gives `Just 10`, and with `Empty`, `Nothing`.
+3. **The smallest.** In a search tree, where's the smallest number? Write `smallest :: Tree Int -> Maybe Int`. With `members` it gives `Just 10`, and with `Empty`, `Nothing`.
 
 4. **The mirror.** Write `mirror :: Tree a -> Tree a`, which swaps each left branch with the right one. What does `inOrder (mirror members)` give?
 
 5. **Sorting with a tree.** Write `fromList :: [Int] -> Tree Int` with `foldr` and `insert`. What does `inOrder (fromList [30, 10, 50, 20, 10])` do? What about the repeated ones?
 
-6. **Counting questions.** In `members`, how many nodes does `isIn` look at to find 70? And 35, which isn't there? And to find 1000 in `fromList [1 .. 1000]`?
+6. **Counting questions.** In `members`, how many nodes does `isIn` look at to find 70? What about 35, which isn't there? And what about 1000 in `fromList [1 .. 1000]`?
 
 ::::{div}
 :class: afondo
@@ -344,7 +344,7 @@ That `Ord` belongs to the same family as the `Show` and the `Eq` in `deriving`, 
 
    `inOrder (fromList [30, 10, 50, 20, 10])` gives `[10,20,30,50]`: it **sorts**, and removes the repeated ones, because `insert` doesn't put in a number that's already there (the third guard). It's a real sorting algorithm, tree sort.
 
-6. 70: 40, 60, and 70, three nodes. 35: 40, 20, 30, and it reaches an `Empty` to the right of the 30, three nodes. In `fromList [1 .. 1000]`, `foldr` puts in 1000 first, then 999… and each one hangs to the left of the one before: the tree is lopsided, and 1000 is at the root, so **one** question is enough. Looking for 1 would cost a thousand.
+6. For 70, it looks at three nodes: 40, 60, and 70. For 35, it looks at three too: 40, 20, and 30, where it reaches an `Empty` on the right. In `fromList [1 .. 1000]`, `foldr` puts in 1000 first, then 999… and each one hangs to the left of the one before: the tree is lopsided, and 1000 is at the root, so **one** question is enough. Looking for 1 would cost a thousand.
 
 ::::{div}
 :class: afondo
@@ -359,7 +359,7 @@ That `Ord` belongs to the same family as the `Show` and the `Eq` in `deriving`, 
      | otherwise = Just tel
    ```
 
-   Texts are compared as in the dictionary: `"Ana" < "Luis"` is `True`.
+   Strings are compared the way a dictionary orders words: `"Ana" < "Luis"` is `True`.
 
 8. The same shape, with the function applied at each node:
 

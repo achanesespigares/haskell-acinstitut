@@ -20,11 +20,11 @@ Notice the two words that organize the call. **Either** pickup **or** delivery: 
 
 At the end of the previous chapter we were left with a piece of data that didn't fit in any type: a shape can be a circle, with its radius, or a rectangle, with its base and its height. A `Double` isn't enough, and a tuple doesn't say which shape it is.
 
-How do you invent a new type, one that says “either this, or that”, and which data each thing carries?
+How do you invent a new type, one that says “either this, or that”, and what data each one carries?
 
 ## The idea
 
-With `data`. A `data` declaration lists **all the forms** that a value of the new type can take, separated by a vertical bar, `|`, which is read “or”. And each form has a name, capitalized, followed by **the data it carries**, which go together: “and”.
+With `data`. A `data` declaration lists **all the forms** that a value of the new type can take, separated by a vertical bar, `|`, which is read “or”. And each form has a name, capitalized, followed by **the data it carries**, which goes together: “and”.
 
 ```text
 data Shape = Circle Double | Rectangle Double Double
@@ -41,7 +41,7 @@ A `Shape` is **either** a `Circle` with one `Double`, **or** a `Rectangle` with 
 With the `data` declaration, you can already write shapes: `Circle 1`, `Rectangle 10 20`. A constructor is used like a function: it receives the data for its form and returns a `Shape`.
 
 :::{tip} Predict
-What type is `Rectangle`, without its two numbers? And `Rectangle 10`?
+What type is `Rectangle`, without its two numbers? What about `Rectangle 10`?
 :::
 
 ```haskell
@@ -68,7 +68,7 @@ type Bool :: *
 data Bool = False | True
 ```
 
-`Bool` is nothing special in the language: it's a `data` from the library, with two constructors that carry no data. In Haskell, capital letters mark constructors and types. Lowercase ones, functions and names.
+`Bool` is nothing special in the language: it's a `data` from the library, with two constructors that carry no data. In Haskell, capital letters mark constructors and types. Lowercase letters mark functions and names.
 
 ### 2 · Opening a shape with patterns
 
@@ -111,10 +111,10 @@ main = print (map area [Circle 1, Rectangle 2 3])
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/11-data-3.json","config":{"etiqueta":"in a list","idea":"Each car uses the equation for its form: the circle, the first one; the rectangle, the second.","titulo":"The areas of two shapes","entera":true}}
+{"archivo":"datos/trazas/11-data-3.json","config":{"etiqueta":"in a list","idea":"Each car uses the equation for its form: the circle uses the first one, and the rectangle uses the second.","titulo":"The areas of two shapes","entera":true}}
 ```
 
-A list can't mix numbers and texts, as you saw in chapter 6. But a circle and a rectangle **are of the same type**. That's the advantage of inventing a type: what has to go together gets grouped, and the rest stays out.
+A list can't mix numbers and strings, as you saw in chapter 6. But a circle and a rectangle **are of the same type**. That's the advantage of inventing a type: what has to go together gets grouped, and the rest stays out.
 
 `pi` is a name from the library, like any other: its value is 3.141592653589793.
 
@@ -127,7 +127,7 @@ error: [GHC-39999]
     • No instance for ‘Show Shape’ arising from a use of ‘print’
 ```
 
-A new type can't do anything you don't tell it how to do. But printing it, or comparing two values, is so normal that Haskell can do it by itself, if you ask for it with `deriving`:
+A new type can't do anything you don't tell it how to do. But printing it, or comparing two values, is so common that Haskell can do it by itself, if you ask for it with `deriving`:
 
 ```haskell
 data Point = Point Double Double
@@ -184,7 +184,7 @@ main = putStrLn (name (next Red))
 {"archivo":"datos/trazas/11-data-5.json","config":{"etiqueta":"case","idea":"case tries the forms from top to bottom, like the equations of name.","titulo":"After red"}}
 ```
 
-It prints `green`. `next` and `name` do the same thing in two ways: with `case`, inside a single equation; and with one equation per form. Choose the one that reads better.
+It prints `green`. `next` and `name` look at the form in two different ways: `next` uses `case`, inside a single equation, and `name` has one equation per form. Choose whichever reads better.
 
 ### 6 · Sums and products
 
@@ -199,7 +199,7 @@ Why does this chapter have that title? Count how many different values there are
 
 A form with several pieces of data **multiplies**: for each value of the first one, all the values of the second. That's why it's called a **product**, like the Cartesian product. And the bar `|` **adds**: the values of one form, plus those of the other. That's why it's called a **sum**. Types made with `data` are called **algebraic data types**: they're built by adding and multiplying.
 
-And here another promise is kept, the one from the Rust book. There an `enum` was a sum and a `struct` a product, and they were two different things. In Haskell it's just one: `data`, which can be both at once.
+And here another promise is kept, the one from the Rust book. There an `enum` was a sum and a `struct` was a product, and they were two different things. In Haskell it's just one: `data`, which can be both at once.
 
 Sums have another advantage. If tomorrow you add `Triangle Double Double` to `Shape`, and compile with `-Wall`, GHC warns you about **every** function that's been left without the new case:
 
@@ -253,9 +253,9 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, `Shape = Circle |
 
 ## Connections
 
-- **History.** Algebraic data types and functions defined by patterns come from Hope, a language that Rod Burstall, David MacQueen and Don Sannella presented in 1980 at the University of Edinburgh, in the paper [*HOPE: an experimental applicative language*](https://doi.org/10.1145/800087.802799). There they argued that people should be able to invent their own types instead of dressing data up as numbers. From Hope they passed to ML, to Miranda and to Haskell.
-- **Mathematics.** A product of types is the Cartesian product of sets, and a sum is the disjoint union: |A × B| = |A| · |B| and |A ⊔ B| = |A| + |B|. With chapter 9, which gave you the power for functions, you now have all three operations of the “algebra of types”.
-- **Forms.** “Check only one box”, and under some of the boxes, “if you've checked this one, fill in these fields”. A form like that is a `data`: the boxes that exclude each other are the sum, and the fields of each option, the product. Forms that don't get this right end up with fields that nobody knows whether to fill in.
+- **History.** Algebraic data types and functions defined by patterns come from Hope, a language that Rod Burstall, David MacQueen and Don Sannella created at the University of Edinburgh and presented in 1980, in the paper [*HOPE: an experimental applicative language*](https://doi.org/10.1145/800087.802799). There they argued that people should be able to invent their own types instead of dressing data up as numbers. From Hope they made their way into ML, Miranda and Haskell.
+- **Mathematics.** A product of types is the Cartesian product of sets, and a sum is the disjoint union: |A × B| = |A| · |B| and |A ⊔ B| = |A| + |B|. In chapter 9 you saw that functions are powers, so now you have all three operations of the “algebra of types”.
+- **Forms.** “Check only one box”, and under some of the boxes, “if you've checked this one, fill in these fields”. A form like that is a `data`: the boxes that exclude each other are the sum, and the fields for each option are the product. Forms that don't get this right end up with fields that nobody knows whether to fill in.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
@@ -277,11 +277,11 @@ phone n ((name, tel) : rest)
   | otherwise = phone n rest
 ```
 
-What do you put in `???` when the name isn't there? An empty text, `""`, looks like one more phone number. An `error` stops the program. What you need is a type that says: **either there's a phone number, or there's nothing**. You can write it with `data`. How, so that it works with phone numbers, with numbers and with whatever else?
+What do you put in `???` when the name isn't there? An empty string, `""`, looks like just another phone number. An `error` stops the program. What you need is a type that says: **either there's a phone number, or there's nothing**. You can write it with `data`. But how do you do it so that it works with phone numbers, with numbers and with anything else?
 
 ## Exercises
 
-1. **Counting values.** How many values does `(Bool, Bool)` have? And `(TrafficLight, TrafficLight)`? And `data Coin = Heads | Tails | Edge`? Write them all down in the first case.
+1. **Counting values.** How many values does `(Bool, Bool)` have? What about `(TrafficLight, TrafficLight)`? And `data Coin = Heads | Tails | Edge`? Write them all down in the first case.
 
 2. **The perimeter.** Write `perimeter :: Shape -> Double`. With `Rectangle 2 3` it has to give 10.
 
@@ -312,7 +312,7 @@ What do you put in `???` when the name isn't there? An empty text, `""`, looks l
    perimeter (Rectangle b h) = 2 * (b + h)
    ```
 
-3. If it isn't a circle, it's anything else, and it doesn't matter what it carries inside:
+3. If it isn't a circle, it's something else, and it doesn't matter what it carries inside:
 
    ```text
    isCircle :: Shape -> Bool

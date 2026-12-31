@@ -14,7 +14,7 @@ Banks have machines that sort coins. Inside, they're very simple: the coins roll
 
 Nobody tells the machine which coin is coming. It doesn't ask either. The slots, in the right order, decide on their own.
 
-Notice two details. The order matters: if the widest slot came first, they would all drop into it. And at the end of the ramp there has to be a bucket, in case one comes along that doesn't fit in any of them.
+Notice two details. The order matters: if the widest slot came first, all the coins would drop into it. And at the end of the ramp there has to be a bucket, in case a coin comes along that doesn't fit in any of the slots.
 
 ## The question
 
@@ -22,7 +22,7 @@ The absolute value of `x` is `x` if it's positive, and `-x` if it's negative: **
 
 ## The idea
 
-With several equations, set up like the slots in the machine. Haskell tries them **from top to bottom** and keeps the first one that holds.
+With several equations, set up like the slots in the machine. Haskell tries them **from top to bottom** and uses the first one that holds.
 
 There are two kinds of slots:
 
@@ -43,10 +43,10 @@ $$
 |x| = \begin{cases} x & \text{if } x \ge 0 \\ -x & \text{otherwise} \end{cases}
 $$
 
-In Haskell it's written almost the same way. Instead of the brace, a vertical bar on each line, `|`, which you read as “if”. First comes the question, and then, the value:
+In Haskell it's written almost the same way. Instead of the brace, there's a vertical bar, `|`, on each line, and you read it as “if”. First comes the question, and then the value:
 
 :::{tip} Predict
-How many questions will be asked to calculate `absoluteValue (-5)`? And for `absoluteValue 3`?
+How many questions will be asked to calculate `absoluteValue (-5)`? What about `absoluteValue 3`?
 :::
 
 ```haskell
@@ -104,12 +104,12 @@ grade n
 Now the second line is only seen by the grades that didn't drop into the first one. That's why it's enough to write `n >= 5`, and there's no need to add “and less than 9”.
 
 :::{note} Didn't you say that the order doesn't matter?
-In chapter 1 we saw that definitions can be written in any order. And that's still the case: `grade` can go before or after `main`. What does have an order are the options **inside** a single function, because each of them carries a hidden “if none of the previous ones holds”.
+In chapter 1 we saw that definitions can be written in any order. And that's still the case: `grade` can go before or after `main`. The options that do have an order are the ones **inside** a single function, because each of them carries a hidden “if none of the previous ones holds”.
 :::
 
 ### 3 · If there's no bucket at the end
 
-What if a coin doesn't drop into any slot?
+What if a coin doesn't drop into any slot? (The degrees in this program are Celsius: 10 is chilly, and 25 is warm.)
 
 ```haskell
 weather :: Int -> String
@@ -127,7 +127,7 @@ main = do
 {"archivo":"datos/trazas/04-deciding-3.json","evaluador":{"decide":true},"config":{"etiqueta":"a case is missing","idea":"Two slots and no bucket. With 30 degrees nothing goes wrong.","titulo":"Neither cold nor hot"}}
 ```
 
-The program compiles, works with 30 and stops with 18. It's a dangerous mistake, because it can take months to show up: until the first 18-degree day comes along.
+The program compiles, works with 30 and stops with 18. It's a dangerous bug, because it can take months to show up: everything works until the first 18-degree day comes along.
 
 GHC knows, but if you don't ask, it keeps quiet. To make it tell you, compile with `-Wall`, which asks for all the warnings:
 
@@ -138,14 +138,14 @@ program.hs:2:1: warning: [GHC-62161] [-Wincomplete-patterns]
     In an equation for ‘weather’: Patterns of type ‘Int’ not matched: _
 ```
 
-*Non-exhaustive*: not all the cases are there. Get used to always using `-Wall`: it's a Haskell programmer's best friend.
+*Non-exhaustive* means that not all the cases are covered. Get used to always using `-Wall`: it's a Haskell programmer's best friend.
 
 ### 4 · Patterns: recognizing the shape
 
-Sometimes there's nothing to ask. The first one gets the gold; the second, the silver; the third, the bronze; and the others, nothing. In that case you write one equation for each:
+Sometimes there's nothing to ask. First place gets the gold, second place gets the silver, third place gets the bronze, and everybody else gets nothing. In that case you write one equation for each:
 
 :::{tip} Predict
-How many equations will be tried for `medal 2`? And for `medal 7`?
+How many equations will be tried for `medal 2`? What about `medal 7`?
 :::
 
 ```haskell
@@ -192,7 +192,7 @@ main = do
 {"archivo":"datos/trazas/04-deciding-5.json","evaluador":{"decide":true},"config":{"etiqueta":"two patterns","idea":"For an equation to hold, both of them have to fit.","titulo":"Rock, paper, scissors"}}
 ```
 
-It looks like the rules of the game, because it **is** the rules of the game. The three ways of winning, and in any other case, you don't win.
+It looks like the rules of the game, because it **is** the rules of the game. There are the three ways of winning, and in any other case you don't win.
 
 A pattern can also open packages. Two pieces of data that go together, such as the coordinates of a vector, are stored in a **tuple**, in parentheses and separated by a comma. And the pattern takes them out:
 
@@ -212,7 +212,7 @@ larger :: Int -> Int -> Int
 larger a b = if a > b then a else b
 ```
 
-You read it as “if `a > b`, then `a`; if not, `b`”. But there's an important difference: the `else` is **mandatory**. And it makes sense. In Haskell you don't give orders: everything is a value. An `if` without an `else` would be like saying “the larger one is `a`, if `a > b`”, and then falling silent. And if it isn't? It has to be something.
+You read it as “if `a > b`, then `a`; if not, `b`”. But there's an important difference: the `else` is **mandatory**. And it makes sense. In Haskell you don't give orders: everything is a value. An `if` without an `else` would be like saying “the larger one is `a`, if `a > b`”, and then falling silent. What if it isn't? It has to be something.
 
 Which of the three should you use?
 
@@ -247,7 +247,7 @@ main = do
 {"archivo":"datos/trazas/04-deciding-6.json","evaluador":{"decide":true},"config":{"etiqueta":"in depth","idea":"To choose an equation you have to know whether the first one is False or True. Do you have to know anything about the second?","titulo":"A homemade “and”"}}
 ```
 
-It doesn't stop. The first pattern says: if the first one is false, the result is false, **whatever the second one may be**. The underscore doesn't look at it, and what nobody looks at isn't calculated.
+It doesn't stop. The first pattern says: if the first value is false, the result is false, **whatever the second one may be**. The underscore doesn't look at it, and what nobody looks at isn't calculated.
 
 Notice something else: patterns are what **force things to be calculated**. In `myAnd (3 > 2) (2 > 5)` you can't choose an equation without knowing whether `3 > 2` is true, so it's calculated. `2 > 5`, on the other hand, waits until the end. This is half of the secret of laziness, and the other half comes in chapter 16.
 ::::
@@ -259,7 +259,7 @@ Notice something else: patterns are what **force things to be calculated**. In `
 | Asking questions | Guards: `\| x >= 0 = …` | `if`, `elif`, `else` | `if … then … else` |
 | Recognizing shapes | One equation per case | `match` and `case` | `match`, or one line per case |
 | Are they tried in order? | Yes, and the first one wins | Yes, and the first one wins | Yes, and the first one wins |
-| Can the `else` be missing? | No: it doesn't compile | Yes | No: it doesn't compile |
+| Can you leave out the `else`? | No: it doesn't compile | Yes | No: it doesn't compile |
 | What if a case is missing? | It compiles, and it stops if that case comes up. With `-Wall`, it warns you | The function returns `None`, without warning | **It doesn't compile**: *Missing cases* |
 
 Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. Lean lets nothing slide, and it has a good reason: there, a function with cases is a proof by cases, and a proof that's missing one doesn't prove anything.
@@ -281,9 +281,9 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. Lean lets nothing slide, and
 
 ## What is still missing
 
-You know how to decide now. The other thing every program does is missing: **repeating**. To add the numbers from 1 to 100, other languages use a loop: a variable that starts at 0 and keeps changing, a hundred times. But in Haskell nothing changes. And there are no loops.
+You know how to decide now. What's missing is the other thing every program does: **repeating**. To add the numbers from 1 to 100, other languages use a loop: a variable that starts at 0 and keeps changing, a hundred times. But in Haskell nothing changes. And there are no loops.
 
-There's only one way out, and it's a bit strange: for a function to **use itself**. The sum up to 100 is 100 plus the sum up to 99.
+There's only one way out, and it's a bit strange: a function that **uses itself**. The sum up to 100 is 100 plus the sum up to 99.
 
 But in chapter 2 we saw what happens when something is defined with its own name. `x = x + 1` chased its own tail. Why should this be any different?
 
@@ -306,11 +306,11 @@ But in chapter 2 we saw what happens when something is defined with its own name
      putStrLn (size 200)
    ```
 
-2. **The movie ticket.** Write `ticket :: Int -> Int`, which receives an age and returns the price: children under 4 don't pay; those under 14, 5 euros; from 65 on, 6 euros; and everybody else, 9 euros.
+2. **The movie ticket.** Write `ticket :: Int -> Int`, which receives an age and returns the price: children under 4 don't pay; those under 14 pay 5 euros; people 65 and over pay 6 euros; and everybody else pays 9 euros.
 
-3. **The traffic light.** Write with patterns `trafficLight :: String -> String`: with `"red"` it returns `"stop"`; with `"yellow"`, `"slow down"`; with `"green"`, `"go"`; and with anything else, `"call a technician"`.
+3. **The traffic light.** Use patterns to write `trafficLight :: String -> String`: with `"red"` it returns `"stop"`; with `"yellow"`, `"slow down"`; with `"green"`, `"go"`; and with anything else, `"call a technician"`.
 
-4. **Find the mistake.** This program should print `Saturday`, and it prints `weekday`. Why? How do you fix it?
+4. **Find the mistake.** This program should print `Saturday`, but it prints `weekday`. Why? How do you fix it?
 
    ```text
    day :: Int -> String
@@ -328,14 +328,14 @@ But in chapter 2 we saw what happens when something is defined with its own name
 
 ::::{div}
 :class: afondo
-7. **The “or”.** Write with patterns `myOr :: Bool -> Bool -> Bool`, which is true if either of the two is. Do it in such a way that ``myOr True (1 `div` 0 == 1)`` gives `True` without the program stopping. What will happen with ``myOr (1 `div` 0 == 1) True``?
+7. **The “or”.** Use patterns to write `myOr :: Bool -> Bool -> Bool`, which is true if either of the two is. Do it so that ``myOr True (1 `div` 0 == 1)`` gives `True` without the program stopping. What will happen with ``myOr (1 `div` 0 == 1) True``?
 
-8. **Leap years.** A year is a leap year if it can be divided by 4; but the ones that can be divided by 100 aren't, unless they can also be divided by 400. Write it with guards. Then try to write it with a single equation, without guards, using `&&` and `||`.
+8. **Leap years.** A year is a leap year if it's divisible by 4; but the ones divisible by 100 aren't, unless they're also divisible by 400. Write it with guards. Then try to write it with a single equation, without guards, using `&&` and `||`.
 ::::
 
 ## Answers
 
-1. It prints `S`, `L` and `XL`. For 150 one question is asked; for 180, three; and for 200, three as well, which are false, and it ends up in `otherwise`.
+1. It prints `S`, `L` and `XL`. For 150 one question is asked; for 180, three; and for 200, three as well, all of them false, so it ends up in `otherwise`.
 
 2. The order of the first two matters: a 3-year-old child is also under 14.
 
@@ -370,7 +370,7 @@ But in chapter 2 we saw what happens when something is defined with its own name
      | otherwise = -1
    ```
 
-6. The pattern opens the two tuples, and on the right goes the Pythagorean theorem:
+6. The pattern opens the two tuples, and the Pythagorean theorem goes on the right:
 
    ```text
    distance :: (Double, Double) -> (Double, Double) -> Double

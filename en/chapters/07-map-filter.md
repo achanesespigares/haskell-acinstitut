@@ -10,7 +10,7 @@ subtitle: The belt and the tool
 
 ## Starting point
 
-In a factory, bottles go by on a conveyor belt, one after another. Above the belt there's a mechanical arm. The arm knows nothing about bottles: it does whatever **the tool it's wearing** does. Today you give it one that seals caps, and it seals the cap of each bottle. Tomorrow you give it another one that sticks on labels, and it labels each of them.
+In a factory, bottles go by on a conveyor belt, one after another. Above the belt there's a mechanical arm. The arm knows nothing about bottles: it does whatever **the tool attached to it** does. Today you give it one that seals caps, and it seals the cap of each bottle. Tomorrow you give it another one that sticks on labels, and it labels each of them.
 
 The belt and the arm are always the same. The only thing that changes is the tool, and it's changed in a moment.
 
@@ -18,9 +18,9 @@ Further along there's a gate that pushes aside the bottles that weren't filled p
 
 ## The question
 
-At the end of the previous chapter there were three functions that were **the same one**, letter by letter: `doubleAll`, `withVat` and `shout`. They went through the list in the same way, and the only thing that changed was what was done to each car.
+At the end of the previous chapter there were three functions that were **the same one**, letter for letter: `doubleAll`, `withVat` and `shout`. They went through the list in the same way, and the only thing that changed was what was done to each car.
 
-Can you write the journey **just once**, and hand it, as one more piece of data, what has to be done to each car?
+Can you write the trip through the list **just once**, and pass in what has to be done to each car, as one more piece of data?
 
 ## The idea
 
@@ -86,7 +86,7 @@ Read it part by part:
 
 The parentheses are important. They say that the first thing you give is **a whole function**, from `a` to `b`. Without them, the type would say something else (in chapter 9 you'll see exactly what).
 
-And `a` and `b` can be different. With the tool `toUpper`, which turns a letter into uppercase, letters go in and letters come out. It's in the module `Data.Char`, so you have to ask for it with `import`:
+And `a` and `b` can be different, or they can be the same. With the tool `toUpper`, which turns a letter into uppercase, letters go in and letters come out. It's in the module `Data.Char`, so you have to ask for it with `import`:
 
 ```haskell
 import Data.Char (toUpper)
@@ -102,7 +102,7 @@ main = putStrLn (shout "hello")
 {"archivo":"datos/trazas/07-map-filter-2.json","evaluador":{"tipos":"shout"},"config":{"etiqueta":"types","idea":"Follow the type of map: when it receives toUpper, a and b become Char.","titulo":"The types in shout"}}
 ```
 
-It prints `HELLO`. Look at the third piece: `map toUpper`, still without the list, already has a type, `String -> String`. It's a function waiting for the text. You'll see this in chapter 9 too.
+It prints `HELLO`. Look at the third piece: `map toUpper`, still without the list, already has a type, `String -> String`. It's a function waiting for the string. You'll see this in chapter 9 too.
 
 ### 3 · Functions without a name
 
@@ -112,7 +112,7 @@ To add VAT to each price, you'd need a function that multiplies by 1.21. You can
 \p -> p * 1.21
 ```
 
-You read it as “to each `p` corresponds `p * 1.21`”. The backslash `\` looks like the Greek letter lambda, λ, and that's why these functions are called **lambdas**.
+You read it as “each `p` becomes `p * 1.21`”. The backslash `\` looks like the Greek letter lambda, λ, and that's why these functions are called **lambdas**.
 
 :::{tip} Predict
 On the board, what happens to the lambda when a price arrives?
@@ -130,7 +130,7 @@ main = print (withVat [10, 4])
 {"archivo":"datos/trazas/07-map-filter-3.json","config":{"etiqueta":"lambda","idea":"When the lambda receives a price, the price takes the place of p. It's the same as with double, but without a name.","titulo":"VAT, with a lambda","entera":true}}
 ```
 
-There's an even shorter form for operators: **sections**. You write the operator with one of its two arguments, in parentheses, and the gap is the one that's missing:
+There's an even shorter form for operators: **sections**. You write the operator with one of its two arguments, in parentheses, and leave a gap for the one that's missing:
 
 | Section | It's the same as | With 20 it gives |
 |---|---|---|
@@ -157,7 +157,7 @@ main = print (keep (/= 0) [3, 0, 5, 0])
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/07-map-filter-4.json","evaluador":{"decide":true},"config":{"etiqueta":"filter","idea":"Look at the questions panel: each car is asked p x. If it says yes, it's hooked on; if it says no, it's skipped.","titulo":"The gate: removing the zeros","entera":true}}
+{"archivo":"datos/trazas/07-map-filter-4.json","evaluador":{"decide":true},"config":{"etiqueta":"filter","idea":"Look at the questions panel: each car is asked p x. If the answer is yes, the car is hooked on; if it's no, the car is skipped.","titulo":"The gate: removing the zeros","entera":true}}
 ```
 
 This one already exists too, and it's called `filter`:
@@ -189,7 +189,7 @@ main = print expensive
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/07-map-filter-5.json","evaluador":{"nombres":true},"config":{"etiqueta":"chaining","idea":"Notice when the 7 is looked at. The first price with VAT has already been calculated.","titulo":"The expensive ones, with VAT","entera":true,"notas":{"9":"The first price with VAT, 14.52, is already done. And nobody had looked at the 7 yet.","10":"<code>7 > 10</code> is false: the 7 doesn't get through the gate, and <code>filter</code> goes on looking in the rest."}}}
+{"archivo":"datos/trazas/07-map-filter-5.json","evaluador":{"nombres":true},"config":{"etiqueta":"chaining","idea":"Notice when the 7 is looked at. The first price with VAT has already been calculated.","titulo":"The expensive ones, with VAT","entera":true,"notas":{"9":"The first price with VAT, 14.52, is already done. And nobody had looked at the 7 until now.","10":"<code>7 > 10</code> is false: the 7 doesn't get through the gate, and <code>filter</code> keeps looking in the rest."}}}
 ```
 
 The list isn't filtered all at once first. `map` asks `filter` for **one** car. `filter` looks for the first one that satisfies the rule, the 12, and hands it over. `map` adds the VAT. And only then is the next one asked for.
@@ -203,7 +203,7 @@ With `map` and `filter`, the program says **what** is done, and not **how** to g
 - `map` promises that **one car comes out for each one** that goes in. None get lost.
 - `filter` promises that the cars that come out are **some of the ones that go in**, untouched.
 
-Whoever reads `map` already knows all that without looking inside. And since the journey is written just once, there's no room for a mistake with the empty list.
+Whoever reads `map` already knows all that without looking inside. And since the trip through the list is written just once, there's no room for a mistake with the empty list.
 
 ::::{div}
 :class: afondo
@@ -222,14 +222,14 @@ main = print (take 2 (map (* 10) [1 ..]))
 
 It prints `[10,20]` and finishes. `map` doesn't try to go through the whole train: each time `take` asks for a car, `map` makes **one**. When `take` has two, it stops asking, and the rest of the train is never made.
 
-With `filter` you have to be more careful. `filter (< 5) [1 ..]` prints `[1,2,3,4` and stays there forever: it doesn't know that no number less than 5 will come after the 4, and it keeps looking. You'll see it in exercise 8. Lists that never end have a chapter of their own, 17.
+With `filter` you have to be more careful. In GHCi, `filter (< 5) [1 ..]` prints `[1,2,3,4` and stays there forever: it doesn't know that no number less than 5 will come after the 4, and it keeps looking. You'll see it in exercise 8. Lists that never end have a chapter of their own: chapter 17.
 ::::
 
 :::{admonition} The same idea in three languages
 :class: seealso
 | | Haskell | Python | Lean 4 |
 |---|---|---|---|
-| To each one | `map double receipt` | `map(double, receipt)` | `receipt.map double` |
+| Doing something to each one | `map double receipt` | `map(double, receipt)` | `receipt.map double` |
 | Keeping some of them | `filter (> 10) receipt` | `filter(lambda x: x > 10, receipt)` | `receipt.filter (· > 10)` |
 | Function without a name | `\x -> 2 * x` | `lambda x: 2 * x` | `fun x => 2 * x` |
 | Section | `(* 2)` | There isn't one | `(· * 2)` |
@@ -240,13 +240,13 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, `m = map(double, 
 
 ## Connections
 
-- **History.** In 2004, two Google engineers, Jeffrey Dean and Sanjay Ghemawat, published [MapReduce](https://research.google/pubs/pub62/), a way of spreading a huge calculation over thousands of computers. They explained that they'd been inspired by Lisp's `map` and `reduce`. Since each car is transformed without looking at the others, each computer can take care of a piece of the train. `reduce` is the next chapter.
+- **History.** In 2004, two Google engineers, Jeffrey Dean and Sanjay Ghemawat, published [MapReduce](https://research.google/pubs/pub62/), a way of splitting up a huge calculation among thousands of computers. They explained that they'd been inspired by Lisp's `map` and `reduce`. Since each car is transformed without looking at the others, each computer can take care of a piece of the train. `reduce` is the next chapter.
 - **Mathematics.** The image of a set, f(A) = { f(x) : x ∈ A }, is a `map`. And a set defined by a property, { x ∈ A : x > 10 }, is a `filter`. The form `[2 * x | x <- receipt, x > 10]` copies that notation almost letter for letter.
 - **Spreadsheets.** Writing a formula in a cell and dragging it down is doing a `map`: the same calculation for each row. And the spreadsheet's filter button is a `filter`.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/closures","texto":"The guard at the fair, who is handed the rule. There, besides, you have to say whether the function borrows what it uses or keeps it."},
+{"libro":"rust","ruta":"/capitulos/closures","texto":"The guard at the fair, who is handed the rule. There, you also have to say whether the function borrows what it uses or takes it."},
 {"libro":"python","ruta":"/chapters/functions-as-values","texto":"Giving a criterion for sorting some cards: there too, a function travels as one more piece of data."},
 {"libro":"lean","ruta":"/capitulos/funciones","texto":"fun n => n * n is a lambda, like ours. There, besides calculating with it, you prove things about it."},
 {"libro":"cpp","ruta":"/chapters/lambdas","texto":"The penciled note in the margin of the script: there a lambda has to say what it takes along from outside, a copy or the variable itself."}
@@ -255,7 +255,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, `m = map(double, 
 
 ## What is still missing
 
-`map` and `filter` return lists. But look at these functions from chapter 6:
+`map` and `filter` return lists. But look at these three functions. The first two are from chapter 6:
 
 ```text
 total []       = 0
@@ -293,7 +293,7 @@ They don't produce a list: they join all the cars into **a single value**. They 
 
 ## Answers
 
-1. `[2,3,4]`, `[2,4,6,8,10]`, `[3,4]` and `"abc"`. The third one changes type: texts go in and numbers come out. The fourth one removes the spaces: a text is a list of letters.
+1. `[2,3,4]`, `[2,4,6,8,10]`, `[3,4]` and `"abc"`. The third one changes type: strings go in and numbers come out. The fourth one removes the spaces: a string is a list of letters.
 
 2. The section `(* 1.21)` is the lambda `\p -> p * 1.21`:
 
@@ -334,7 +334,7 @@ They don't produce a list: they join all the cars into **a single value**. They 
 
 ::::{div}
 :class: afondo
-7. They give the same: `[26,16,62,12]`. But the first one makes two trains, one with `x + 1` and another with the double: eight cars. The second one does both things to each car and makes only four. That `map f (map g xs)` and `map (\x -> f (g x)) xs` are always equal can be **proved**. You'll do it in chapter 10.
+7. They give the same: `[26,16,62,12]`. But the first one makes two trains, one with `x + 1` and another with the double: eight cars. The second one does both things to each car and makes only four. You can **prove** that `map f (map g xs)` and `map (\x -> f (g x)) xs` are always equal. You'll do it in chapter 10.
 
 8. Like `keep`, but when a car doesn't satisfy the rule, it's over:
 

@@ -17,13 +17,13 @@ There's a way of knowing without looking at them one by one. Two things are enou
 - The first domino falls.
 - Each domino, if it falls, knocks over the next one.
 
-With that, they all fall. The first one knocks over the second, the second one the third, and so on to the last, however far away it is.
+With that, they all fall. The first one knocks over the second, the second knocks over the third, and so on until the last one, however far away it is.
 
 ## The question
 
-At the end of the previous chapter there were three ways of writing the same thing: `map double (map (+ 1) receipt)`, a lambda and `map (double . (+ 1)) receipt`. With the receipt they give the same, `[26,16,62,12]`. But the receipt is just one list.
+At the end of the previous chapter there were three ways of writing the same thing: `map double (map (+ 1) receipt)`, a lambda and `map (double . (+ 1)) receipt`. With the receipt, all three give the same list, `[26,16,62,12]`. But the receipt is just one list.
 
-Can you be **sure** that they give the same with **all** lists and all functions, without trying them one by one?
+Can you be **sure** that they give the same result with **all** lists and all functions, without trying them one by one?
 
 ## The idea
 
@@ -99,7 +99,7 @@ main = print (length ([1, 2] ++ [3]), length [1, 2] + length [3])
 {"archivo":"datos/trazas/10-proving-2.json","config":{"etiqueta":"an example","idea":"On the left-hand side, ++ and length take turns: ++ hands over a car, length counts it.","titulo":"Three cars, in two ways","entera":true}}
 ```
 
-On the left-hand side, `++` and `length` take turns: equation 2 of `++`, equation 2 of `length`, again… That same alternation is what you're going to see in the proof.
+On the left-hand side, `++` and `length` take turns: equation 2 of `++`, equation 2 of `length`, and then the same again… You're going to see that same back-and-forth in the proof.
 
 ### 4 · Induction: the dominoes
 
@@ -113,10 +113,10 @@ In the case `x : xs`, at what point will the hypothesis be used?
 :::
 
 ```{anywidget} ../widgets/demo-haskell.mjs
-{"archivo":"datos/demos/10-proving-2.json","config":{"etiqueta":"induction","idea":"Two boards. The second one can use the hypothesis, the green box: it already holds for the rest of the train.","notas":{"8":"It's the only line that doesn't come from an equation of the program."}}}
+{"archivo":"datos/demos/10-proving-2.json","config":{"etiqueta":"induction","idea":"Two boards. The second one can use the hypothesis, the green box: it already holds for the rest of the train.","notas":{"8":"It's the only line that comes neither from an equation of the program nor from algebra."}}}
 ```
 
-The hypothesis isn't cheating. It's the second domino: “if one falls, it knocks over the next one”. With the case `[]` and the case `x : xs`, the equality holds for `[]`, so for a list with one car, so for one with two… for any finite list.
+The hypothesis isn't cheating. It's the second domino: “if one falls, it knocks over the next one”. With the case `[]` and the case `x : xs`, the equality holds for `[]`, so it holds for a list with one car, so it holds for one with two… and so on, for any finite list.
 
 Notice that the proof has the same shape as the function: one case for `[]` and another for `x : xs`. It's no coincidence. `length` and `++` are defined that way, **by recursion**, and that's why they're proved that way, **by induction**. They're the same idea seen from two sides: chapter 5 with the dolls, and this one with the dominoes.
 
@@ -128,7 +128,7 @@ Chapter 7 left a question open: `map double (map (+ 1) receipt)` makes two train
 {"archivo":"datos/demos/10-proving-3.json","config":{"etiqueta":"map and map","idea":"Now f and g are letters too: it holds for any function, not just for double and (+ 1)."}}
 ```
 
-Now it's settled: for any `f`, any `g` and any finite list. And with this, what was still missing in chapter 9 no longer is: the three ways of writing it are equal, always.
+Now it's settled: for any `f`, any `g` and any finite list. And with this, you've filled in what was still missing in chapter 9: the three ways of writing it are always equal.
 
 ### 6 · GHC takes your word for it
 
@@ -140,7 +140,7 @@ This equality isn't just a curiosity. If you compile with `ghc -O`, GHC looks in
   #-}
 ```
 
-It's the first example in the GHC guide. And anybody can write their own rules in their program. But GHC **doesn't check** whether a rule is true: it uses it and that's that. If somebody wrote the false rule from section 2, `rev (xs ++ ys) = rev xs ++ rev ys`, GHC would apply it without complaining, and the program would give wrong results. That's why you have to prove rules before writing them.
+It's the first example in the GHC guide. And anybody can write their own rules in their program. But GHC **doesn't check** whether a rule is true: it uses it and that's that. If somebody wrote the false rule from section 2, `rev (xs ++ ys) = rev xs ++ rev ys`, GHC would apply it without saying that it's false, and the program would give wrong results. That's why you have to prove rules before writing them.
 
 ::::{div}
 :class: afondo
@@ -164,7 +164,7 @@ main = print (take 2 (map double (map (+ 1) [1 ..])), take 2 (map (double . (+ 1
 
 Others don't. `rev (rev xs) = xs` is true for any finite list: reversing twice leaves the train as it was. But `take 3 (rev (rev [1 ..]))` doesn't print anything, ever: to reverse a list you have to get to the end, and this one doesn't have one. With a limit of 500 MB, it ran out of memory in less than five seconds, without having printed even the square bracket. The right-hand side, `take 3 [1 ..]`, gives `[1,2,3]` right away.
 
-That's why the proofs in this chapter say “for any **finite** list”. You can prove things about infinite lists too, but with other tools, which are outside this book.
+That's why the proofs in this chapter say “for any **finite** list”. You can prove things about infinite lists too, but with other tools, which this book doesn't cover.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -183,27 +183,27 @@ Checked with GHC 9.14.2 and Lean 4.36. Each line of the proofs in this chapter, 
 
 - **History.** The `map/map` rule appears in the paper in which Simon Peyton Jones, Andrew Tolmach and Tony Hoare presented GHC's rewrite rules, in 2001: [*Playing by the rules*](https://www.microsoft.com/en-us/research/publication/playing-by-the-rules-rewriting-as-a-practical-optimisation-technique-in-ghc/). Tony Hoare is the same person who invented the sorting algorithm *quicksort*.
 - **Mathematics.** Induction on lists is the induction of the natural numbers, with cars instead of units: the base case is `[]` instead of 0, and the step is “one more car” instead of “one more”. And as in mathematics, an equality can be used in both directions: you've seen it in the lines marked “backward”.
-- **Engineering.** A bridge is calculated before it's built, and then it's tested with trucks. Both things matter: the calculation says that it can take any load up to a limit, and the test finds what the calculation didn't take into account. It's the same with programs: proving and testing don't compete. You'll see how to test with thousands of cases generated at random in chapter 23.
+- **Engineering.** You do the math for a bridge before you build it, and then you test it with trucks. Both things matter: the calculation says that it can take any load up to a limit, and the test finds what the calculation didn't take into account. It's the same with programs: proving and testing don't compete. You'll see how to test with thousands of cases generated at random in chapter 23.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"lean","ruta":"/capitulos/reescribir","texto":"Replacing one thing with another that is equal, with rw. There each step is checked by Lean; here you've done it on paper, and Lean has gone over it behind the scenes."},
 {"libro":"python","ruta":"/chapters/testing-and-debugging","texto":"The bridge and the trucks: testing a program with specific cases, the other half of being sure."},
-{"libro":"rust","ruta":"/capitulos/pruebas","texto":"“Check your division”, as at school: there, tests that run every time you change the program."}
+{"libro":"rust","ruta":"/capitulos/pruebas","texto":"“Check your division”, like in school: there you write tests that run every time you change the program."}
 ]}
 ```
 
 ## What is still missing
 
-So far, all the data in this book has been numbers, letters, texts, lists and tuples. But look at this piece of data:
+So far, all the data in this book has been numbers, letters, strings, lists and tuples. But look at this piece of data:
 
 > A shape can be a circle, with its radius, or a rectangle, with its base and its height.
 
-What type do you write it with? A `Double` isn't enough: the rectangle needs two numbers. A tuple `(Double, Double)` isn't either: how would anybody know whether it's a rectangle, or a circle with a number to spare? You need to be able to **invent a new type**, one that says “either this, or that”.
+What type would you give it? A `Double` isn't enough: the rectangle needs two numbers. A tuple `(Double, Double)` won't do either: how would anybody know whether it's a rectangle, or a circle with a number left over? You need to be able to **invent a new type**, one that says “either this, or that”.
 
 ## Exercises
 
-Prove each equality with a chain of lines, and next to each one write its reason. The ones with lists, by induction.
+Prove each equality with a chain of lines, and write the reason next to each line. For the ones with lists, use induction.
 
 1. **Four times.** `double (double x) = 4 * x`, for any number `x`.
 
@@ -211,7 +211,7 @@ Prove each equality with a chain of lines, and next to each one write its reason
 
 3. **The same length.** `length (map f xs) = length xs`. Why does it make sense, looking at what `map` promises in chapter 7?
 
-4. **The double of the sum.** `sum (map double xs) = double (sum xs)`, with `sum [] = 0` and `sum (x : xs) = x + sum xs`. At the end you'll need a bit of algebra.
+4. **Doubling the sum.** `sum (map double xs) = double (sum xs)`, with `sum [] = 0` and `sum (x : xs) = x + sum xs`. At the end you'll need a bit of algebra.
 
 5. **Hooking on nothing.** `xs ++ [] = xs`. Careful: equation 1 of `++` says `[] ++ ys = ys`, with the empty list on the **left**. Here it's on the right.
 

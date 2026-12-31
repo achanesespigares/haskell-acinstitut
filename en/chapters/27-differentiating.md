@@ -14,11 +14,11 @@ When you start differentiating, you have a table of derivatives. It has a row fo
 
 To differentiate `x² · sin x` you don't need to be clever. You look at the outer form, a product, and apply its row. Each piece that's left has a row of its own, and so on until you get to the plain `x`s. You get `2 · x¹ · 1 · sin x + x² · cos x · 1`: correct, but not tidied up.
 
-Tidying up is another job: crossing out the ones that multiply, the zeros that are added, the power 1. And then looking again, because when you cross something out, something else to cross out may appear.
+Tidying up is another job: crossing out the 1s you multiply by, the 0s you add, and the exponents that are 1. And then looking again, because when you cross something out, something else to cross out may appear.
 
 ## The question
 
-In chapter 26 the program counted: the text went in as data and came out as numbers. The mathematics on the board is something else: an expression that's transformed into another expression.
+In chapter 26 the program counted: the text went in as data and came out as numbers. The math on the board is something else: an expression that's transformed into another expression.
 
 Can a program do what we do on the board: apply the table to `x² · sin x`, tidy up, and write the derivative? And how will we know that it differentiates correctly?
 
@@ -113,7 +113,7 @@ What will `print (diff (Mul X X))` print? The derivative of x · x is 2x, but th
 
 `Add (Mul (Num 1) X) (Mul X (Num 1))`, that is, 1 · x + x · 1. Correct, and not tidied up.
 
-With the table written like this, GHC makes sure that no row is missing. If you add a new form, for example `Exp Expr` for eˣ, and compile with `ghc -W` (for *warnings*), GHC says which functions have been left without their equation:
+With the table written like this, GHC makes sure that no row is missing. If you add a new form, for example `Exp Expr` for eˣ, and compile with `ghc -W` (for *warnings*), GHC tells you which functions are now missing an equation:
 
 ```text
 withexp.hs:22:1: warning: [GHC-62161] [-Wincomplete-patterns]
@@ -145,7 +145,7 @@ parens True s  = "(" ++ s ++ ")"
 parens False s = s
 ```
 
-The number `p` says how tightly what's around it holds: 0, nothing or a sum; 1, a product; 3, a power or a sine. Whatever holds less tightly than its surroundings goes in parentheses: a sum inside a product needs them, and a product inside a sum doesn't. The right side of a product receives a 2, so that `x · (x · x)` keeps its own. For example, `Pow (Add X (Num 1)) 2` is written `(x + 1)^2`, and `Sin (Pow X 2)`, `sin (x^2)`.
+The number `p` says how tightly what's around it holds: 0, nothing or a sum; 1, a product; 3, a power or a sine. Whatever holds less tightly than its surroundings goes in parentheses: a sum inside a product needs them, and a product inside a sum doesn't. The right side of a product receives a 2, so that `x · (x · x)` keeps its parentheses. For example, `Pow (Add X (Num 1)) 2` is written `(x + 1)^2`, and `Sin (Pow X 2)` is written `sin (x^2)`.
 
 The derivative of `x² · sin x`, with the table and without tidying up:
 
@@ -179,7 +179,7 @@ step (Cos a)               = Cos (step a)
 step e                     = e
 ```
 
-Haskell tries the equations in order (chapter 4). If a node matches a crossing-out rule, it's crossed out and nothing below it is touched in that pass. That's why one pass isn't enough. With the derivative of `x² · sin x`, pass by pass:
+Haskell tries the equations in order (chapter 4). If a node matches a crossing-out rule, the rule is applied and nothing below that node is touched in that pass. That's why one pass isn't enough. With the derivative of `x² · sin x`, pass by pass:
 
 ```text
 2 · x^1 · 1 · sin x + x^2 · (cos x · 1)
@@ -231,10 +231,10 @@ main = print (simplify (Mul (Num 1) (Pow X 1)))
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/27-differentiating-2.json","config":{"etiqueta":"until nothing changes","idea":"Each turn makes one pass and compares with what there was. 1 · x^1 needs two passes, and the third one checks that nothing changes anymore.","titulo":"simplify (1 · x^1)"}}
+{"archivo":"datos/trazas/27-differentiating-2.json","config":{"etiqueta":"until nothing changes","idea":"Each call makes one pass and compares the result with what there was before. 1 · x^1 needs two passes, and the third one checks that nothing changes anymore.","titulo":"simplify (1 · x^1)"}}
 ```
 
-`X`. Is it certain that `simplify` finishes? Each crossing-out rule leaves the tree smaller, and a tree can't keep getting smaller forever. At some point, a pass changes nothing.
+`X`. Can we be sure that `simplify` finishes? Each crossing-out rule leaves the tree smaller, and a tree can't keep getting smaller forever. At some point, a pass changes nothing.
 
 The entire machine, `pretty (simplify (diff e))`, with the expression from the beginning and three others:
 
@@ -321,15 +321,15 @@ Mul (Pow X 1) (Pow (Num 3) 2)
 
 `x^1 · 3^2`: that's 9x, and its derivative is 9. With the product wrong, you get 1 · 0 = 0. It fails with all 50 seeds.
 
-The slope has its limits too. With 10,000 tests per seed instead of 100, `prop_diff` fails with 17 seeds out of 50. It isn't `diff` that fails, it's the slope. One of those cases is `sin (x^2 · (3^3)^3)`, which oscillates so fast that the slope moves away from the derivative. At x = 0.9, the derivative gives −33,248.28 and the slope, −33,241.33. Exercise 8 checks it in another way, without approximating.
+The slope has its limits too. With 10,000 tests per seed instead of 100, `prop_diff` fails with 17 seeds out of 50. It isn't `diff` that fails, it's the slope. One of those cases is `sin (x^2 · (3^3)^3)`, which oscillates so fast that the slope moves away from the derivative. At x = 0.9, the derivative gives −33,248.28 and the slope gives −33,241.33. Exercise 8 checks it in another way, without approximating.
 
 ::::{div}
 :class: afondo
 ### 6 · Reading the expression
 
-What's left is for the machine to read `x^2 * sin x` typed by hand. The module `Text.ParserCombinators.ReadP`, which comes with GHC, lets you write a **parser**: a function that turns a text into a piece of data. A `ReadP` parser is a monad (chapter 21): you chain them with `do`, and each step eats a piece of the text.
+What's left is for the machine to read `x^2 * sin x` typed by hand. The module `Text.ParserCombinators.ReadP`, which comes with GHC, lets you write a **parser**: a function that turns text into a piece of data. `ReadP` is a monad (chapter 21): you chain its parsers with `do`, and each step eats a piece of the text.
 
-The grammar is the one on the board, from what holds least tightly to what holds most tightly: a sum is a list of products separated by `+`; a product, a list of powers separated by `*`; a power, an atom with or without a `^` and a number after it; and an atom is a number, `x`, a sine, a cosine, or a sum in parentheses.
+The grammar is the one on the board, from what holds least tightly to what holds most tightly: a sum is a list of products separated by `+`; a product is a list of powers separated by `*`; a power is an atom with or without a `^` and a number after it; and an atom is a number, `x`, a sine, a cosine, or a sum in parentheses.
 
 ```text
 sumExpr, productExpr, powerExpr, atom :: ReadP Expr
@@ -359,11 +359,11 @@ parseExpr s = case [ e | (e, "") <- readP_to_S (sumExpr <* skipSpaces <* eof) s 
 ```
 
 - `chainl1 p op` reads `p op p op p…` and groups the results from the left: `x + x + x` is `Add (Add X X) X`.
-- `Add <$ symbol "+"` reads a `+` and gives `Add`. `a *> b` reads `a`, then `b`, and keeps what `b` gives; `a <* b`, what `a` gives.
+- `Add <$ symbol "+"` reads a `+` and gives `Add`. `a *> b` reads `a`, then `b`, and keeps what `b` gives; `a <* b` keeps what `a` gives.
 - `option a p` tries `p`, and if it can't, gives `a`. `choice` tries the forms in the list, and `+++` accepts both ways of writing the product.
 - `readP_to_S` gives all the ways of reading the text. `parseExpr` keeps the one that eats the entire text, if there's just one.
 
-`parseExpr "x^2 * sin x"` gives `Just (Mul (Pow X 2) (Sin X))`, and `parseExpr "x^2 *"`, `Nothing`.
+`parseExpr "x^2 * sin x"` gives `Just (Mul (Pow X 2) (Sin X))`, and `parseExpr "x^2 *"` gives `Nothing`.
 
 Does `parseExpr` read what `pretty` writes? QuickCheck tests it with `parseExpr (pretty e) == Just e`, and the property fails:
 
@@ -372,7 +372,7 @@ Does `parseExpr` read what `pretty` writes? QuickCheck tests it with `parseExpr 
 Add (Sin (Mul X (Sin (Num 2)))) (Add (Cos (Sin X)) (Pow (Pow X 3) 2))
 ```
 
-What fails is the sum on the right. `Add X (Add X X)` is written `x + x + x`, which `parseExpr` groups from the left: `Add (Add X X) X`. It has the same value, but it's another tree. `pretty` was losing the shape of the tree, and QuickCheck has found it. The fix is to treat the sum on the right as if it were inside a product, with `m 1 b` instead of `m 0 b`: then it writes `x + (x + x)`. With that change, the property passes with all 50 seeds.
+What fails is the sum on the right. `Add X (Add X X)` is written `x + x + x`, which `parseExpr` groups from the left: `Add (Add X X) X`. It has the same value, but it's another tree. `pretty` was losing the shape of the tree, and QuickCheck caught it. The fix is to treat the sum on the right as if it were inside a product, with `m 1 b` instead of `m 0 b`: then it writes `x + (x + x)`. With that change, the property passes with all 50 seeds.
 
 The entire machine, which reads a line and writes its derivative:
 
@@ -415,20 +415,20 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, `diff` without th
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"julia","ruta":"/chapters/derivative-project","texto":"The same project in Julia: Julia's expressions are already trees, and differentiating has one method for each type of piece. There the machine marks a student's derivative, by evaluating at points."},
+{"libro":"julia","ruta":"/chapters/derivative-project","texto":"The same project in Julia: Julia's expressions are already trees, and differentiating has one method for each type of piece. There the machine grades a student's derivative by evaluating it at points."},
 {"libro":"sage","ruta":"/chapters/derivatives","texto":"SageMath already knows how to differentiate: diff applies the rules on the board to the expression, like this machine, and doesn't approximate with numbers."}
 ]}
 ```
 
 ## And now
 
-This is the end of the book. You started with `2 + 3 * 4` in GHCi and you've finished with a machine that reads, differentiates, and tidies up, and that QuickCheck keeps an eye on. Along the way, the idea of the entire book: a program is equations, and what's calculated can be followed, step by step, on the board.
+This is the end of the book. You started with `2 + 3 * 4` in GHCi and you've finished with a machine that reads, differentiates, and tidies up, and that QuickCheck keeps an eye on. Along the way, one idea has run through the entire book: a program is equations, and you can follow what it calculates, step by step, on the board.
 
 A lot is left out. Records (`data Point = Point { x :: Double, … }`), classes with more than one type, the libraries that generalize monads, threads with `async`, proving things about infinite lists. With what you know, you can read about all of it. And when you don't understand something, do what you've always done: write it small, run it, and look at what it does step by step.
 
 ## Exercises
 
-1. **Predict.** What does `diff (Add X (Num 7))` give without tidying up? And tidied up?
+1. **Predict.** What does `diff (Add X (Num 7))` give without tidying up? What about after tidying up?
 
 2. **The chain.** In the derivative of `sin (x^2)`, which piece of `cos (x^2) · (2 · x)` comes from the chain rule? Which equation of `diff` puts it there?
 
@@ -459,7 +459,7 @@ A lot is left out. Records (`data Point = Point { x :: Double, … }`), classes 
    step (Add a b) | a == b = Mul (Num 2) a
    ```
 
-   With it, the derivative of `x · x` comes out as `2 · x`.
+   With it, you get `2 · x` for the derivative of `x · x`.
 
 4. One equation in `value` (`exp (value x a)`), one in `diff` (`diff (Exp f) = Mul (Exp f) (diff f)`), and one in `pretty`. `step` ends with `step e = e`, which matches everything, `Exp` too, and GHC has nothing to warn you about. But `step` doesn't go down inside an `Exp`: `Exp (Mul (Num 1) X)` stays like that. You need `step (Exp a) = Exp (step a)`. An equation that matches everything takes away GHC's chance to warn you.
 
@@ -469,7 +469,7 @@ A lot is left out. Records (`data Point = Point { x :: Double, … }`), classes 
 
 ::::{div}
 :class: afondo
-7. `Pow (Sin X) 2`, that is, `(sin x)^2`: in the grammar, the `^` is applied to the atom in front of it, and `sin x` is an atom. For the sine of x², you have to write `sin (x^2)`.
+7. `Pow (Sin X) 2`, that is, `(sin x)^2`: in the grammar, the `^` is applied to the atom before it, and `sin x` is an atom. For the sine of x², you have to write `sin (x^2)`.
 
 8. For example:
 

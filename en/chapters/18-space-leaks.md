@@ -12,7 +12,7 @@ subtitle: The dishes in the sink
 
 After lunch there are three plates left. “I'll wash them later.” No harm done: they fit in the sink, and washing them later takes as much work as washing them now.
 
-On Sunday twelve people are coming to lunch. After the appetizers, the main course, dessert, and coffee, the sink is full, so is the counter, and there's no room left to prepare anything. Washing up at the end takes as much work as washing up as you go, but in the meantime the kitchen is taken up.
+On Sunday twelve people are coming to lunch. After the appetizers, the main course, dessert, and coffee, the sink is full, so is the counter, and there's no room left to prepare anything. Doing the dishes at the end takes as much work as doing them as you go, but until then you can't use the kitchen.
 
 And there's a second way of filling up the kitchen: leaving the big pot on the counter, even though it's already clean, “in case we need it again”.
 
@@ -25,13 +25,13 @@ When is it expensive? How do you find out where the memory is being used? And ho
 ## The idea
 
 :::{important} A space leak
-A program has a **space leak** when it takes up much more memory than it needs to. The memory isn't lost: the program releases it at the end. But in the meantime it takes it up. With laziness, this happens for two reasons:
+A program has a **space leak** when it takes up much more memory than it needs to. The memory isn't lost: the program releases it at the end. But until then, nobody else can use it. With laziness, this happens for two reasons:
 
 - **unwashed dishes**: calculations written down that nobody opens in time, longer and longer;
 - **the pot on the counter**: data that has already been used, but that somebody is still holding on to because they're going to need it later.
 :::
 
-Both are measured in the same way. All the numbers in this chapter come from compiling with `-rtsopts` and running with `+RTS -s`, as in chapter 8: when it finishes, the program tells you the largest amount of memory it ever had in use (`maximum residency`).
+Both are measured in the same way. All the numbers in this chapter come from compiling with `-rtsopts` and running with `+RTS -s`, the same way as the ones in chapter 8: when it finishes, the program tells you the largest amount of memory it ever had in use (`maximum residency`).
 
 ## Building it
 
@@ -40,7 +40,7 @@ Both are measured in the same way. All the numbers in this chapter come from com
 In chapter 5, the accumulator was the way to leave no work pending for the way back. And there was a warning there: in Haskell, laziness spoils it.
 
 :::{tip} Predict
-`acc` carries the sum. What number does it carry after two turns?
+`acc` carries the sum. What number does it carry after two passes?
 :::
 
 ```haskell
@@ -58,14 +58,14 @@ main = print (addUp 0 [12, 7, 30, 5])
 
 No number at all. `acc` is `0 + 12`, then `0 + 12 + 7`… To choose an equation you have to look at the list, but **nobody looks at `acc`**, so its box is never opened. It's the `foldl` from chapter 8, written by hand.
 
-With ten million numbers, this program got to take up **604 MB** and took 2.1 seconds.
+With ten million numbers, this program ended up using **604 MB** and took 2.1 seconds.
 
 ### 2 · A `!`
 
 All you have to do is say that `acc` must be opened each time. A `!` in front of a name, in a pattern, means: **before choosing this equation, calculate this from the outside**.
 
 :::{tip} Predict
-Only two characters change. What does `acc` carry now on each turn?
+Only two characters change. What does `acc` carry now on each pass?
 :::
 
 ```haskell
@@ -78,7 +78,7 @@ main = print (addUp 0 [12, 7, 30, 5])
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/18-space-leaks-2.json","config":{"etiqueta":"with !","idea":"Before choosing an equation, the ! forces the addition that acc brings with it to be done.","titulo":"Washing up as you go","notas":{"3":"This is the <code>!</code> on <code>acc</code>: to choose an equation, first the addition it brings with it has to be done."}}}
+{"archivo":"datos/trazas/18-space-leaks-2.json","config":{"etiqueta":"with !","idea":"Before choosing an equation, the ! forces the addition waiting in acc to be done.","titulo":"Doing the dishes as you go","notas":{"3":"This is the <code>!</code> on <code>acc</code>: to choose an equation, first the addition waiting in it has to be done."}}}
 ```
 
 Now `acc` is always a number: 12, 19, 49, 54. With ten million, **44 KB** and 0.13 seconds: fourteen thousand times less memory and sixteen times faster.
@@ -93,10 +93,10 @@ Patterns with `!` are called **bang patterns**. In GHC 9.14 they just work, beca
 
 ### 3 · The pair, again
 
-Exercise 7 in chapter 16 left us an average with `foldl'` that got to 840 MB. `foldl'` opens what the calculator carries, but only **from the outside**: it sees a pair and stops.
+Exercise 7 in chapter 16 left us an average with `foldl'` that went up to 840 MB. `foldl'` opens what the calculator carries, but only **from the outside**: it sees a pair and stops.
 
 :::{tip} Predict
-`foldl'` does a `seq` on each turn. Do the numbers inside the pair get added up?
+`foldl'` does a `seq` on each pass. Do the numbers inside the pair get added up?
 :::
 
 ```haskell
@@ -154,11 +154,11 @@ average :: [Double] -> Double
 average xs = sum xs / fromIntegral (length xs)
 ```
 
-It has no accumulators or pairs, and even so, with `[1 .. 1e7]`, it gets to take up **257 MB**. Where do they go?
+It has no accumulators or pairs, and even so, with `[1 .. 1e7]`, it ends up using **257 MB**. Where does all that memory go?
 
-`sum` goes through the list and makes it as it goes, car by car. Normally, each car that has already been added could be thrown away: nobody else needs it. But here somebody does: `length` is going to go through **the same list** later. So the entire list, ten million cars, stays in memory until `length` finishes. It's the clean pot on the counter, just in case.
+`sum` goes through the list and makes it as it goes, car by car. Normally, each car that has already been added up could be thrown away: nobody else needs it. But here somebody does: `length` is going to go through **the same list** later. So the entire list, ten million cars, stays in memory until `length` goes through it. It's the clean pot on the counter, just in case.
 
-The visualizer can't show this: it always keeps everything that's calculated, because it's there for you to look at. The measurement does show it. And the fix is to go through the list **once**, with the washed pair from section 3: **44 KB**.
+The viewer can't show this: it always keeps everything that's calculated, because it's there for you to look at. The measurement does show it. And the fix is to go through the list **once**, with the washed pair from section 3: **44 KB**.
 
 ### 5 · Counting with `Data.Map.Strict`
 
@@ -185,9 +185,9 @@ All the programs in the book are compiled without optimizing. With `ghc -O`, GHC
 | Counting with `Data.Map` | 44 MB | 25 MB |
 | Counting with `Data.Map.Strict` | 44 KB | 44 KB |
 
-`-O` fixes the first one: it sees that the sum is going to be needed at the end and does it on each turn. It doesn't fix the other two. The list in section 4 **is needed** twice, and no analysis can change that. And a lazy map can store calculations that perhaps nobody will open: GHC can't know that you are going to print them.
+`-O` fixes the first one: it sees that the sum is going to be needed at the end and does it on each pass. It doesn't fix the other two. The list in section 4 **is needed** twice, and no analysis can change that. And a lazy map can store calculations that perhaps nobody will open: GHC can't know that you are going to print them.
 
-That's why it's better to put it in writing: a `!`, one pass, `Data.Map.Strict`. That way it doesn't depend on the compiler guessing it.
+That's why it's better to put it in writing: a `!`, one pass, `Data.Map.Strict`. That way you don't depend on the compiler guessing it.
 
 ### 7 · Opening all the way: `deepseq`
 
@@ -205,21 +205,21 @@ It's used rarely, and with care: opening a list of ten million all the way means
 :class: afondo
 ### 8 · Seeing where the memory goes
 
-`+RTS -s` says **how much** memory. To find out **on what**, you can ask for a profile: `+RTS -hT` writes down, every so often, how much memory each kind of thing takes up, in a file called `program.hp`. You don't have to compile in any special way, only with `-rtsopts`:
+`+RTS -s` tells you **how much** memory is used. To find out **what it's used for**, you can ask for a profile: `+RTS -hT` writes down, every so often, how much memory each kind of thing takes up, in a file called `program.hp`. You don't have to compile in any special way, only with `-rtsopts`:
 
 ```text
 ghc -rtsopts program.hs
 ./program +RTS -hT -i0.02
 ```
 
-At the moment of most memory, this is what there was:
+When memory use was at its highest, this is what was in memory:
 
 | Program | What takes up the most |
 |---|---|
 | `sum xs / length xs` | `:` (60%) and `D#` (40%) |
-| Counting with `Data.Map` | `THUNK` (more than 95%) |
+| Counting with `Data.Map` | `THUNK` (more than 90%) |
 
-In the first one, the memory is **cars** (`:`) and **numbers with decimals** (`D#`): the entire list, the pot. In the second, it's **closed boxes** (`THUNK`, the technical name from chapter 16): the unwashed dishes. Each leak leaves its mark, and the profile shows it. `hp2ps`, which comes with GHC, turns the file into a drawing.
+In the first one, the memory is **cars** (`:`) and **numbers with decimals** (`D#`): the entire list, the pot. In the second, it's **closed boxes** (`THUNK`, the technical name from chapter 16): the unwashed dishes. Each leak leaves its mark, and the profile shows it. `hp2ps`, which comes with GHC, turns the file into a chart.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -231,18 +231,18 @@ In the first one, the memory is **cars** (`:`) and **numbers with decimals** (`D
 | The average in one pass | 44 KB with `!` | Almost nothing, with a loop | |
 | Going through it twice | The list stays in memory | A generator gets used up: `len(list(g))` after `sum(g)` gives 0 | |
 
-Checked with GHC 9.14.2 and Python 3.13 (with `tracemalloc`). In Lean and in Python, a function's arguments are calculated before calling it (chapter 16), so calculations don't get written down; but an entire list takes up what it takes up in any language.
+Checked with GHC 9.14.2 and Python 3.13 (with `tracemalloc`). In Lean and in Python, a function's arguments are calculated before the function is called (chapter 16), so calculations don't get written down; but an entire list takes up what it takes up in any language.
 :::
 
 ## Connections
 
-- **History.** The name *space leak* is already in the title of a 1987 paper by Philip Wadler, *Fixing some space leaks with a garbage collector* (*Software: Practice and Experience*), which proposed fixing some of them from the garbage collector. Neil Mitchell explains them with examples similar to the ones in this chapter, a sum and an average, in *Leaking Space* (*ACM Queue*, 2013), and he distinguishes them from memory leaks: there the memory is never released; here it's released, but late.
+- **History.** The name *space leak* is already in the title of a 1987 paper by Philip Wadler, *Fixing some space leaks with a garbage collector* (*Software: Practice and Experience*), which proposed fixing some of them in the garbage collector. Neil Mitchell explains them with examples similar to the ones in this chapter, a sum and an average, in *Leaking Space* (*ACM Queue*, 2013), and he distinguishes them from memory leaks: there the memory is never released; here it's released, but late.
 - **Strictness analysis.** What `-O` does in section 6 has a long history in GHC. The paper by Simon Peyton Jones, Peter Sestoft, and John Hughes on GHC's analyzer starts by saying that any decent compiler for a lazy language has to have one.
 - **The price of laziness.** In the Connections of chapter 16, laziness was Hughes's glue. This chapter is the bill: the glue is almost always free, and when it isn't, a measurement shows it and one character fixes it.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/medir","texto":"“Usually, about twenty minutes”: measuring many times before having an opinion. And there the compiler skips the work that nobody looks at: a laziness nobody asked for."},
+{"libro":"rust","ruta":"/capitulos/medir","texto":"“Usually, about twenty minutes”: measuring many times before having an opinion. And there the compiler skips the work that nobody looks at: laziness nobody asked for."},
 {"libro":"julia","ruta":"/chapters/performance","texto":"@time says how long it takes and how much memory it asks for. And memoization stores results so as not to calculate them again, like fibs: in exchange for memory."},
 {"libro":"sql","ruta":"/chapters/performance","texto":"With little memory (work_mem), PostgreSQL has to change its plan: in a query, memory counts too."}
 ]}
@@ -250,9 +250,9 @@ Checked with GHC 9.14.2 and Python 3.13 (with `tracemalloc`). In Lean and in Pyt
 
 ## What is still missing
 
-So far, everything the book has done has been calculating: giving values, opening boxes when they were needed, and at the end, `print`. But `print` isn't like the other functions. It doesn't give a value: it **does something**, it writes in the terminal. And writing has an order that matters: it does make a difference which line comes out first.
+So far, everything the book has done has been calculating: giving values, opening boxes when they were needed, and at the end, `print`. But `print` isn't like the other functions. It doesn't give a value: it **does something**. It prints in the terminal. And the order in which you print things matters: it does make a difference which line goes first.
 
-If Haskell opens the boxes whenever it wants, how does it make sure that what's written, read, or saved happens in the right order?
+If Haskell opens the boxes whenever it wants, how does it make sure that printing, reading, and saving happen in the right order?
 
 ## Exercises
 
@@ -264,13 +264,13 @@ If Haskell opens the boxes whenever it wants, how does it make sure that what's 
 
 4. **One pass.** Write `minMax :: [Int] -> (Int, Int)`, the smallest and the largest of a list that isn't empty, in a single pass and without writing calculations down. What does it give with `[3, 1, 4, 1, 5, 9, 2, 6]`?
 
-5. **Lazy or strict.** What does `Map.size (Map.fromList [("a", broken)])` give with `Data.Map`? And with `Data.Map.Strict`?
+5. **Lazy or strict.** What does `Map.size (Map.fromList [("a", broken)])` give with `Data.Map`? What about `Data.Map.Strict`?
 
 6. **How far they open.** Which ones stop: `seq (Just broken) 5`, ``force (Just broken) `seq` 5``, ``force (3, [1, 2]) `seq` 5``?
 
 ::::{div}
 :class: afondo
-7. **The mark it leaves.** If a program's profile comes out almost all `THUNK`, what kind of leak is it: unwashed dishes or the pot on the counter? And if it comes out almost all `:`?
+7. **The mark it leaves.** If a program's profile is almost all `THUNK`, what kind of leak is it: unwashed dishes or the pot on the counter? What if it's almost all `:`?
 
 8. **What `-O` doesn't fix.** Why does `-O` fix the `addUp` from section 1 and not the average from section 4?
 ::::
@@ -316,5 +316,5 @@ If Haskell opens the boxes whenever it wants, how does it make sure that what's 
 :class: afondo
 7. `THUNK` means closed boxes: unwashed dishes, calculations written down (like the lazy map). Almost all `:` means cars that somebody is holding on to: the pot on the counter (like the average in two passes).
 
-8. In `addUp`, the result needs `acc` for sure, so doing the addition on each turn gives the same and takes up less: GHC sees it and does it. In the average, the list is needed twice, for `sum` and for `length`. No analysis can throw away what's still going to be used. You have to change the program: one pass.
+8. In `addUp`, the result needs `acc` for sure, so doing the addition on each pass gives the same and takes up less: GHC sees it and does it. In the average, the list is needed twice, for `sum` and for `length`. No analysis can throw away what's still going to be used. You have to change the program: one pass.
 ::::

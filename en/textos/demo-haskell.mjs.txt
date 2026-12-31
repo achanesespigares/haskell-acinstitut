@@ -11,8 +11,8 @@ p.por === "hipótesis de inducción"⟹p.por === "induction hypothesis"
 "Caso demostrado" : "Demostrado"⟹"Case proved" : "Proved"
 ya.p.por ? "Por " + ya.p.por + "."⟹ya.p.por ? "By " + ya.p.por + "."
 "Los " + (D.casos.length === 2 ? "dos" : D.casos.length) + " casos están demostrados, y no hay más: "⟹(D.casos.length === 2 ? "Both" : "All " + D.casos.length) + " cases are proved, and there are no others: "
-"Los dos casos están demostrados. Para la lista vacía, vale. Y si vale para una lista, vale para la que tiene un vagón más. Así que vale para <b>todas</b> las listas finitas: de [] se llega a cualquiera enganchando vagones."⟹"Both cases are proved. It holds for the empty list. And if it holds for a list, it holds for the one with one more car. So it holds for <b>all</b> finite lists: from [] you can get to any of them by hooking on cars."
-"Del lado izquierdo se ha llegado al derecho con igualdades. Vale para <b>cualquier</b> valor, porque no se ha usado ninguno."⟹"From the left-hand side you've reached the right-hand side with equalities. It holds for <b>any</b> value, because none in particular has been used."
+"Los dos casos están demostrados. Para la lista vacía, vale. Y si vale para una lista, vale para la que tiene un vagón más. Así que vale para <b>todas</b> las listas finitas: de [] se llega a cualquiera enganchando vagones."⟹"Both cases are proved. It holds for the empty list. And if it holds for a list, it also holds for that list with one more car. So it holds for <b>all</b> finite lists: from [] you can get to any of them by hooking on cars."
+"Del lado izquierdo se ha llegado al derecho con igualdades. Vale para <b>cualquier</b> valor, porque no se ha usado ninguno."⟹"You've gone from the left-hand side to the right-hand side using only equalities. It holds for <b>any</b> value, because none in particular has been used."
 "paso " + n + " de " + total⟹"step " + n + " of " + total
 q(".repro").textContent = "Reproducir";⟹q(".repro").textContent = "Play";
 q(".repro").textContent = "Pausa";⟹q(".repro").textContent = "Pause";

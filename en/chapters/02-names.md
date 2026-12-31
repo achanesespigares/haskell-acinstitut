@@ -12,9 +12,9 @@ subtitle: The scoreboard and the score sheet
 
 A basketball game. At halftime, the home team has 40 points. There are two ways of keeping score.
 
-On the wall is the **scoreboard**, with its lights. A basket goes in, the 40 goes off and the 42 comes on. The 40 no longer exists.
+On the wall is the **scoreboard**, with its lights. A shot goes in, the 40 goes off and the 42 comes on. The 40 no longer exists.
 
-At the table, somebody fills in the **score sheet**. A basket goes in and they write down a new line: minute 21, 42 points. The line before it stays where it is.
+At the table, somebody fills in the **score sheet**. A shot goes in and they write down a new line: minute 21, 42 points. The line before it stays where it is.
 
 Both of them tell the story of the same game. But if you ask at the end “what was the score at halftime?”, only the score sheet knows.
 
@@ -32,7 +32,7 @@ Haskell works like the score sheet. A name says **what** something **is**, and i
 halftime = 40
 ```
 
-There will never be another line saying that `halftime` is something else. And when something changes? You don't erase the old: you give **a new name to the new thing**.
+There will never be another line saying that `halftime` is something else. What about when something changes? You don't erase the old value: you give **a new name to the new one**.
 
 ```text
 minute21 = halftime + 2
@@ -61,7 +61,7 @@ x = x + 1
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/02-names-1.json","config":{"etiqueta":"<<loop>>","idea":"An equality that can't be true. GHC doesn't complain, but it has to be calculated.","titulo":"x is x + 1"}}
+{"archivo":"datos/trazas/02-names-1.json","config":{"etiqueta":"<<loop>>","idea":"An equality that can't be true. GHC doesn't complain, but x still has to be calculated.","titulo":"x is x + 1"}}
 ```
 
 It compiles, because it's correctly written: `x` is an integer, and so is `x + 1`. The problem comes when it has to be calculated. To know the value of `x` you have to add `x + 1`, and to add you need to know the value of `x`. It's a dog chasing its own tail. The program notices and stops: that's the *loop* in the message.
@@ -89,7 +89,7 @@ price = 7
 {"archivo":"datos/trazas/02-names-2.json","config":{"etiqueta":"doesn't compile","idea":"If the order doesn't matter, which of the two prices would count?","titulo":"One name, two values"}}
 ```
 
-`Multiple declarations`, says GHC: it doesn't allow several definitions, and there's a logic to it. In chapter 1 you saw that the order of the lines doesn't matter. So there isn't a “first” one and a “last” one that overrules the other: there are two sentences that contradict each other.
+`Multiple declarations`, says GHC: it doesn't allow several definitions, and there's a logic to it. In chapter 1 you saw that the order of the lines doesn't matter. So there isn't a “first” one and a “last” one that overrules the other: there are two statements that contradict each other.
 
 ### 3 · Writing down instead of erasing
 
@@ -126,9 +126,9 @@ You get 44 and 40. The game has moved on, and the 40 from halftime is still ther
 
 `basket` doesn't change the points it receives. It couldn't even if it wanted to. With the number it's given, it **makes another one**. In Haskell, everything that in other languages is “changing something” is done like this: a function that receives the old and returns the new.
 
-Here you also see a new word, `do`. It lets `main` do several things, one after another. Each one goes on its own line, and they all start at the same column.
+Here you also see a new word, `do`. It lets `main` do several things, one after another. Each one goes on its own line, and they all start in the same column.
 
-### 4 · Names for around the house
+### 4 · Names for internal use
 
 Sometimes, to calculate something, it's handy to give an intermediate step a name. You buy three units of a product and get a tenth off:
 
@@ -149,11 +149,11 @@ main = print (toPay 20)
 
 You can read it straight through, `where` included, like a math problem: you have to pay the total minus the discount, **where** the total is the price times 3 and the discount is a tenth of the total.
 
-The important part goes on top, and the details, below. The order, as you know, doesn't matter.
+The important part goes on top, and the details go below. The order, as you know, doesn't matter.
 
 Two more things:
 
-- **Indentation counts.** What goes below `where` has to be further to the right than `toPay`, and all its lines, at the same column. That's how Haskell knows what belongs to what.
+- **Indentation counts.** What goes below `where` has to be farther to the right than `toPay`, and all its lines have to start in the same column. That's how Haskell knows what belongs to what.
 - **Behind closed doors.** `total` and `discount` are known only inside `toPay`. If `main` asked for `discount`, GHC would say `Variable not in scope`: out there, nobody has defined it.
 
 There's another way of saying the same thing, with `let … in`, which puts the names first:
@@ -192,13 +192,13 @@ main = do
 {"archivo":"datos/trazas/02-names-5.json","config":{"etiqueta":"shadowing","idea":"There's one price for the whole program and another that only exists inside double.","titulo":"Two with the same name"}}
 ```
 
-It compiles, and it prints 14 and 100. They don't contradict each other because they live in different places: one works for the whole program, and the other, only inside `double`. It's like having a classmate and a neighbor who are both called Ana: in class, “Ana” is your classmate.
+It compiles, and it prints 14 and 100. They don't contradict each other because they live in different places: one works for the whole program, and the other works only inside `double`. It's like having a classmate and a neighbor who are both called Ana: in class, “Ana” is your classmate.
 
-Inside `double`, the inner name **shadows** the outer one. It doesn't change it: it covers it up. Once you're out, `price` is still 100.
+Inside `double`, the inner name **shadows** the outer one. It doesn't change the outer one: it just covers it up. Once you're out, `price` is still 100.
 
 ### 6 · You can always substitute
 
-The fact that nothing changes looks like a limitation. It is, in fact, what makes the board work.
+It may look like a limitation that nothing changes. Actually, it's what makes the board work.
 
 Look at this Python function. Each time you call it, it gives you the next number:
 
@@ -211,7 +211,7 @@ def bump():
     return count
 ```
 
-`bump() + bump()` gives 3, because the first time it's 1 and the second time, 2. But `2 * bump()` gives 2. Anybody would say that adding something to itself is multiplying it by two, and here it isn't.
+`bump() + bump()` gives 3, because the first call gives 1 and the second gives 2. But if you start again with `count` at 0, `2 * bump()` gives 2. Anybody would say that adding something to itself is multiplying it by two, and here it isn't.
 
 In Haskell it is, always. A function, given the same thing, **always gives the same thing**. That's why you can replace a name with its value, or `f 3 + f 3` with `2 * f 3`, without looking at anything else: not at what has happened before, nor at how many times `f` has been called. This is called **referential transparency**. The name is scary, but you already know it: it's what makes it possible for each line on the board to start with an =.
 
@@ -230,12 +230,12 @@ ones = 1 : ones
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/02-names-6.json","config":{"etiqueta":"in depth","idea":"ones is a list: a 1 and, behind it, ones. Look at how it ends up in memory.","titulo":"A list of ones"}}
+{"archivo":"datos/trazas/02-names-6.json","config":{"etiqueta":"in depth","idea":"ones is a list: a 1 and, after it, ones. Look at how it ends up in memory.","titulo":"A list of ones"}}
 ```
 
 The colon, `:`, puts an item at the front of a list. So `ones` is a 1 followed by… `ones`. That is, 1, 1, 1, 1… endlessly.
 
-The difference with `x = x + 1` is subtle. To know what the **first** item of `ones` is, you don't need anything else: it's a 1, it's written right there. The rest can wait. With `x`, on the other hand, there's nothing you know to begin with. A definition that chases its own tail works if, before it starts running, it **hands something over**.
+The difference from `x = x + 1` is subtle. To know what the **first** item of `ones` is, you don't need anything else: it's a 1, written right there. The rest can wait. With `x`, on the other hand, there's nothing you know to begin with. A definition that chases its own tail works if, before it gets back to itself, it **hands something over**.
 
 And look at the memory: the infinite list takes up a single box, which leads back to itself.
 
@@ -257,7 +257,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. Lean takes Haskell's idea on
 ## Connections
 
 - **Mathematics.** When a proof starts with “let *n* be a prime number”, that *n* doesn't change halfway down the page. If another number is needed, it gets another name. Haskell does the same.
-- **Accounting.** The score sheet isn't just a basketball thing. Spain's [Commercial Code](https://www.boe.es/buscar/act.php?id=BOE-A-1885-6627), in its article 29, asks for account books to be kept in order of date and with nothing crossed out or scraped off. What's written down stays written down.
+- **Accounting.** The score sheet isn't just a basketball thing. Spain's [Commercial Code](https://www.boe.es/buscar/act.php?id=BOE-A-1885-6627), in Article 29, requires account books to be kept in date order, with nothing crossed out or scraped off. What's written down stays written down.
 - **Computing.** Programs that store versions of a piece of work, such as Git, are score sheets too: each version is new, and the earlier ones are still there in case you have to go back.
 
 ```{anywidget} ../widgets/hilo.mjs
@@ -299,7 +299,7 @@ ghci> 2 ^ 100 :: Int
      print x
    ```
 
-2. **Free throw.** Add to the game a function `freeThrow`, which adds 1 point, and a line of the score sheet, `minute23`, in which a free throw goes in after minute 22. Make the program print only the result at minute 23.
+2. **Free throw.** Add two things to the game: a function `freeThrow`, which adds 1 point, and a line of the score sheet, `minute23`, in which a free throw goes in after minute 22. Make the program print only the result at minute 23.
 
 3. **What fails?** Say what happens with each one and why. In (b), think first about whether any number satisfies the equation.
 
@@ -333,7 +333,7 @@ ghci> 2 ^ 100 :: Int
 :class: afondo
 7. **The blinker.** Define an infinite list, `blinker`, which is `True`, `False`, `True`, `False`… and talks about itself, like `ones`. Print its first five items.
 
-8. **The next one.** Why can't you write in Haskell a function `bump` like the one in Python, which gives a different number each time it's called? What would it have to receive to be able to do something similar?
+8. **The next one.** Why can't you write a Haskell function like Python's `bump`, which gives a different number each time it's called? What would it have to receive to be able to do something similar?
 ::::
 
 ## Answers
@@ -376,7 +376,7 @@ ghci> 2 ^ 100 :: Int
    = 80
    ```
 
-   The two `8 * 5` are the same calculation, the one for `total`, and that's why they change at the same time.
+   The two `8 * 5`s are the same calculation, the one for `total`, and that's why they change at the same time.
 
 6. One name for each moment:
 

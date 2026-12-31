@@ -28,7 +28,7 @@ Choose your route here. Your choice is remembered throughout the book, and you c
 
 The book is complete. It starts with [How to read this book](chapters/00-how-to-read.md), and then come the chapters: [GHC and GHCi](chapters/01-ghci.md), [Names that don't change](chapters/02-names.md), [Types and numbers](chapters/03-types.md), [Deciding: guards and patterns](chapters/04-deciding.md), [Repeating without loops: recursion](chapters/05-recursion.md), [Lists](chapters/06-lists.md), [Functions that receive functions](chapters/07-map-filter.md), [Folding](chapters/08-folding.md), [Partial application and composition](chapters/09-partial-application.md), [Proving with equalities](chapters/10-proving.md), [`data`: sums and products](chapters/11-data.md), [`Maybe` and `Either`](chapters/12-maybe-either.md), [Trees](chapters/13-trees.md), [Type classes](chapters/14-classes.md), [`Map` and `Set`](chapters/15-map-set.md), [Laziness](chapters/16-laziness.md), [Infinite lists](chapters/17-infinite-lists.md), [When laziness is expensive](chapters/18-space-leaks.md), [Talking to the world: `IO`](chapters/19-io.md), [`Functor` and `Applicative`](chapters/20-functor.md), [Monads](chapters/21-monads.md), [Modules and Cabal](chapters/22-modules.md), [Testing with QuickCheck](chapters/23-quickcheck.md), [Several things at once: STM](chapters/24-stm.md), [Performance: measuring](chapters/25-measuring.md) and the two projects, [Counting words](chapters/26-words.md) and [A differentiation machine](chapters/27-differentiating.md).
 
-To try your own programs and watch them think step by step, there is the [Lab](chapters/lab.md).
+To try your own programs and watch them think step by step, go to the [Lab](chapters/lab.md).
 
 The 27 chapters, part by part:
 

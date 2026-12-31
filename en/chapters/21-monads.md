@@ -12,7 +12,7 @@ subtitle: The scavenger hunt
 
 In a scavenger hunt, each stop hides the clue to the next one. You solve the riddle at the fountain and it tells you where the bench is; on the bench there's an envelope that sends you to the newsstand. You can't go to the newsstand without having been to the bench: you wouldn't know that you have to go there.
 
-And if you get no clue at one of the stops, the hunt is over for you. Nobody lets you go on “just in case”. There's nothing to go on with.
+And if you get no clue at one of the stops, the hunt is over for you. Nobody lets you go on “just in case”. You have nothing to go on.
 
 ## The question
 
@@ -22,7 +22,7 @@ How do you chain steps that can fail, when each one uses what the previous one g
 
 ## The idea
 
-:::{important} `>>=`: with whatever comes out, go on
+:::{important} `>>=`: take what you get and go on
 `>>=` (read “bind”) receives a container and a function that, with what's inside, makes **another container**:
 
 `(>>=) :: Monad m => m a -> (a -> m b) -> m b`
@@ -32,14 +32,14 @@ For `Maybe` it's two equations. If `Nothing` arrives, it's over. If `Just x` arr
 A **monad** is a container with `>>=` and with `return`, which puts in a value without doing anything else. `Maybe`, `Either e`, lists, and `IO` are monads. And the `do` from chapter 19 is another way of writing `>>=`: it works for all of them.
 :::
 
-`>>=` is the `chain` from exercise 8 of chapter 12, under another name. There you wrote it by hand for `Maybe`; here each container brings its own, just as it brought its `fmap`.
+`>>=` is the `chain` from exercise 8 of chapter 12, under another name. There you wrote it by hand for `Maybe`; here each container comes with its own, just as it came with its `fmap`.
 
 ## Building it
 
 ### 1 · The staircase, without a staircase
 
 :::{tip} Predict
-With `"Lu"`, both searches find something. With `"Pepe"`, the first one fails. Does it ever look at the contacts?
+With `"Lu"`, both searches find something. With `"Pepe"`, the first one fails. Does the program ever look at the contacts?
 :::
 
 ```haskell
@@ -177,7 +177,7 @@ main = getLine >>= putStrLn
 {"archivo":"datos/trazas/21-monads-4.json","entrada":"echo\n","config":{"etiqueta":"IO","idea":">>= carries out the first action and passes whatever it gives to the function, which makes the next action.","titulo":"Reading and repeating"}}
 ```
 
-It writes `echo`. `>>=` carries out `getLine`, takes the text, and gives it to `putStrLn`, which uses it to make the next action. It's the `x <- getLine` from chapter 19, without writing the `x`.
+It prints `echo`. `>>=` carries out `getLine`, takes the string, and gives it to `putStrLn`, which uses it to make the next action. It's the `x <- getLine` from chapter 19, without writing the `x`.
 
 The scavenger hunt works just as well here: each stop is an action, and the clue is what it gives. In `Maybe` the hunt ends with a `Nothing`; in `IO`, with an error, like the `divide by zero` in chapter 19.
 
@@ -195,11 +195,11 @@ gives `Just (Just "600 333 444")`. To remove a bag there's `join`, from the modu
 m >>= f  =  join (fmap f m)
 ```
 
-And the other way around, `fmap` comes from `>>=` and `return`: `fmap f m = m >>= \x -> return (f x)`. Every monad is a functor, and that's why GHC asks for an instance of `Monad` to have the ones for `Functor` and `Applicative` too.
+And the other way around, you can get `fmap` from `>>=` and `return`: `fmap f m = m >>= \x -> return (f x)`. Every monad is a functor, and that's why GHC asks for an instance of `Monad` to have the ones for `Functor` and `Applicative` too.
 
 ### 6 · Lists: every combination
 
-In a list, `>>=` applies the function to each item and joins all the lists that come out. The `do` then gives every combination:
+In a list, `>>=` applies the function to each item and joins all the lists it gets. So the `do` gives every combination:
 
 ```text
 do
@@ -208,7 +208,7 @@ do
   return (n, c)
 ```
 
-gives `[(1,'a'),(1,'b'),(2,'a'),(2,'b')]`. It's the same as the comprehension `[(n, c) | n <- [1, 2], c <- "ab"]`. And not by coincidence: in 1990, Philip Wadler showed that list comprehensions can be generalized to any monad. A list is a scavenger hunt in which each stop gives several clues, and all of them are followed.
+gives `[(1,'a'),(1,'b'),(2,'a'),(2,'b')]`. It's the same as the comprehension `[(n, c) | n <- [1, 2], c <- "ab"]`. And that's no coincidence: in 1990, Philip Wadler showed that list comprehensions can be generalized to any monad. A list is a scavenger hunt in which each stop gives several clues, and you follow all of them.
 
 ::::{div}
 :class: afondo
@@ -234,7 +234,7 @@ The first one, for `Maybe`, takes two lines: `return x >>= f` is `Just x >>= f`,
 {"archivo":"datos/demos/21-monads-2.json","config":{"etiqueta":"third law","idea":"In the Just x case, both sides get to f x >>= g. On the right side, a lambda has to be applied backward."}}
 ```
 
-In mathematics, a monad is a structure from category theory that satisfies these same laws, written in a different way. Saunders Mac Lane summed it up in a sentence that has become famous in Haskell: a monad is a monoid in the category of endofunctors. The monoid is the thing about addition from before: an associative operation with an element that does nothing.
+In mathematics, a monad is a structure from category theory that satisfies these same laws, written in a different way. Saunders Mac Lane summed it up in a sentence that has become famous in Haskell: a monad is a monoid in the category of endofunctors. The monoid is what we just saw with addition: an associative operation with an element that does nothing.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -251,7 +251,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. Python doesn't chain: you ch
 
 ## Connections
 
-- **History.** Monads were born in algebraic topology: Roger Godement used them in 1958 under the name “standard construction”, and later they were called “triples”. The name “monad” was proposed by Jean Bénabou in 1967, after a meeting of category theorists in Oberwolfach. Eugenio Moggi brought them to programming languages in *Computational lambda-calculus and monads* (LICS, 1989), as a way of describing effects: failing, keeping a state, talking to the world. Philip Wadler brought them to functional programming, with *Comprehending monads* (1990) and *The essence of functional programming* (POPL, 1992). Haskell 1.3, in 1996, made monadic input and output and the `do` notation official.
+- **History.** Monads started out in algebraic topology: Roger Godement used them in 1958 under the name “standard construction”, and later they were called “triples”. The name “monad” was proposed by Jean Bénabou in 1967, after a meeting of category theorists in Oberwolfach. Eugenio Moggi brought them to programming languages in *Computational lambda-calculus and monads* (LICS, 1989), as a way of describing effects: failing, keeping a state, talking to the world. Philip Wadler brought them to functional programming, with *Comprehending monads* (1990) and *The essence of functional programming* (POPL, 1992). Haskell 1.3, in 1996, made monadic input and output and the `do` notation official.
 - **Mathematics.** Mac Lane's sentence is in his book *Categories for the Working Mathematician* (1971). The joke “what's the problem?” that usually goes with it isn't his: it's from a humorous history of programming languages. The serious part is the idea: a monoid is an associative operation with an identity, like addition with 0 or joining lists with `[]`, and a monad is the same thing, but with steps of a calculation instead of numbers.
 - **Composing steps.** The three laws say that chaining steps with `>>=` behaves like composing functions with the dot from chapter 9: there's a step that does nothing (`return`, like `id`), and how you group them makes no difference. A monad is a way of composing functions that, besides giving a result, can fail, give several results, or touch the world.
 

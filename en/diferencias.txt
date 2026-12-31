@@ -1,31 +1,43 @@
 # Lo que se ha adaptado en vez de traducir, y por qué. Formato de compara.py: «archivo inglés | qué | por qué».
 # Con «qué» = una de las cuentas de compara.py (cifras, párrafos…), esa cuenta deja de comprobarse en ese capítulo; con «texto», solo se anota.
 # «Corregido un error del original» quiere decir que el español sigue igual: están todos en erratas-original.md.
+00-how-to-read.md | texto | Se dice que lo que se comprueba en cada cambio es la edición española, y que los programas en inglés han pasado las mismas dos comprobaciones. Las tarjetas con «(in Spanish)» son de libros que aún no están en inglés; la frase del borde discontinuo ya no describe nada (error del original).
 01-ghci.md | cifras | La columna del error es la 12 y no la 11, porque «double» tiene una letra más que «doble».
-01-ghci.md | texto | Se quita que los mensajes de GHC están en inglés, y la traducción de «expected», «actual», «divide by zero» y «main».
-02-names.md | cifras | Se dice qué es el IVA («the tax on sales in Spain, 21%»), que en inglés no se da por sabido.
-02-names.md | texto | Se quita la traducción de «loop», «Multiple declarations» y «where». `siguiente` es `bump`.
-03-types.md | texto | Se quita la traducción de los nombres de los tipos y de los mensajes de GHC.
-04-deciding.md | cifras | Se dice que en España las notas van de 0 a 10 y se aprueba con un 5.
+01-ghci.md | texto | Se quita que los mensajes de GHC están en inglés, y la traducción de «expected», «actual», «divide by zero» y «main». Corregido un error del original: C se para en la división solo si se compila sin optimizar.
+02-names.md | cifras | Se dice qué es el IVA («VAT is a sales tax; in Spain it's usually 21%»), que en inglés no se da por sabido.
+02-names.md | texto | Se quita la traducción de «loop», «Multiple declarations» y «where». `siguiente` es `bump`. Corregido un error del original: `2 * bump()` da 2 si se empieza otra vez con `count` a 0.
+03-types.md | texto | Se quita la traducción de los nombres de los tipos y de los mensajes de GHC. Corregido un error del original: `Char` es un carácter, no una letra.
+04-deciding.md | cifras | Se dice que en España las notas van de 0 a 10 y se aprueba con un 5. Y que los grados del ejemplo son Celsius.
 05-recursion.md | cifras | «580 000 millones de años» son «580 billion years».
 06-lists.md | cifras | «los años 50» son «the 1950s».
-06-lists.md | texto | El ejemplo de contar letras es «saga» y no «casa»: la misma forma y los mismos pasos.
-07-map-filter.md | texto | «hello» y no «hola»: una letra más en las cuentas que la miden, vueltas a ejecutar.
+06-lists.md | texto | El ejemplo de contar letras es «saga» y no «casa»: la misma forma y los mismos pasos. Corregido un error del original: para llegar a un gen, la célula no recorre la cadena desde un extremo.
+07-map-filter.md | texto | «hello» y no «hola»: una letra más en las cuentas que la miden, vueltas a ejecutar. Corregidos tres errores del original: `todas` no es del capítulo 6; lo de `filter (< 5) [1 ..]` pasa en GHCi, no en un programa compilado; y el ejemplo de `a` y `b` es de dos tipos iguales.
+08-folding.md | texto | Corregidos dos errores del original: las restas de la tabla, en Lean, son con `Int`; y otras cuentas no siempre dan distinto por los dos lados (el producto da lo mismo).
 09-partial-application.md | cifras | «1.º de Bachillerato» es «11th grade». Corregido un error del original: en el capítulo 2, `precio` no vale 12.
-09-partial-application.md | texto | Corregidos dos errores más del original: `(f . g) x = f (g x)` es f ∘ g, no g ∘ f; y lo que hace `flip (:)`.
+09-partial-application.md | texto | Corregidos dos errores más del original: `(f . g) x = f (g x)` es f ∘ g, no g ∘ f; y lo que hace `flip (:)`. Y en el visualizador 4, la suma se hace antes que el producto, pero no «lo de dentro primero».
+10-proving.md | texto | Corregido un error del original: el paso 8 no es el único que no sale de una ecuación (hay dos de álgebra). Y GHC no avisa de que la regla sea falsa, que no es lo mismo que no protestar.
+11-data.md | texto | Corregidos dos errores del original: Hope se creó en Edimburgo, pero no se presentó allí; y `next` y `name` no hacen lo mismo.
 12-maybe-either.md | cifras | Corregido un error del original: ``7 `div` 0`` paraba el programa en el capítulo 1, no en el 3.
-14-classes.md | texto | El ejercicio 1 es «el semáforo en minúsculas» en vez de «en español».
-15-map-set.md | texto | Las palabras contadas son the, cat, the, tree, y las letras, las de «data»: los mismos pasos y las mismas cuentas que «la casa la luz» y «pala».
+13-trees.md | cifras | En la solución 6 se nombra el 30 una vez menos. Corregidos dos errores del original: 1, 3, 7, 15 no se doblan (se doblan y se suma uno), y la ecuación que se cita es la primera guarda.
+14-classes.md | cifras | En la solución 6, «todo por 0 es 0» va también en cifras.
+14-classes.md | texto | El ejercicio 1 es «el semáforo en minúsculas» en vez de «en español». Corregidos dos errores del original: el orden en que `foldr` recorre el árbol, y que `mod` puede dar 0.
+15-map-set.md | texto | Las palabras contadas son the, cat, the, tree, y las letras, las de «data»: los mismos pasos y las mismas cuentas que «la casa la luz» y «pala». Corregidos tres errores del original: para contar las letras de «abracadabra» no sirve `count` tal cual; `fmap fst` saca el nombre de la pareja, no del `Just`; y el tamaño que guarda cada nodo lo cuenta también a él.
 16-laziness.md | cifras | «A finales de los ochenta» es «at the end of the 1980s». Se quita que «thunk» y «weak head normal form» son los nombres en inglés.
 17-infinite-lists.md | cifras | «de 7 en 7» es «by 7s».
-17-infinite-lists.md | texto | La palabra que se numera es «word», con las mismas cuatro letras que «hola».
-18-space-leaks.md | cifras | `THUNK` ya tiene nombre desde el capítulo 16: se cita ese capítulo en vez de explicarlo otra vez.
-19-io.md | texto | Se teclea «noon» en vez de «oso»: una letra más, y un paso más en el visualizador 4. En la grieta, los números de un árbol, no sus hojas (error del original). Y «los quince capítulos anteriores» son «the previous chapters».
-20-functor.md | texto | El correo del ejercicio 6 es de example.com.
+17-infinite-lists.md | texto | La palabra que se numera es «word», con las mismas cuatro letras que «hola». «Haskell books often call it…» en vez de «en todos los libros de Haskell». Corregidos tres errores del original: `zip` llega a pedir el quinto número, en la criba un compuesto se para en el primer filtro que lo divide, y Newton empieza con un número positivo.
+18-space-leaks.md | cifras | `THUNK` ya tiene nombre desde el capítulo 16: se cita ese capítulo en vez de explicarlo otra vez. Corregido un error del original: los `THUNK` del perfil son más del 90 %, no siempre del 95.
+19-io.md | texto | Se teclea «noon» en vez de «oso»: una letra más, y un paso más en el visualizador 4. En la grieta, los números de un árbol, no sus hojas (error del original). Y «los quince capítulos anteriores» son «the previous chapters». `()` se lee «unit», que es su nombre en inglés. En la solución 1, el recado va en otro papel, no en la lista. En la 4, se dice que el mensaje sale con `main :: IO ()` encima (error del original).
+20-functor.md | texto | El correo del ejercicio 6 es de example.com. Corregido un error del original: la que no usa `(* 2)` es la primera ecuación, no la segunda línea.
 21-monads.md | cifras | Corregido un error del original: `concat` no sale en el capítulo 8 («the library's `concat`»).
-22-modules.md | texto | Corregido un error del original: `hiding` no había salido antes en el libro. La columna del error de `Bad.hs` es la 24, por el largo de `PiggyBank`.
+22-modules.md | texto | Corregido un error del original: `hiding` no había salido antes en el libro. La columna del error de `Bad.hs` es la 24, por el largo de `PiggyBank`. Lo de que ninguna hucha queda por debajo de cero vale mientras las cuentas quepan en un `Int` (error del original).
 23-quickcheck.md | cifras | La letra que se pierde es la é de «café» (`\233`) en vez de la ñ de «ñu» (`\241`), y en el ejercicio 4, la ï de «naïve idea» (`\239`). En el visualizador 4 hay más pasos porque la palabra es más larga.
-25-measuring.md | texto | Los tiempos son los del original, medidos en su máquina de pruebas: el programa es el mismo con otros nombres. Aquí se ha comprobado cada comparación (cuál tarda más y cuánto), no los segundos.
+23-quickcheck.md | texto | Corregido un error del original: para que todos los productos cruzados den 0 hace falta `Fraction 0 0`, no basta con el denominador.
+24-stm.md | cifras | En el ejercicio 7 se dice con cuánto empieza cada hucha (100 euros), que en el original falta.
+24-stm.md | texto | Corregidos tres errores del original: dos de las cinco salidas son iguales, el GIL no garantiza nada, y una `TVar` se puede crear y leer fuera de una transacción.
+25-measuring.md | cifras | Tres cifras más: se repite el 97,5, se cita el apartado 2 en la solución 3, y «unas ochenta» va en cifras.
+25-measuring.md | texto | Los tiempos son los del original, medidos en su máquina de pruebas: el programa es el mismo con otros nombres. Aquí se ha comprobado cada comparación (cuál tarda más y cuánto), no los segundos. Corregidos dos errores del original: el capítulo 24 no cuenta que `-O1` quite la carrera, y el 62,6 % de `count` es del total.
 26-words.md | cifras | El año de la traducción de John Ormsby (1885).
 26-words.md | párrafos | Dos más: de quién es la traducción del Quijote y que no hace falta saber español. Se cuenta el texto en español, como en los otros libros, y cada palabra que importa lleva al lado lo que significa.
+26-words.md | texto | Corregidos tres errores del original: en el texto no sale `sancho` en minúscula, sino `SANCHO`; son entre seis y siete veces más que C y Rust; y el perfilador no reparte el tiempo a medias, sino dos tercios para el `Map` y uno para partir el texto (medido aquí). `LC_ALL=C` es una configuración, no una terminal.
+27-differentiating.md | cifras | «los unos» y «los ceros» son «the 1s» y «the 0s». Corregido un error del original: la mónada es `ReadP`, no un analizador.
 index.md | texto | El párrafo del laboratorio va antes de «The 27 chapters, part by part:», para no separarlo de su tabla. Se dice que lo que se cita es la edición española. Los libros de la colección que no están en inglés llevan «(in Spanish)».

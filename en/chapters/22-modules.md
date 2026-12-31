@@ -12,7 +12,7 @@ subtitle: The coffee machine
 
 In the office there's a coffee machine. On the outside it has a panel with four buttons: black, with a splash of milk, latte, and hot water. Inside it has a boiler, a pump, tubes, and a grinder that nobody sees.
 
-It's an advantage that they can't be seen. The technician can change the pump on a Tuesday, and on Wednesday the latte button still gives you a latte. Nobody has to learn anything new. And the machine doesn't make the coffee beans: they arrive in sacks from a supplier, with a label that says which coffee it is and from which batch.
+Not seeing them is an advantage. The technician can change the pump on a Tuesday, and on Wednesday the latte button still gives you a latte. Nobody has to learn anything new. And the machine doesn't make the coffee beans: they arrive in sacks from a supplier, with a label that says which coffee it is and from which batch.
 
 ## The question
 
@@ -36,7 +36,7 @@ You've been using modules since chapter 1 without writing them. Each program was
 
 ## Building it
 
-In this chapter the programs have several files, so there's no board: the visualizers work with a single file. Instead, each terminal block is what GHC 9.14.2 printed when it really compiled and ran them.
+In this chapter the programs have several files, so there's no board: the viewers work with a single file. Instead, each terminal block is what GHC 9.14.2 printed when it really compiled and ran them.
 
 ### 1 · Two files
 
@@ -178,7 +178,7 @@ Book.hs:1:8: error: [GHC-28623]
 $ cabal init count --non-interactive
 ```
 
-which leaves a folder `count` with `app/Main.hs`, a `CHANGELOG.md`, a `README.md`, and the card `count.cabal`. The card that `cabal init` writes has more than you need here: the license, the author, the compiler warnings. With just what's needed, and with the two modules from section 1 in the `app` folder, it looks like this:
+which creates a folder `count` with `app/Main.hs`, a `CHANGELOG.md`, a `README.md`, and the card `count.cabal`. The card that `cabal init` writes has more than you need here: the license, the author, the compiler warnings. With just what's needed, and with the two modules from section 1 in the `app` folder, it looks like this:
 
 ```text
 cabal-version:      3.18
@@ -216,7 +216,7 @@ $ echo "The cat, the tree. THE CAT!" | cabal run count
 [("cat",2),("the",3),("tree",1)]
 ```
 
-If `other-modules` is missing from the card, it compiles all the same, but GHC warns you that there's a module the card doesn't name:
+If `other-modules` is missing from the card, the program still compiles, but GHC warns you that there's a module the card doesn't name:
 
 ```text
 <no location info>: warning: [GHC-32850] [-Wmissing-home-modules]
@@ -272,7 +272,7 @@ howMuch :: PiggyBank -> Int
 howMuch (PiggyBank m) = m
 ```
 
-`newtype` is a `data` with just one constructor and just one piece of data: for GHC, a `PiggyBank` is an `Int` under another name, at no cost when it runs, but you can't mix up the two types. And the panel says `PiggyBank`, the type, but not `PiggyBank(..)`, which would be the type **with** its constructor. From the outside you can have a piggy bank, but you can't make one by hand:
+`newtype` is a `data` with just one constructor and just one piece of data: for GHC, a `PiggyBank` is an `Int` under another name, with no cost at runtime, but you can't mix up the two types. And the panel says `PiggyBank`, the type, but not `PiggyBank(..)`, which would be the type **with** its constructor. From the outside you can have a piggy bank, but you can't make one by hand:
 
 ```text
 main :: IO ()
@@ -290,7 +290,7 @@ Bad.hs:4:24: error: [GHC-01928]
     • Illegal term-level use of the type constructor ‘PiggyBank’
 ```
 
-The only way to get a piggy bank is with `empty`, `putIn`, and `takeOut`, and none of them leaves the balance below zero. So **no piggy bank** in any program will ever have a negative balance. The module guarantees it, once and for all, instead of every function that uses it having to check.
+The only way to get a piggy bank is with `empty`, `putIn`, and `takeOut`, and none of them leaves the balance below zero, as long as the numbers fit in an `Int`. So **no piggy bank** in any program will ever have a negative balance. The module guarantees it, once and for all, instead of every function that uses it having to check.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -307,7 +307,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, `__all__` only de
 
 ## Connections
 
-- **History.** The idea that a module should hide its decisions is David Parnas's, in *On the criteria to be used in decomposing systems into modules* (Communications of the ACM, December 1972). His advice: don't split a program by steps, but by **secrets**. Each module keeps a decision that may change, like `clean` in section 2 or the `Int` in the piggy bank. Cabal was born from a talk by Isaac Jones in 2003, and its proposal was signed, together with him, by Simon Peyton Jones, Simon Marlow, Malcolm Wallace, and Ross Paterson. The first version came out in 2005.
+- **History.** The idea that a module should hide its decisions comes from David Parnas, in *On the criteria to be used in decomposing systems into modules* (Communications of the ACM, December 1972). His advice: don't split a program by steps, but by **secrets**. Each module keeps a decision that may change, like `clean` in section 2 or the `Int` in the piggy bank. Cabal grew out of a talk by Isaac Jones in 2003, and its proposal was signed, together with him, by Simon Peyton Jones, Simon Marlow, Malcolm Wallace, and Ross Paterson. The first version came out in 2005.
 - **Mathematics.** A theorem is a panel: to use the Pythagorean theorem you don't need to repeat its proof, only to know what it says and when it holds. The proof is what's inside, and it can be improved without changing any of the books that use it. The laws in chapters 20 and 21 are just that: what the panel promises.
 - **Versions.** Version numbers are a promise between whoever writes a package and whoever uses it. `^>=0.8` says which promise you accept. If somebody breaks it, the program stops compiling instead of failing silently.
 
@@ -343,9 +343,9 @@ What if the computer tried a thousand random texts, and told you the first one t
 
 4. **Where does it go?** In which folder and with what file name does the module `Book.Cleaning.Accents` go?
 
-5. **Bounds.** With `build-depends: containers ^>=0.8`, is version 0.8.1 all right? And 0.9? And 0.7.2?
+5. **Bounds.** With `build-depends: containers ^>=0.8`, does version 0.8.1 fit? What about 0.9? And 0.7.2?
 
-6. **A module of your own.** Write a module `Temperature` that exports `toFahrenheit :: Double -> Double` and lets nothing else be seen, and a `Main` that prints `toFahrenheit 100`.
+6. **A module of your own.** Write a module `Temperature` that exports `toFahrenheit :: Double -> Double` and hides everything else, and a `Main` that prints `toFahrenheit 100`.
 
 ::::{div}
 :class: afondo
@@ -358,7 +358,7 @@ What if the computer tried a thousand random texts, and told you the first one t
 
 1. *Variable not in scope: frequencies* (GHC-88464). `Words.hs` does export it, but `Main` only asked for `wordsIn`. All you have to do is change the `import` line: `import Words (frequencies, wordsIn)`.
 
-2. It lets everything be seen, `clean` too. Then another module could use it, and changing it would no longer be a matter for `Words.hs` alone: you'd have to check everyone who uses it. Without a list, the panel has all the tubes in plain view.
+2. It lets others see everything, `clean` too. Then another module could use it, and changing it would no longer be a matter for `Words.hs` alone: you'd have to check everyone who uses it. Without a list, the panel has all the tubes in plain view.
 
 3. There are two `lookup`s in view, the one from the `Prelude` and the one from `Data.Map`. With a prefix:
 

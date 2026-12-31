@@ -24,7 +24,7 @@ Can a program notice that a calculation is wrong without actually doing it?
 
 ## The idea
 
-In Haskell, **everything has a type**. A type is to a value what a unit is to a quantity: it says what kind of thing it is. `"hello"` is a `String`, a text. `True` is a `Bool`. `2.5` is a `Double`, a number with decimals.
+In Haskell, **everything has a type**. A type is to a value what a unit is to a quantity: it says what kind of thing it is. `"hello"` is a `String`, a piece of text. `True` is a `Bool`. `2.5` is a `Double`, a number with decimals.
 
 And functions say in their signature which type they ask for and which type they give:
 
@@ -32,10 +32,10 @@ And functions say in their signature which type they ask for and which type they
 length :: String -> Int
 ```
 
-You read it like this: “`length` receives a text and returns an integer”. That's enough to know how the pieces can be put together, just as you know that kilometers divided by hours gives kilometers per hour.
+You read it like this: “`length` receives a string and returns an integer”. That's enough to know how the pieces can be put together, just as you know that kilometers divided by hours gives kilometers per hour.
 
 :::{important} GHC checks the types before calculating anything
-Before creating the program, GHC works out the type of each piece and checks whether they all fit. If one of them doesn't, there's no program. Type errors don't show up when the program is already working: they show up before.
+Before creating the program, GHC works out the type of each piece and checks whether they all fit. If one of them doesn't, there's no program. Type errors don't show up once the program is already running: they show up before that.
 :::
 
 ## Building it
@@ -63,8 +63,8 @@ The types you'll use most:
 | `Integer` | an integer, as big as it needs to be | `7`, `1267650600228229401496703205376` |
 | `Double` | a number with decimals | `2.5`, `7.0` |
 | `Bool` | true or false | `True`, `False` |
-| `Char` | a letter, in single quotes | `'a'`, `'?'` |
-| `String` | a text, in double quotes | `"hello"`, `""` |
+| `Char` | a character (a letter, a sign…), in single quotes | `'a'`, `'?'` |
+| `String` | a piece of text, in double quotes | `"hello"`, `""` |
 
 The double colon, `::`, is read “is of type”.
 
@@ -85,22 +85,22 @@ main = print short
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/03-types-1.json","evaluador":{"tipos":"short"},"config":{"etiqueta":"types","idea":"What type each piece has, and how they join. Each color is a type.","titulo":"Is it a short text?"}}
+{"archivo":"datos/trazas/03-types-1.json","evaluador":{"tipos":"short"},"config":{"etiqueta":"types","idea":"What type each piece has, and how they join. Each color is a type.","titulo":"Is it a short string?"}}
 ```
 
-It's a `Bool`. The pieces fit together like those of a jigsaw puzzle: what comes out of one has to be what the next one asks for.
+It's a `Bool`. The types fit together like the pieces of a jigsaw puzzle: what comes out of one has to be what the next one asks for.
 
 (The types come from GHC. The order, from the small pieces to the big ones, is ours, so that it's easy to see.)
 
-When a function receives several things, its signature has several arrows. The last type is always the result, and the others, what it asks for:
+When a function receives several things, its signature has several arrows. The last type is always the result, and the others are what it asks for:
 
 | Signature | How you read it |
 |---|---|
 | `double :: Int -> Int` | receives an integer and returns an integer |
 | `hypotenuse :: Double -> Double -> Double` | receives two numbers with decimals and returns another one |
-| `copies :: Int -> String -> String` | receives an integer and a text, and returns a text |
+| `copies :: Int -> String -> String` | receives an integer and a string, and returns a string |
 
-Why an arrow between the things it asks for and then another arrow, instead of a comma? There's an explanation, and it's a beautiful one. It comes in chapter 9.
+Why is there an arrow between one thing it asks for and the next, instead of a comma? There's an explanation, and it's a beautiful one. It comes in chapter 9.
 
 ### 3 · When they don't fit
 
@@ -119,15 +119,15 @@ main = print half
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/03-types-2.json","evaluador":{"tipos":"half"},"config":{"etiqueta":"doesn't fit","idea":"The calculation looks innocent. Follow the types until two colors don't match.","notas":{"4":"Division, <code>/</code>, works with numbers with decimals."},"titulo":"Half the letters"}}
+{"archivo":"datos/trazas/03-types-2.json","evaluador":{"tipos":"half"},"config":{"etiqueta":"doesn't fit","idea":"The calculation looks innocent. Follow the types until two colors don't match.","notas":{"4":"Division, <code>/</code>, works on numbers with decimals."},"titulo":"Half the letters"}}
 ```
 
-It doesn't compile. Division, `/`, works with numbers with decimals, and `length` gives an integer. It's like adding kilometers and meters: both are distances, but you can't just mix them.
+It doesn't compile. Division, `/`, works on numbers with decimals, and `length` gives an integer. It's like adding kilometers and meters: both are distances, but you can't just mix them.
 
-This is how you read the message: *expected type* is the type that was needed, and *actual type*, the one that's there. With those two phrases you can understand most type errors.
+This is how you read the message: *expected type* is the type that was needed, and *actual type* is the one that's there. With those two phrases you can understand most type errors.
 
 :::{note} Another message for the same error
-If you hadn't written the signature `half :: Double`, GHC would say ``No instance for ‘Fractional Int’ arising from a use of ‘/’``. It means: “you've used `/`, and `Int`s don't know how to be divided with decimals”. It's scarier and it explains less. That's why it's a good idea to write signatures: GHC can infer them by itself, but with them it knows what you were trying to do, and its messages improve.
+If you hadn't written the signature `half :: Double`, GHC would say ``No instance for ‘Fractional Int’ arising from a use of ‘/’``. It means: “you've used `/`, and `Int`s don't know how to divide with decimals”. It's scarier and it explains less. That's why it's a good idea to write signatures: GHC can infer them by itself, but with them it knows what you were trying to do, and its messages improve.
 :::
 
 ### 4 · Changing units
@@ -146,7 +146,7 @@ main = print half
 {"archivo":"datos/trazas/03-types-3.json","evaluador":{"deUnaVez":true},"config":{"etiqueta":"fromIntegral","idea":"Now it does compile. Watch the step where the 3 turns into 3.0.","titulo":"Half the letters, with a conversion"}}
 ```
 
-In the `fromIntegral` step, the 3 becomes 3.0. Its value is the same, but it's of another type now, and it can be divided.
+In the `fromIntegral` step, the 3 becomes 3.0. Its value is the same, but now it has another type, and it can be divided.
 
 To go back, from decimals to an integer, you have to decide what to do with what's left over. That's why there are several functions:
 
@@ -190,17 +190,17 @@ main = do
 {"archivo":"datos/trazas/03-types-4.json","config":{"etiqueta":"Int","idea":"The largest Int there is, and one more hour.","titulo":"The clock wraps around"}}
 ```
 
-A negative number. The clock of the `Int`s doesn't start at 0: half of its hours are negative. After the last one, 9,223,372,036,854,775,807, comes the first one: −9,223,372,036,854,775,808.
+A negative number. The `Int` clock doesn't start at 0: half of its hours are negative. After the last one, 9,223,372,036,854,775,807, comes the first one: −9,223,372,036,854,775,808.
 
 And there's the mystery solved. Taking 2¹⁰⁰ steps on a clock with 2⁶⁴ hours means going around an **exact** number of times, because 2¹⁰⁰ is 2⁶⁴ multiplied by 2³⁶. After going around 2³⁶ times, the hand is where it started: at 0.
 
-So does one calculation have two results? No. They are **two different calculations**: one, on the clock, and the other, on the roll. The type is part of the question.
+So does one calculation have two results? No. They are **two different calculations**: one on the clock and the other on the roll. The type is part of the question.
 
-Which one should you use? To count everyday things, `Int`, which is faster. It's the one `length` returns. If the numbers can get huge, `Integer`. And be careful: when the clock wraps around, Haskell **doesn't warn you**.
+Which one should you use? To count everyday things, `Int`, which is faster. It's the one `length` returns. If the numbers can get huge, use `Integer`. And be careful: when the clock wraps around, Haskell **doesn't warn you**.
 
 ### 6 · Three ways of dividing
 
-A film is 200 minutes long. How many hours is that? There are two sensible answers: 3 hours and 20 minutes, or 3.33 hours. For the first one you need to divide as in elementary school, with a quotient and a remainder.
+A movie is 200 minutes long. How many hours is that? There are two sensible answers: 3 hours and 20 minutes, or 3.33 hours. For the first one you need to divide the way you did in elementary school, with a quotient and a remainder.
 
 ```haskell
 hours :: Int -> Int
@@ -262,9 +262,9 @@ main = do
 {"archivo":"datos/trazas/03-types-6.json","config":{"etiqueta":"in depth","idea":"The same equation, with an integer and with a number with decimals.","titulo":"One double for all"}}
 ```
 
-And if nobody decides? In `print (2 ^ 100)` there's nothing to say whether the 2 is an `Int` or an `Integer`. Haskell has a rule for that: if it can be an `Integer`, it's an `Integer`, and if not, a `Double`. That's why, at the end of the previous chapter, the calculation without a type came out right. It had chosen the roll of paper.
+What if nobody decides? In `print (2 ^ 100)` there's nothing to say whether the 2 is an `Int` or an `Integer`. Haskell has a rule for that: if it can be an `Integer`, it's an `Integer`, and if not, it's a `Double`. That's why, at the end of the previous chapter, the calculation without a type came out right. It had chosen the roll of paper.
 
-For the same reason, if you ask GHCi for `:type length`, you'll see something longer than `String -> Int`: `length` works for more things than texts. In chapter 14 you'll learn to read those signatures and to write your own.
+For the same reason, if you ask GHCi for `:type length`, you'll see something longer than `String -> Int`: `length` works on more things than strings. In chapter 14 you'll learn to read those signatures and to write your own.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -274,7 +274,7 @@ For the same reason, if you ask GHCi for `:type length`, you'll see something lo
 | When are types checked? | Before creating the program | When each line runs | Before running anything |
 | `"hello" + 1` | It doesn't compile | `TypeError`, when it gets to that line | It doesn't compile |
 | 2¹⁰⁰ with integers | `Integer`, exact; `Int`, 0 | Always exact | `Nat` and `Int`, exact; `Int64`, 0 |
-| Seven divided by two | ``7 `div` 2`` is 3; `7 / 2`, 3.5 | `7 // 2` is 3; `7 / 2`, 3.5 | `7 / 2` is 3 |
+| Seven divided by two | ``7 `div` 2`` is 3; `7 / 2` is 3.5 | `7 // 2` is 3; `7 / 2` is 3.5 | `7 / 2` is 3 |
 | Half the letters in a word | You have to convert with `fromIntegral` | `len(p) / 2` converts automatically | You have to convert with `.toFloat` |
 
 Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. Look at Lean's `Int`: it has the same name as Haskell's, but it's a roll of paper.
@@ -290,13 +290,13 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. Look at Lean's `Int`: it has
 {"hilos":[
 {"libro":"rust","ruta":"/capitulos/expresiones","texto":"It has its clock too, an odometer, but there it warns you before it wraps around."},
 {"libro":"python","ruta":"/chapters/data-types","texto":"The same types, checked at another time: when the program is already running."},
-{"libro":"lean","ruta":"/capitulos/calculadora","texto":"Each expression has its type, and the type decides the calculation. There, besides, theorems are types too."}
+{"libro":"lean","ruta":"/capitulos/calculadora","texto":"Each expression has its type, and the type decides the calculation. What's more, theorems are types there too."}
 ]}
 ```
 
 ## What is still missing
 
-The absolute value of a number is the number itself, but without its sign: that of 5 is 5, and that of −5 is 5 too. Try to write the function with what you know:
+The absolute value of a number is the number itself, but without its sign: for 5 it's 5, and for −5 it's 5 too. Try to write the function with what you know:
 
 ```text
 absoluteValue :: Int -> Int
@@ -337,7 +337,7 @@ An equation says what something is, and it says it forever. But here the answer 
 
 4. **The average grade.** Write `average :: Int -> Int -> Double`, which receives two whole-number grades and returns their average with decimals. With 7 and 8 it has to give 7.5.
 
-5. **Eggs.** Eggs are sold by the dozen. Write two functions, `dozens` and `loose`, that say how many full dozens you can make with some eggs and how many are left over. With 100 eggs, what do you get?
+5. **Eggs.** Eggs are sold by the dozen. Write two functions, `dozens` and `loose`, that say how many full dozens you can make with a given number of eggs, and how many eggs are left over. With 100 eggs, what do you get?
 
 6. **The grains of wheat.** Legend has it that the inventor of chess asked for one grain of wheat for the first square, two for the second, four for the third, and so on, doubling, up to the 64th. That's 2⁶⁴ − 1 grains in total. What does this program print? What would you change?
 
@@ -351,9 +351,9 @@ An equation says what something is, and it says it forever. But here the answer 
 
 ::::{div}
 :class: afondo
-7. **A negative absolute value.** The function `abs` removes the sign: `abs (-3)` is 3. But `abs minBound :: Int`, the absolute value of the smallest `Int` there is, gives a negative number. Why? A hint: look in section 5 at which are the largest and the smallest.
+7. **A negative absolute value.** The function `abs` removes the sign: `abs (-3)` is 3. But `abs minBound :: Int`, the absolute value of the smallest `Int` there is, gives a negative number. Why? A hint: go back to section 5 and see which ones are the largest and the smallest.
 
-8. **What day was it?** Number the days of the week from Monday, which is 0, to Sunday, which is 6. Today is Wednesday, 2. What day was it ten days ago? Calculate ``(2 - 10) `mod` 7`` by hand, and then try it in GHCi with `mod` and with `rem`, which is another way of giving the remainder. Which of the two is any good here?
+8. **What day was it?** Number the days of the week from Monday, which is 0, to Sunday, which is 6. Today is Wednesday, which is 2. What day was it ten days ago? Calculate ``(2 - 10) `mod` 7`` by hand, and then try it in GHCi with `mod` and with `rem`, which is another way of giving the remainder. Which of the two works here?
 ::::
 
 ## Answers
@@ -368,9 +368,9 @@ An equation says what something is, and it says it forever. But here the answer 
    ticket "Orchestra" 12    gives a String
    ```
 
-   In the last one, the text goes first and then the number, in the same order as in the signature.
+   In the last one, the string goes first and then the number, in the same order as in the signature.
 
-3. The ones that don't compile are (a), (c) and (e). In (a), `"2"` is a text, even if it looks like a number, and it can't be added. In (c), `length` gives an integer, and `/` asks for numbers with decimals. In (e), `True` isn't a number. (b) prints 5, and (d), 1.
+3. The ones that don't compile are (a), (c) and (e). In (a), `"2"` is a string, even if it looks like a number, and it can't be added. In (c), `length` gives an integer, and `/` asks for numbers with decimals. In (e), `True` isn't a number. (b) prints 5, and (d) prints 1.
 
 4. You add the integers, convert the sum and divide:
 
@@ -389,7 +389,7 @@ An equation says what something is, and it says it forever. But here the answer 
    loose eggs = eggs `mod` 12
    ```
 
-6. It prints **-1**. The clock of the `Int`s has exactly 2⁶⁴ hours, so `2 ^ 64` goes all the way around once and is 0; when you subtract 1, you get −1. The king owes the inventor −1 grains! You fix it by changing `Int` to `Integer`, and then it prints 18446744073709551615.
+6. It prints **-1**. The `Int` clock has exactly 2⁶⁴ hours, so `2 ^ 64` goes all the way around once and is 0; when you subtract 1, you get −1. The king owes the inventor −1 grains! You fix it by changing `Int` to `Integer`, and then it prints 18446744073709551615.
 
 ::::{div}
 :class: afondo

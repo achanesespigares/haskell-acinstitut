@@ -34,7 +34,7 @@ That's why an infinite list doesn't take up infinite memory: in memory there are
 
 ### 1 · A roll that never ends
 
-In chapter 7, `filter (< 5) [1 ..]` got stuck: it printed `[1,2,3,4` and kept looking forever. The problem wasn't the infinite list, but that nobody said how many numbers were needed.
+In chapter 7, `filter (< 5) [1 ..]` got stuck: it printed `[1,2,3,4` and kept looking forever. The problem wasn't the infinite list. It was that nobody said how many numbers were needed.
 
 :::{tip} Predict
 Now `take` says how many. Will it get stuck?
@@ -49,14 +49,14 @@ main = print (take 3 (filter even [1 ..]))
 {"archivo":"datos/trazas/17-infinite-lists-1.json","config":{"etiqueta":"take","idea":"take asks for a car; filter pulls on the roll until it finds an even one. With three, it's over.","titulo":"Three even numbers from a roll with no end"}}
 ```
 
-`[2,4,6]`, and it finishes. `take` asks `filter` for a car; `filter` pulls on `[1 ..]` until it finds an even number, the 2, and hands it over. Three times like that. When `take` has three, it doesn't ask for more, and not one more number comes off the roll: the 7 never gets made.
+`[2,4,6]`, and it finishes. `take` asks `filter` for a car; `filter` pulls on `[1 ..]` until it finds an even number, the 2, and hands it over. That happens three times. When `take` has three, it doesn't ask for more, and not one more number comes off the roll: the 7 never gets made.
 
 ### 2 · Who decides how much
 
 There are two ways of saying “up to here”. `take n` counts. `takeWhile` looks: it keeps the cars **while** they satisfy a condition, and stops at the first one that doesn't. It's the `keepWhile` function from exercise 8 in chapter 7.
 
 :::{tip} Predict
-The squares of all the numbers, with no end. Up to which square does `takeWhile` have to calculate to know that it must stop?
+The squares of all the numbers, with no end. Which is the last square `takeWhile` has to calculate to know that it must stop?
 :::
 
 ```haskell
@@ -68,7 +68,7 @@ main = print (takeWhile (< 30) squares)
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/17-infinite-lists-2.json","config":{"etiqueta":"takeWhile","idea":"Look at the memory at the end: how many squares have been calculated, and what's left in the box of the tail?","titulo":"The squares less than 30"}}
+{"archivo":"datos/trazas/17-infinite-lists-2.json","config":{"etiqueta":"takeWhile","idea":"Look at the memory at the end: how many squares have been calculated, and what's left in the tail's box?","titulo":"The squares less than 30"}}
 ```
 
 `[1,4,9,16,25]`. But in memory there are **six** squares: to know that it had to stop, `takeWhile` had to look at the 36. Behind it, the tail is still closed: `map (^ 2) [7 ..]`.
@@ -76,7 +76,7 @@ main = print (takeWhile (< 30) squares)
 With `filter (< 30)` instead of `takeWhile`, the answer would be the same… and it would never finish. In GHCi you see `[1,4,9,16,25` and it stays there waiting, until you press Ctrl+C. `filter` doesn't know that the squares keep growing: as far as it's concerned, after the 36 there could be a 3.
 
 :::{warning} What never finishes
-With a list that has no end, anything that has to get to the last car never finishes: `length`, `sum`, `last`, `reverse`, `maximum`, `foldl`. Nor does a `filter` looking for something that's no longer going to come. What does finish is whatever settles for a piece: `take`, `takeWhile`, `!!`, `head`, `zip` with a short list, `foldr` with a function that stops soon (chapter 8).
+With a list that has no end, anything that has to get to the last car never finishes: `length`, `sum`, `last`, `reverse`, `maximum`, `foldl`. Neither does a `filter` that's looking for something that will never come. What does finish is whatever settles for a piece: `take`, `takeWhile`, `!!`, `head`, `zip` with a short list, `foldr` with a function that stops soon (chapter 8).
 :::
 
 ### 3 · Making lists with no end
@@ -94,7 +94,7 @@ You don't have to write the recursion by hand. The library comes with several ma
 And a list with no end makes a good partner for one that does end. To number the letters of a word you don't need to know how many it has:
 
 :::{tip} Predict
-`zip` joins two lists into pairs. One has no end. How many pairs come out?
+`zip` joins two lists into pairs. One has no end. How many pairs do you get?
 :::
 
 ```haskell
@@ -106,13 +106,13 @@ main = print (zip [1 ..] "word")
 {"archivo":"datos/trazas/17-infinite-lists-3.json","config":{"etiqueta":"zip","idea":"zip stops as soon as one of the two ends. Which one ends first?","titulo":"Numbering without counting"}}
 ```
 
-`[(1,'w'),(2,'o'),(3,'r'),(4,'d')]`. `zip` stops as soon as **one** of the two ends. Here the word decides, and exactly four numbers come off the roll.
+`[(1,'w'),(2,'o'),(3,'r'),(4,'d')]`. `zip` stops as soon as **one** of the two ends. Here the word decides, and only four numbers get used. (In step 10 a fifth one does come off the roll: `zip` looks at its first list first, and only then sees that there are no letters left.)
 
 ### 4 · Producing and choosing
 
-Newton's method for the square root of `n` starts with any number, `x`, and improves it again and again with `(x + n / x) / 2`. The approximations to the square root of 2, starting at 1, are 1, 1.5, 1.4167, 1.41422… and each one gets closer.
+Newton's method for the square root of `n` starts with any positive number, `x`, and improves it again and again with `(x + n / x) / 2`. The approximations to the square root of 2, starting at 1, are 1, 1.5, 1.4167, 1.41422… and each one gets closer.
 
-How many times do you have to improve it? It depends on the precision you want. The usual thing would be to write a loop that improves and checks at the same time. With a list that has no end, they're **two separate programs**: one makes all the approximations, without ever stopping, and another looks at them and decides when it's enough.
+How many times do you have to improve it? It depends on the precision you want. The usual thing would be to write a loop that improves and checks at the same time. With a list that has no end, there are **two separate programs**: one makes all the approximations, without ever stopping, and the other looks at them and decides when they're good enough.
 
 :::{tip} Predict
 `iterate` makes the infinite list of approximations. `within` looks for two in a row that differ by at most one thousandth. How many approximations end up being calculated?
@@ -135,7 +135,7 @@ main = print (within 0.001 (iterate (next 2) 1))
 {"archivo":"datos/trazas/17-infinite-lists-4.json","config":{"etiqueta":"Newton","idea":"iterate only makes the next approximation when within needs it to compare.","titulo":"The square root of 2, one approximation at a time"}}
 ```
 
-`1.4142135623746899`. (On the board, `0.001` comes out as `1.0e-3`: that's how Haskell writes small numbers.) Five approximations were calculated: the fourth and the fifth differ by two millionths, and it stopped there. The sixth was never made.
+`1.4142135623746899`. (On the board, `0.001` shows up as `1.0e-3`: that's how Haskell writes small numbers.) Five approximations were calculated: the fourth and the fifth differ by two millionths, and it stopped there. The sixth was never made.
 
 What matters is the separation. If tomorrow you want another rule for stopping, you don't touch `next` or `iterate`: you write another function like `within` (exercise 6). And if you want another method for getting closer, you don't touch `within`. It's one of the examples John Hughes used to defend laziness in *Why Functional Programming Matters*: being lazy lets you **glue** together two programs that in another language would have to be mixed up with each other.
 
@@ -144,7 +144,7 @@ What matters is the separation. If tomorrow you want another rule for stopping, 
 One way to get the primes: the first number in the list, 2, is prime. You remove its multiples, and what's left starts with a prime, 3. You remove the multiples of 3, and so on forever.
 
 :::{tip} Predict
-To give the 7, how many filters does it have to go through?
+How many filters does the 7 have to get through before it comes out?
 :::
 
 ```haskell
@@ -165,9 +165,9 @@ main = print (take 4 primes)
 {"archivo":"datos/trazas/17-infinite-lists-5.json","config":{"etiqueta":"primes","idea":"Each new prime puts one more filter in front of the roll. Watch the tower grow.","titulo":"A tower of filters"}}
 ```
 
-`[2,3,5,7]`. Each prime that comes out adds a `filter` to the tower. In the end, each number that comes off the roll has to go through all the filters of the primes before it: the 7 goes through the ones for 2, 3, and 5.
+`[2,3,5,7]`. Each prime that comes out adds a `filter` to the tower. In the end, to come out as a prime, a number has to get through the filters of all the primes before it: the 7 goes through the ones for 2, 3, and 5.
 
-It's pretty, and Haskell books often call it the “sieve of Eratosthenes”. It isn't. Melissa O'Neill explained it in *The Genuine Sieve of Eratosthenes* (*Journal of Functional Programming*, 2009): the real sieve crosses out the multiples of each prime by counting by *p*s, without dividing; this program tries dividing each number by all the primes before it. It's **trial division**, and it's much slower for large numbers.
+It's pretty, and Haskell books often call it the “sieve of Eratosthenes”. It isn't. Melissa O'Neill explained it in *The Genuine Sieve of Eratosthenes* (*Journal of Functional Programming*, 2009): the real sieve crosses out the multiples of each prime by counting by *p*s, without dividing; this program tries dividing each number by the primes before it, one by one, until one of them divides it. It's **trial division**, and it's much slower for large numbers.
 
 ::::{div}
 :class: afondo
@@ -198,7 +198,7 @@ main = print (take 6 fibs)
 
 `[0,1,1,2,3,5]`. `fibs` uses itself to make itself, and it works because each car only needs the **ones before it**, which are already made. The two lists `zipWith` is given aren't copies: they're `fibs` itself, read from two places. When `0 + 1` is calculated, the result appears at the same time in the list and in what `zipWith` is going to add next.
 
-And since each car is calculated once (chapter 16), it's fast. In chapter 5, `fib 40` made more than 300 million calls. Here, `fibs !! 90` does about ninety additions and gives `2880067194370816120`, the same number that came out in exercise 7 of that chapter.
+And since each car is calculated once (chapter 16), it's fast. In chapter 5, `fib 40` made more than 300 million calls. Here, `fibs !! 90` does about ninety additions and gives `2880067194370816120`, the same number you got in exercise 7 of that chapter.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -207,9 +207,9 @@ And since each car is calculated once (chapter 16), it's fast. In chapter 5, `fi
 |---|---|---|---|
 | All the numbers from 1 on | `[1 ..]` | `count(1)`, from `itertools` | There are no lists without an end: `def from_ n := n :: from_ (n + 1)` doesn't compile |
 | The first three | `take 3` | `islice(…, 3)` | |
-| While it's satisfied | `takeWhile` | `takewhile` | |
+| While a condition holds | `takeWhile` | `takewhile` | |
 | Repeating | `repeat`, `cycle`, `iterate` | `repeat`, `cycle` | |
-| Using it twice | It gives the same: what's been done stays | A generator **gets used up**: the second time it goes on from where it was | |
+| Using it twice | You get the same thing: what's been calculated stays | A generator **gets used up**: the second time, it picks up where it left off | |
 | An infinite object | A list | A generator | A function `ℕ → α`, or a `Std.Stream` |
 
 Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Lean everything has to end, and a `List` can't be infinite: Lean doesn't accept it because it can't prove that the definition ends. Infinite sequences are written as functions of the natural numbers.
@@ -241,7 +241,7 @@ When is laziness expensive, and how do you find out where the memory is being us
 
 2. **Repeating.** What do `take 7 (cycle [1, 2, 3])` and `take 3 (repeat 'a')` give?
 
-3. **Multiples of 7.** Write the multiples of 7 less than 100 with `[7, 14 ..]`. Why is `filter (< 100) [7, 14 ..]` no good?
+3. **Multiples of 7.** Write the multiples of 7 less than 100 with `[7, 14 ..]`. Why doesn't `filter (< 100) [7, 14 ..]` work?
 
 4. **Does it finish?** Which of these finish, and what do they give? `head (dropWhile (< 1000) (map (^ 2) [1 ..]))`, `length (take 5 [1 ..])`, `take 5 (reverse [1 ..])`.
 
@@ -251,7 +251,7 @@ When is laziness expensive, and how do you find out where the memory is being us
 
 ::::{div}
 :class: afondo
-7. **Hamming.** With `merge`, which joins two sorted lists without repeating, complete `hamming = 1 : merge (map (* 2) hamming) (merge (map (* 3) hamming) (map (* 5) hamming))`. Write `merge` and calculate the first 15.
+7. **Hamming.** With `merge`, which joins two sorted lists into one, also sorted and with no repeats, complete `hamming = 1 : merge (map (* 2) hamming) (merge (map (* 3) hamming) (map (* 5) hamming))`. Write `merge` and calculate the first 15.
 
 8. **Fibonacci, number 90.** What does `fibs !! 90` give? Why does it take so little time, if the `fib` from chapter 5 would have needed more than nine quintillion calls?
 ::::
@@ -260,7 +260,7 @@ When is laziness expensive, and how do you find out where the memory is being us
 
 1. `[1,2,4,8,16]`.
 
-2. `[1,2,3,1,2,3,1]` and `"aaa"`: a list of letters is printed as a text.
+2. `[1,2,3,1,2,3,1]` and `"aaa"`: a list of letters is printed as text.
 
 3. With `takeWhile`, which stops at the first one that doesn't satisfy it:
 
@@ -287,11 +287,11 @@ When is laziness expensive, and how do you find out where the memory is being us
      | otherwise              = relative eps (b : rest)
    ```
 
-   `relative 0.001 (iterate (next 0.000001) 1)` gives `1.0000001533016628e-3`. The rule has changed without touching the method: it's the separation from section 4, and the same fix that Hughes proposes.
+   `relative 0.001 (iterate (next 0.000001) 1)` gives `1.0000001533016628e-3`. We've changed the rule without touching the method: it's the separation from section 4, and the same fix that Hughes proposes.
 
 ::::{div}
 :class: afondo
-7. `merge` compares the first items of each list and takes out the smaller one; if they're equal, it takes out one and moves forward in both:
+7. `merge` compares the first item of each list and takes out the smaller one; if they're equal, it takes out one and moves forward in both:
 
    ```text
    merge :: [Integer] -> [Integer] -> [Integer]
@@ -303,5 +303,5 @@ When is laziness expensive, and how do you find out where the memory is being us
 
    `take 15 hamming` gives `[1,2,3,4,5,6,8,9,10,12,15,16,18,20,24]`. `merge` doesn't need a case for the empty list: here neither of them ends.
 
-8. `2880067194370816120`. Each car of `fibs` is calculated once and stays in memory, so car 90 costs one addition more than car 89. The `fib` from chapter 5 calculated each number again from zero in each branch.
+8. `2880067194370816120`. Each car of `fibs` is calculated once and stays in memory, so car 90 costs one more addition than car 89. The `fib` from chapter 5 calculated each number again from scratch in each branch.
 ::::

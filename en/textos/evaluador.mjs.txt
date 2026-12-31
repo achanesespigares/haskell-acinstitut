@@ -2,12 +2,12 @@
 throw new Error("línea " + lin + ": " + m);⟹throw new Error("line " + lin + ": " + m);
 "no sé leer " + c⟹"I can't read " + c
 falla("se esperaba «" + v + "»")⟹falla("“" + v + "” was expected")
-"línea " + t.lin + ", columna " + t.col + ": " + m + " y hay «" + (T[p] ? T[p].v : "el final") + "»"⟹"line " + t.lin + ", column " + t.col + ": " + m + " and there's “" + (T[p] ? T[p].v : "the end") + "”"
+"línea " + t.lin + ", columna " + t.col + ": " + m + " y hay «" + (T[p] ? T[p].v : "el final") + "»"⟹"line " + t.lin + ", column " + t.col + ": " + m + ", but there's “" + (T[p] ? T[p].v : "the end") + "”"
 "se esperaba una expresión"⟹"an expression was expected"
 "eso no es un patrón"⟹"that isn't a pattern"
-"no sé seguir leyendo aquí"⟹"I can't go on reading here"
+"no sé seguir leyendo aquí"⟹"I can't read any further"
 "no se puede enseñar una función"⟹"a function can't be shown"
-"línea " + x.lin + ": el evaluador aún no sabe de patrones a la izquierda de un ="⟹"line " + x.lin + ": the evaluator doesn't know about patterns to the left of an = yet"
+"línea " + x.lin + ": el evaluador aún no sabe de patrones a la izquierda de un ="⟹"line " + x.lin + ": the evaluator doesn't know yet about patterns to the left of an ="
 "por defecto de " + c.clase⟹"default of " + c.clase
 "línea " + ins.lin + ": " + x.n + " no es un método de " + ins.clase⟹"line " + ins.lin + ": " + x.n + " isn't a method of " + ins.clase
 "el evaluador aún no sabe de [a, b ..]"⟹"the evaluator doesn't know about [a, b ..] yet"

@@ -59,12 +59,12 @@ main = print (plusTen 5)
 {"archivo":"datos/trazas/09-partial-application-1.json","evaluador":{"tipos":"plusTen"},"config":{"etiqueta":"types","idea":"Watch how the first arrow disappears when add receives the 10.","titulo":"The form with one blank filled in"}}
 ```
 
-`add` is of type `Int -> Int -> Int`. You give it an `Int`, the 10, and that uses up the first arrow: what's left is `Int -> Int`. That's `plusTen`: a function waiting for **one** number. It prints 15.
+`add` is of type `Int -> Int -> Int`. You give it an `Int`, the 10, and that uses up the first arrow: what's left is `Int -> Int`. That's `plusTen`: a function waiting for **one** number. The program prints 15.
 
 This is called **partial application**. You don't have to write anything special: if you give a function fewer arguments than it asks for, what it returns is a function waiting for the rest.
 
 :::{note} A function can't be printed
-`print (add 10)` doesn't compile: GHC says *No instance for ‘Show (Int -> Int)’* (GHC-39999). `print` knows how to print numbers and texts, but not functions. What you can do with `add 10` is give it to somebody who's waiting for a function.
+`print (add 10)` doesn't compile: GHC says *No instance for ‘Show (Int -> Int)’* (GHC-39999). `print` knows how to print numbers and strings, but not functions. What you can do with `add 10` is give it to somebody who's waiting for a function.
 :::
 
 ### 2 · Partial application, inside a `map`
@@ -85,7 +85,7 @@ main = print (map (add 10) [1, 2, 3])
 
 `map` gives `add 10` one car at a time. When `add 10` receives the 1, it has both of its arguments, and the equation is used: `10 + 1`.
 
-The sections in chapter 7 were just this. An operator is a function of two arguments, and `(* 2)` is the operator `*` with one blank filled in. If you write the operator in parentheses, `(*)`, you use it like any other function: `(*) 3 4` is 12, and `(*) 3` is the function that multiplies by 3.
+That's exactly what the sections in chapter 7 were. An operator is a function of two arguments, and `(* 2)` is the operator `*` with one blank filled in. If you write the operator in parentheses, `(*)`, you use it like any other function: `(*) 3 4` is 12, and `(*) 3` is the function that multiplies by 3.
 
 ### 3 · Without repeating the last argument
 
@@ -105,7 +105,7 @@ main = print (allTrue [True, False])
 
 `allTrue` is no longer an equation with an argument. It's a name, like `price = 5` in chapter 2, and what it names is a function. It's the same in mathematics: you can write f(x) = sin(x), or say that f = sin, without mentioning any x.
 
-This style of writing is called **point-free**. The “points” are the arguments, like the points on a graph, not the `.` you'll see in a moment. With a short function it looks very clean. With a long one, it's easy for nobody to understand what it receives: use it in moderation.
+This style of writing is called **point-free**. The “points” are the arguments, like the points on a graph, not the `.` you'll see in a moment. With a short function it looks very clean. With a long one, it can be hard to tell what the function receives: use this style in moderation.
 
 ### 4 · The parentheses in the type of `map`
 
@@ -149,7 +149,7 @@ main = print ((double . (+ 1)) 5)
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/09-partial-application-4.json","config":{"etiqueta":"composing","idea":"The dot disappears in one step: what's left is double ((+ 1) 5). The inner part is calculated first.","titulo":"First add, then double","entera":true}}
+{"archivo":"datos/trazas/09-partial-application-4.json","config":{"etiqueta":"composing","idea":"The dot disappears in one step: what's left is double ((+ 1) 5). The addition is done before the multiplication.","titulo":"First add, then double","entera":true}}
 ```
 
 It gives 12: first `5 + 1`, which is 6, and then the double. The type of the dot says exactly when two functions can be hooked together:
@@ -176,7 +176,7 @@ main = print (map (double . (+ 1)) [12, 7])
 {"archivo":"datos/trazas/09-partial-application-5.json","config":{"etiqueta":"in a map","idea":"A single train: each car goes through both functions before the next one is looked at.","titulo":"Adding and doubling, in one pass","entera":true}}
 ```
 
-It's exercise 7 in chapter 7. `map double (map (+ 1) receipt)` made two trains; `map (double . (+ 1)) receipt` makes one. That the two always give the same result can be **proved**, and you'll do it in the next chapter.
+It's exercise 7 in chapter 7. `map double (map (+ 1) receipt)` made two trains; `map (double . (+ 1)) receipt` makes one. You can **prove** that the two always give the same result, and you'll do it in the next chapter.
 
 ### 7 · Two more tools: `$` and `flip`
 
@@ -189,7 +189,7 @@ print $ map (double . (+ 1)) [12, 7]
 
 The two lines are the same. You read the `$` as “of everything that follows”.
 
-**`flip`** swaps the two arguments of a function: `flip f x y = f y x`. With it, `flip (-) 1` is “subtract 1”, the fix in exercise 5 of chapter 7. And `flip (:)` hooks a car onto the front, like `(:)`, but it receives first the train and then the car, which is just what `foldl` needs. You'll see it in section 8.
+**`flip`** swaps the two arguments of a function: `flip f x y = f y x`. With it, `flip (-) 1` is “subtract 1”, the fix in exercise 5 of chapter 7. And `flip (:)` hooks a car onto the front, like `(:)`, but it receives the train first and then the car, which is just what `foldl` needs. You'll see it in section 8.
 
 ::::{div}
 :class: afondo
@@ -206,7 +206,7 @@ main = print (rev [1, 2, 3])
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/09-partial-application-6.json","config":{"etiqueta":"in depth","idea":"The calculator from chapter 8 writes things down without doing them again: the flip (:) keep nesting, and only at the end are the cars hooked on.","titulo":"rev, without arguments","entera":true}}
+{"archivo":"datos/trazas/09-partial-application-6.json","config":{"etiqueta":"in depth","idea":"Once again, the calculator from chapter 8 writes things down without doing them: the calls to flip (:) keep nesting, and only at the end are the cars hooked on.","titulo":"rev, without arguments","entera":true}}
 ```
 
 `rev` doesn't mention any argument. And yet it does the same as the version with the lambda, with the same laziness as `foldl`: it keeps writing down `flip (:)` inside `flip (:)`, and only when it gets to the end of the list does it hook on the 3, the 2 and the 1.
@@ -220,9 +220,9 @@ Lambdas don't receive two arguments either. `\x y -> x + y` is a short way of wr
 |---|---|---|---|
 | Partial application | `add 10` | `partial(add, 10)` | `add 10` |
 | If arguments are missing | It's a function | `add(10)` gives an error | It's a function |
-| The type of `add 10` | `Int -> Int` | It doesn't say | `Nat → Nat` |
+| The type of `add 10` | `Int -> Int` | It isn't stated | `Nat → Nat` |
 | Composing | `double . (+ 1)` | Not built in | `double ∘ (· + 1)` |
-| `(double . (+ 1)) 5` | 12 | `double(5 + 1)`, 12 | 12 |
+| `(double . (+ 1)) 5` | 12 | `double(5 + 1)` gives 12 | 12 |
 
 Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, `partial` is in the module `functools`, and `add(10)` gives *TypeError: add() missing 1 required positional argument: 'y'*. Lean does the same as Haskell: every function receives one argument at a time.
 :::
@@ -235,8 +235,8 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, `partial` is in t
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"lean","ruta":"/capitulos/funciones","texto":"sum3 1 is a function waiting for the other two: the same partial application, in a language where you also prove things."},
-{"libro":"python","ruta":"/chapters/functions-as-values","texto":"“Functions that make functions”: there multiplier(2) returns a double by writing a closure by hand. Here add 10 does it by itself."},
+{"libro":"lean","ruta":"/capitulos/funciones","texto":"add3 1 is a function waiting for the other two numbers: the same partial application, in a language where you also prove things."},
+{"libro":"python","ruta":"/chapters/functions-as-values","texto":"“Functions that make functions”: there multiplier(2) returns a function that doubles, by writing a closure by hand. Here add 10 does it by itself."},
 {"libro":"rust","ruta":"/capitulos/closures","texto":"There compose(f, g) is written with a closure, and it's checked that composing isn't commutative. Here it's built in: the dot."}
 ]}
 ```
@@ -251,7 +251,7 @@ map (\x -> double (x + 1)) receipt
 map (double . (+ 1)) receipt
 ```
 
-All three give `[26,16,62,12]` with the receipt. But that's with **one** receipt. Will they give the same with every possible list, and with every function? Trying examples isn't enough: there may always be one that fails. Can you be **sure**, the way you're sure that (a + b)² = a² + 2ab + b²?
+All three give `[26,16,62,12]` with the receipt. But that's with **one** receipt. Will they give the same with every possible list, and with every function? Trying examples isn't enough: there could always be one that fails. Can you be **sure**, the way you're sure that (a + b)² = a² + 2ab + b²?
 
 ## Exercises
 
@@ -261,17 +261,17 @@ All three give `[26,16,62,12]` with the receipt. But that's with **one** receipt
 
 3. **Four times.** Write `quadruple` with `.` and `double`, without writing any argument. What does it give with 5?
 
-4. **The order matters.** What does `(double . (+ 1)) 5` give? And `((+ 1) . double) 5`? Is composition commutative?
+4. **The order matters.** What does `(double . (+ 1)) 5` give? What about `((+ 1) . double) 5`? Is composition commutative?
 
 5. **Without parentheses.** Rewrite `print (length (filter even [1 .. 10]))` with `$`, without any parentheses.
 
-6. **The pair.** Write `firstAndSecond :: Int -> Int -> (Int, Int)`, which puts its two arguments in a pair. What does `map (firstAndSecond 0) [1, 2]` give? And `map (flip firstAndSecond 0) [1, 2]`?
+6. **The pair.** Write `firstAndSecond :: Int -> Int -> (Int, Int)`, which puts its two arguments in a pair. What does `map (firstAndSecond 0) [1, 2]` give? What about `map (flip firstAndSecond 0) [1, 2]`?
 
 ::::{div}
 :class: afondo
-7. **Tuples or arrows.** Haskell comes with two functions for going from one style to the other: `curry` and `uncurry`. Ask GHCi for their types. What does `uncurry (+) (3, 4)` give? And `curry fst 1 2`?
+7. **Tuples or arrows.** Haskell comes with two functions for going from one style to the other: `curry` and `uncurry`. Ask GHCi for their types. What does `uncurry (+) (3, 4)` give? What about `curry fst 1 2`?
 
-8. **The type of the dot.** Without GHCi, what type is `length . filter even`? And `show . length`? Can you write `length . show`? And `toUpper . length`? Check your answers with GHCi.
+8. **The type of the dot.** Without GHCi, what type is `length . filter even`? What about `show . length`? Can you write `length . show`? What about `toUpper . length`? Check your answers with GHCi.
 ::::
 
 ## Answers
@@ -299,7 +299,7 @@ All three give `[26,16,62,12]` with the receipt. But that's with **one** receipt
 
 4. `(double . (+ 1)) 5` is `double 6`, 12. `((+ 1) . double) 5` is `10 + 1`, 11. It isn't commutative: the order in which you hook the functions together changes the result.
 
-5. Each `$` replaces a parenthesis that went all the way to the end:
+5. Each `$` replaces a pair of parentheses that closed at the very end:
 
    ```text
    print $ length $ filter even [1 .. 10]

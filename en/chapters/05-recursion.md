@@ -40,7 +40,7 @@ It always has two parts:
 
 ### 1 · Adding up to four
 
-The sum of the numbers from 1 to 4 is 4 plus the sum of the numbers from 1 to 3. In general, the sum up to `n` is `n` plus the sum up to `n - 1`. And the sum up to 0? Zero: there's nothing to add.
+The sum of the numbers from 1 to 4 is 4 plus the sum of the numbers from 1 to 3. In general, the sum up to `n` is `n` plus the sum up to `n - 1`. What about the sum up to 0? It's zero: there's nothing to add.
 
 In Haskell, that's two equations, with the patterns from the previous chapter:
 
@@ -116,7 +116,7 @@ main = print (digits 2026)
 
 ### 4 · A recursion that doesn't grow
 
-Some recursions have no mountain. The most famous one is more than two thousand years old: it's **Euclid's algorithm**, which calculates the greatest common factor of two numbers. You don't have to factor them. It goes like this: the greatest common factor of `a` and `b` is the same as that of `b` and the remainder of dividing `a` by `b`. And when the remainder is 0, you're done.
+Some recursions have no mountain. The most famous one is more than two thousand years old: it's **Euclid's algorithm**, which calculates the greatest common factor of two numbers. You don't have to factor them. It goes like this: the greatest common factor of `a` and `b` is the same as the greatest common factor of `b` and the remainder when you divide `a` by `b`. And when the remainder is 0, you're done.
 
 :::{tip} Predict
 How many divisions will it take for 48 and 18?
@@ -169,7 +169,7 @@ Twice. `fib 1`, three times. The function is correct, but it **repeats work**: e
 | `fib 30` | 832,040 | 2,692,537 |
 | `fib 40` | 102,334,155 | 331,160,281 |
 
-Didn't we say that Haskell calculates things only once? It does that with **one and the same name**: if `x` appears twice, it's a single calculation. But here `fib (n - 1)` and `fib (n - 2)` are two different calculations, and Haskell doesn't remember the functions it has already done. There's a much better way of writing it, and you have it in exercise 7.
+Didn't we say that Haskell calculates things only once? It does that with **one and the same name**: if `x` appears twice, it's a single calculation. But here `fib (n - 1)` and `fib (n - 2)` are two different calculations, and Haskell doesn't remember the calls it has already worked out. There's a much better way of writing `fib`, and you'll find it in exercise 7.
 
 ::::{div}
 :class: afondo
@@ -196,7 +196,7 @@ main = print (sumWith 0 4)
 
 Surprise! The mountain is back. Nobody has asked for the value of the total, and what nobody asks for isn't calculated. So the additions just get written down, one after another: `0 + 4 + 3 + 2 + 1`.
 
-In other languages, an accumulator saves memory. In Haskell, laziness spoils it, unless you tell it to hurry up. How to tell it is what chapter 18 is about. (And there's some help: if you compile with `ghc -O`, GHC usually notices by itself.)
+In other languages, an accumulator saves memory. In Haskell, laziness spoils that, unless you tell Haskell to hurry up. How you do that is what chapter 18 is about. (And there's some help: if you compile with `ghc -O`, GHC usually notices by itself.)
 ::::
 
 :::{admonition} The same idea in three languages
@@ -214,12 +214,12 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. (In Haskell, up to a million
 
 - **Mathematics.** Recursion is **induction**, seen from the other side. To prove something by induction, you check it in the smallest case and then prove that, if it holds for $n-1$, it holds for $n$. They're the same two parts. And the same trust: “let's suppose it's already done for the previous one”.
 - **Nature.** A tree is a trunk with branches growing out of it, and each branch is… a smaller tree. A romanesco is made of romanescos. Those shapes are called **fractals**.
-- **History.** Euclid wrote his algorithm around 300 BC, in Book VII of the *Elements*. It's one of the oldest ones known, and it's still in use: it is, for example, inside RSA encryption.
+- **History.** Euclid wrote his algorithm around 300 BC, in Book VII of the *Elements*. It's one of the oldest ones known, and it's still in use: RSA encryption, for example, depends on it.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"lean","ruta":"/capitulos/induccion","texto":"Induction: the same two parts, but instead of calculating a number, you prove a theorem."},
-{"libro":"python","ruta":"/chapters/loops","texto":"This is how you repeat there: with a variable that keeps changing. It's the scoreboard, instead of the score sheet."},
+{"libro":"python","ruta":"/chapters/loops","texto":"There, you repeat things with a variable that keeps changing. It's the scoreboard, instead of the score sheet."},
 {"libro":"c","ruta":"/chapters/stack-and-heap","texto":"Where the half-done calculations are stored while the dolls are being opened: the stack, seen in memory."}
 ]}
 ```
@@ -265,7 +265,7 @@ A list is what you need. And now, the question: how do you open a list, as if it
 
 5. **Adding the digits.** Write `sumDigits :: Int -> Int`. With 2026 it has to give 10. The function `digits` will help you, and remember that ``2026 `mod` 10`` is the last digit.
 
-6. **Repeating a text.** Write `copies :: Int -> String -> String`, so that `copies 3 "ha"` gives `"hahaha"`. To join two texts you use `++`.
+6. **Repeating a string.** Write `copies :: Int -> String -> String`, so that `copies 3 "ha"` gives `"hahaha"`. To join two strings you use `++`.
 
 ::::{div}
 :class: afondo

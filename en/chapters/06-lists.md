@@ -12,7 +12,7 @@ subtitle: A train of cars
 
 A freight train is a row of cars. Each car carries its load and is hooked to **the one behind it**. Nothing else.
 
-Three things follow from that, and you'll see that the whole chapter comes out of them:
+Three things follow from that, and you'll see that the whole chapter grows out of them:
 
 - To get to the fifth car, you have to go past the first four. There are no shortcuts.
 - Hooking a car on **at the front** is very easy: you bring it up and hook it on. The rest of the train doesn't even notice.
@@ -47,7 +47,7 @@ ghci> :type "hello"
 "hello" :: String
 ```
 
-The type of a list goes in square brackets: `[Int]` is a list of integers, and `[Bool]`, one of trues and falses. All the cars carry **the same kind of load**. That's why this doesn't compile:
+The type of a list goes in square brackets: `[Int]` is a list of integers, and `[Bool]` is a list of trues and falses. All the cars carry **the same kind of load**. That's why this doesn't compile:
 
 ```text
 ghci> [1, "two"]
@@ -55,11 +55,11 @@ error: [GHC-39999]
     • No instance for ‘Num String’ arising from the literal ‘1’
 ```
 
-What about `String`? Now the secret can be told: a text is **a list of letters**. `"hello"` is the same as `['h', 'e', 'l', 'l', 'o']`, which is the same as `'h' : 'e' : 'l' : 'l' : 'o' : []`. Everything you learn here works for texts too.
+What about `String`? It's time to let you in on the secret: a string is **a list of letters**. `"hello"` is the same as `['h', 'e', 'l', 'l', 'o']`, which is the same as `'h' : 'e' : 'l' : 'l' : 'o' : []`. Everything you learn here works for strings too.
 
 ### 2 · Opening the list with a pattern
 
-To add up the receipt, you do as with the dolls: the small case is the empty list, which adds up to 0. And if it isn't empty, it opens into two pieces: the first item, `x`, and the rest, `xs`. You read them “ex” and “exes”, as if it were a plural: many x's.
+To add up the receipt, you do the same as with the dolls: the small case is the empty list, which adds up to 0. And if the list isn't empty, it opens into two pieces: the first item, `x`, and the rest, `xs`. You read them “ex” and “exes”, as if the second one were a plural: many x's.
 
 :::{tip} Predict
 What shape will the board take? Does it remind you of anything?
@@ -78,13 +78,13 @@ main = print (total [12, 7, 30, 5])
 {"archivo":"datos/trazas/06-lists-1.json","evaluador":{"decide":true},"config":{"etiqueta":"opening","idea":"At each step a doll opens: the first car on one side, the rest of the train on the other.","titulo":"The total of the receipt","entera":true}}
 ```
 
-The mountain from the previous chapter. It's the same recursion, but now the small doll isn't `n - 1`: it's **the rest of the list**.
+It's the mountain from the previous chapter. The recursion is the same, but now the small doll isn't `n - 1`: it's **the rest of the list**.
 
 The pattern `(x : xs)` is the exact shape of a list that isn't empty: something hooked onto the front of something. And `[]` is the shape of the empty one. There are no other shapes, so these two equations cover all the cases.
 
 ### 3 · Making another list
 
-Now we want the price of two units of each thing. The original receipt must not be touched: you make **another one**. An empty list gives an empty list; and if it isn't empty, you double the first one and hook it onto the front of the rest, which is doubled too.
+Now we want the price of two units of each thing. The original receipt must not be touched: you make **another one**. An empty list gives an empty list. If the list isn't empty, you double the first item and hook it onto the front of the rest, which is doubled too.
 
 ```haskell
 doubleAll :: [Int] -> [Int]
@@ -114,7 +114,7 @@ Look at the order on the board too. The 24 is calculated before anybody has look
 ### 4 · Hooking on at the front, without copying
 
 :::{tip} Predict
-`new` is the receipt with one more car at the front. How many new cars will have to be made? And for `long`, which has one more at the back?
+`new` is the receipt with one more car at the front. How many new cars will have to be made? What about `long`, which has one more at the back?
 :::
 
 ```haskell
@@ -160,15 +160,15 @@ In short, with a list of a thousand items:
 
 | What | How much it costs |
 |---|---|
-| Looking at the first one, or hooking one on at the front | One step, as if it had two |
+| Looking at the first one, or hooking one on at the front | One step, the same as with a list of two |
 | Going to the last one, or counting with `length` | A thousand steps: you have to go through all of it |
-| Joining another one at the back, with `++` | A thousand steps: the one on the left is copied |
+| Joining another list at the back, with `++` | A thousand steps: the one on the left is copied |
 
-That's why, in Haskell, **you go through lists from beginning to end**, with recursion, and almost never ask for an item by its position. If you see yourself writing a lot of `!!`s, you probably need something else. There are other things, and they come in chapter 15.
+That's why, in Haskell, **you go through lists from beginning to end**, with recursion, and almost never ask for an item by its position. If you find yourself writing a lot of `!!`s, you probably need a different tool. There are some, and they come in chapter 15.
 
 ### 6 · Texts, letter by letter
 
-Since a text is a list of letters, it opens with the same pattern. How many a's does a word have? A *saga*, for example.
+Since a string is a list of letters, it opens with the same pattern. How many a's does a word have? Take *saga*, for example.
 
 ```haskell
 countA :: String -> Int
@@ -182,7 +182,7 @@ main = print (countA "saga")
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/06-lists-5.json","config":{"etiqueta":"texts","idea":"The text gets shorter from the front, one letter at each step.","titulo":"The a's in “saga”","entera":true}}
+{"archivo":"datos/trazas/06-lists-5.json","config":{"etiqueta":"strings","idea":"The string gets shorter from the front, one letter at each step.","titulo":"The a's in “saga”","entera":true}}
 ```
 
 The names in the pattern don't have to be `x` and `xs`. `(letter : rest)` is just as easy to understand, or easier.
@@ -227,7 +227,7 @@ A **partial** function is one that has no answer for some data. It's like the bu
 | What a list is | A train: an item and the rest | A row of boxes, one next to another | A train, as in Haskell |
 | Hooking on at the front | `12 : receipt` | `[12] + receipt` copies everything | `12 :: receipt` |
 | Going to box 1000 | A thousand steps | One step | A thousand steps |
-| Adding at the end | `receipt ++ [5]`, copies | `receipt.append(5)`, changes the list | `receipt ++ [5]`, copies |
+| Adding at the end | `receipt ++ [5]` makes a copy | `receipt.append(5)` changes the list | `receipt ++ [5]` makes a copy |
 | Two names, one list | Safe: nothing changes | If you change one, the other changes | Safe: nothing changes |
 | Mixed types | It doesn't compile | `[1, "two"]` is fine | It doesn't compile |
 
@@ -236,9 +236,9 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, after `new = rece
 
 ## Connections
 
-- **History.** Lists made of cars date from the 1950s. John McCarthy started developing Lisp in 1958, at MIT, and published it in 1960. The piece for hooking things together was called `cons`, and it's our `:`. He explained [in his recollections](https://www-formal.stanford.edu/jmc/history/lisp/node3.html) that the operations for reading a list didn't copy the cars, so lists ended up sharing pieces. It's what we've seen in section 4.
+- **History.** Lists made of cars date from the 1950s. John McCarthy started developing Lisp in 1958, at MIT, and published it in 1960. The piece for hooking things together was called `cons`, and it's our `:`. He explained [in his recollections](https://www-formal.stanford.edu/jmc/history/lisp/node3.html) that the operations for reading a list didn't copy the cars, so lists ended up sharing pieces. That's what we saw in section 4.
 - **Mathematics.** A list is defined **by induction**: the empty one is a list, and if `xs` is a list, so is `x : xs`. And since it's defined by induction, you go through it by recursion. The definition of the natural numbers has the same shape: 0, and the successor of a natural number.
-- **Biology.** DNA is read just like a list: one base after another, from one end, without skipping. To get to a gene, the cell's machinery travels along the chain.
+- **Biology.** A gene is read just like a list. Once the cell's machinery starts, it goes through the DNA one base after another, in one direction, without skipping.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
@@ -263,11 +263,11 @@ shout []       = []
 shout (x : xs) = toUpper x : shout xs
 ```
 
-They're **the same function**, letter by letter. Only one thing changes: what's done to each car. Writing the same thing three times is boring, and it's the best way to make mistakes. Could you write it just once, and tell it what to do with each car?
+They're **the same function**, letter for letter. Only one thing changes: what's done to each car. Writing the same thing three times is boring, and it's the best way to make mistakes. Could you write it just once, and tell it what to do with each car?
 
 ## Exercises
 
-1. **Cars.** Write the lists `[5, 10]` and `"hi"` with `:`. What does `'l' : "ove"` give? And `[] : []`?
+1. **Cars.** Write the lists `[5, 10]` and `"hi"` with `:`. What does `'l' : "ove"` give? What about `[] : []`?
 
 2. **The length.** Write your own `len :: [Int] -> Int`, without using `length`. With `[12, 7, 30, 5]` it has to give 4.
 
@@ -277,7 +277,7 @@ They're **the same function**, letter by letter. Only one thing changes: what's 
 
 5. **The most expensive one.** Write `largest :: [Int] -> Int` for lists that have at least one item. The small case is a list with **just one** item, which is written `[x]`. You'll need `max`, which gives the larger of two numbers.
 
-6. **In reverse.** Write `rev :: [Int] -> [Int]`, which turns a list around: with `[1, 2, 3]`, `[3, 2, 1]`. A hint: the first one has to end up last, behind the rest once it's been turned around. What do you have to use to put it at the back? How much does it cost?
+6. **In reverse.** Write `rev :: [Int] -> [Int]`, which turns a list around: with `[1, 2, 3]`, `[3, 2, 1]`. A hint: the first one has to end up last, behind the rest, which has already been turned around. What do you have to use to put it at the back? How much does it cost?
 
 ::::{div}
 :class: afondo
@@ -288,7 +288,7 @@ They're **the same function**, letter by letter. Only one thing changes: what's 
 
 ## Answers
 
-1. `5 : 10 : []` and `'h' : 'i' : []`. `'l' : "ove"` is `"love"`: a text is a list of letters, and one is hooked onto the front. `[] : []` is `[[]]`: a list with one car, which has an empty list inside.
+1. `5 : 10 : []` and `'h' : 'i' : []`. `'l' : "ove"` is `"love"`: a string is a list of letters, and one is hooked onto the front. `[] : []` is `[[]]`: a list with one car, which has an empty list inside.
 
 2. Each car counts as one, and it doesn't matter what it carries:
 
@@ -308,7 +308,7 @@ They're **the same function**, letter by letter. Only one thing changes: what's 
      | otherwise = isIn n xs
    ```
 
-   Notice that, if it finds it early, it doesn't look at what's behind.
+   Notice that, if it finds the number early, it doesn't look at the rest.
 
 4. Like `countA`: if it's a zero, it isn't hooked on.
 

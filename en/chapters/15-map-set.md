@@ -20,7 +20,7 @@ And each title has **one** card. If somebody wanted to write down a title twice,
 
 The previous chapter left us a search tree that worked for any type that can be ordered, and three unsolved problems: it gets lopsided if the data arrives in order, it only stores keys (a contact list needs a phone number with each name), and it doesn't know how to delete.
 
-Is it already done in Haskell's library, and done well?
+Has somebody already solved all this in Haskell's library, and solved it well?
 
 ## The idea
 
@@ -125,7 +125,7 @@ main = print (count ["the", "cat", "the", "tree"])
 {"archivo":"datos/trazas/15-map-set-3.json","config":{"etiqueta":"counting","idea":"The second time “the” arrives, insertWith doesn't add: it leaves 1 + 1 written down. The addition is done when printing.","titulo":"Counting words"}}
 ```
 
-`fromList [("cat",1),("the",2),("tree",1)]`. Look at step 11: inside the map there's `("the", 1 + 1)`, **not added up**. `insertWith` is in no hurry: it leaves the calculation written down, and it's done when `print` needs it. It's laziness again, the one from `foldl` in chapter 8. With four words it doesn't matter; with the whole of *Don Quixote*, it does. It'll be back in Part IV.
+`fromList [("cat",1),("the",2),("tree",1)]`. Look at step 11: inside the map there's `("the", 1 + 1)`, **not added up**. `insertWith` is in no hurry: it leaves the calculation written down, and it's done when `print` needs it. It's laziness again, the same as with `foldl` in chapter 8. With four words it doesn't matter; with all of *Don Quixote*, it does. It'll be back in Part IV.
 
 With this you can already count the words in any text: it's the heart of the project in chapter 26.
 
@@ -153,22 +153,22 @@ main = do
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/15-map-set-4.json","config":{"etiqueta":"sets","idea":"fromList removes the repeated ones and sorts. The intersection keeps the ones that are in both.","titulo":"The letters of two words"}}
+{"archivo":"datos/trazas/15-map-set-4.json","config":{"etiqueta":"sets","idea":"fromList removes the repeated letters and sorts the rest. The intersection keeps the letters that are in both words.","titulo":"The letters of two words"}}
 ```
 
-`fromList "imps"`: eleven letters, four of them different, in order. The ones in common with “missouri” are `"ims"`, and the `p` isn't in “missouri”. A set of letters is printed as a text, because that's how `Show` prints lists of letters.
+`fromList "imps"`: eleven letters, but only four different ones, in order. The ones in common with “missouri” are `"ims"`, and the `p` isn't in “missouri”. A set of letters is printed as text, because that's how `Show` prints lists of letters.
 
 To remove the repeated items from a list, this is the shortest way: `Set.toList (Set.fromList xs)`. What's more, it comes out sorted.
 
 ### 5 · Why it doesn't get lopsided
 
-Inside, `Map` and `Set` are search trees, like the ones in chapter 13, with one more piece of data at each node: **how many nodes it has below it**. When you insert or delete, it checks whether one branch has grown too much compared with the other, and if so it rotates a piece of the tree to straighten it out. The library's documentation says they're *size balanced binary trees*: trees balanced by the number of nodes.
+Inside, `Map` and `Set` are search trees, like the ones in chapter 13, with one more piece of data at each node: **how many nodes there are from it down**, counting itself. When you insert or delete, the library checks whether one branch has grown too much compared with the other, and if so it rotates a piece of the tree to straighten it out. The library's documentation says they're *size balanced binary trees*: trees balanced by the number of nodes.
 
 That way, searching, inserting, and deleting always cost around log₂ *n* questions: about 20 with a million keys, whatever order they arrive in. Measured with GHC, with a million pairs:
 
 | | Looking for one key |
 |---|---|
-| In the list, with `lookup` | About 6.6 milliseconds on average (it goes through it) |
+| In the list, with `lookup` | About 6.6 milliseconds on average (it goes through the whole list) |
 | In the map, with `Map.lookup` | Around one microsecond |
 
 Thousands of times faster. The exact numbers change from one computer to another; the difference doesn't.
@@ -177,7 +177,7 @@ Thousands of times faster. The exact numbers change from one computer to another
 :class: afondo
 ### 6 · Folding into a map
 
-`count` is recursive, but it has the shape of chapter 8: something for the empty list, and a way to combine each word with what the rest gives. It's a `foldr`:
+`count` is recursive, but it has the shape you saw in chapter 8: something for the empty list, and a way to combine each word with what the rest gives. It's a `foldr`:
 
 ```haskell
 import qualified Data.Map as Map
@@ -213,16 +213,16 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. A hash table doesn't need to
 
 ## Connections
 
-- **History.** The documentation of `Data.Map` cites two papers as its basis: Stephen Adams's *Efficient sets: a balancing act* (Journal of Functional Programming, 1993), written for a functional language, and *Binary search trees of bounded balance*, by J. Nievergelt and E. M. Reingold (SIAM Journal on Computing, 1973), which came up with the idea of balancing by size. The AVL trees in chapter 13 balance by height; these, by number of nodes.
+- **History.** The documentation of `Data.Map` cites several papers as its basis. Two of them are Stephen Adams's *Efficient sets: a balancing act* (Journal of Functional Programming, 1993), written for a functional language, and *Binary search trees of bounded balance*, by J. Nievergelt and E. M. Reingold (SIAM Journal on Computing, 1973), which came up with the idea of balancing by size. The AVL trees in chapter 13 balance by height; these balance by number of nodes.
 - **Mathematics.** A `Map` is a **function with a finite domain**: each key has one value, and never two. That's why `Map.lookup` returns a `Maybe`: outside the domain, the function isn't defined (chapter 12). And a `Set` is a finite set, with its union and intersection.
-- **Trees or tables.** For searching fast there are two big families: trees, which ask for an order and keep it, and hash tables, which only ask for a way to turn the key into a number. Python chose tables for `dict`; Haskell's basic library, trees. Both are good, and each can do something the other can't.
+- **Trees or tables.** For fast searching, there are two big families: trees, which ask for an order and keep it, and hash tables, which only ask for a way to turn the key into a number. Python chose tables for `dict`; Haskell's basic library chose trees. Both are good, and each can do something the other can't.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"go","ruta":"/capitulos/mapas","texto":"The waiter's order pad, with a line for each dish: there too you count with a map, and the order you go through it in changes from one time to the next."},
+{"libro":"go","ruta":"/capitulos/mapas","texto":"The waiter's order pad, with a line for each dish: there you also count with a map, and its order changes each time you go through it."},
 {"libro":"python","ruta":"/chapters/dictionaries","texto":"Your phone's contacts, where you look up Marta and her number appears: there the map is a dict."},
 {"libro":"c","ruta":"/chapters/hash-tables","texto":"The theater's coat check, with its numbered tag: there you build a hash table by hand, the other family."},
-{"libro":"cpp","ruta":"/chapters/associative","texto":"The reservation book and the list at the door: there std::map is a red-black tree that's changed in place, and std::unordered_map, a hash table."}
+{"libro":"cpp","ruta":"/chapters/associative","texto":"The reservation book and the list at the door: there std::map is a red-black tree that's changed in place, and std::unordered_map is a hash table."}
 ]}
 ```
 
@@ -238,13 +238,13 @@ Haskell doesn't do a calculation until somebody needs it. Who decides when it's 
 
 2. **Deleting.** What do `Map.member "Luis" (Map.delete "Luis" contacts)` and `Map.member "Luis" contacts` give? Why don't they contradict each other?
 
-3. **Counting letters.** With `count` or with `letters`, what do you get when you count the letters of “abracadabra”?
+3. **Counting letters.** With `letters`, or with `count` if you change `String` to `Char` in its type, what do you get when you count the letters of “abracadabra”?
 
 4. **No repeats.** Write `distinct :: Ord a => [a] -> [a]` with a `Set`. What does `distinct [3, 1, 3, 2, 1]` give? Does it keep the order of the list?
 
 5. **Words in common.** Write `common :: [String] -> [String] -> [String]`, the words that are in both lists, with no repeats.
 
-6. **One key, twice.** What does `Map.fromList [("a", 1), ("a", 2)]` give? And `Map.size` of that map?
+6. **One key, twice.** What does `Map.fromList [("a", 1), ("a", 2)]` give? What about `Map.size` of that map?
 
 ::::{div}
 :class: afondo
@@ -273,7 +273,7 @@ Haskell doesn't do a calculation until somebody needs it. Who decides when it's 
    distinct xs = Set.toList (Set.fromList xs)
    ```
 
-   `distinct [3, 1, 3, 2, 1]` gives `[1,2,3]`: it doesn't keep the order of the list, it comes out sorted.
+   `distinct [3, 1, 3, 2, 1]` gives `[1,2,3]`: it doesn't keep the order of the list. The result is sorted.
 
 5. The intersection of two sets:
 
@@ -307,5 +307,5 @@ Haskell doesn't do a calculation until somebody needs it. Who decides when it's 
          | otherwise     = Just q
    ```
 
-   `fmap fst` takes the name out of the `Just` without opening it by hand: you'll see it in chapter 20.
+   `fmap fst` keeps only the name from the pair inside the `Just`, without opening the `Just` by hand: you'll see it in chapter 20.
 ::::

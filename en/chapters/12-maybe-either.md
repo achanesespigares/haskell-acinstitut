@@ -10,11 +10,11 @@ subtitle: The pharmacy counter
 
 ## Starting point
 
-You ask for a syrup at a pharmacy counter. The pharmacist goes into the back room and comes back. Two things can happen: the pharmacist brings the box, or comes back empty-handed and says “I'm out of it”.
+You ask for a syrup at a pharmacy counter. The pharmacist goes into the back room and comes back. Two things can happen: the pharmacist brings the box, or comes back empty-handed and says “we're out”.
 
-What they never do is give you an empty box as if it were the syrup. They don't close the pharmacy because they're out of it either.
+What they never do is give you an empty box as if it were the syrup. And they don't close the pharmacy just because they've run out.
 
-Sometimes they also tell you **why** you're not getting it: “it's coming tomorrow” or “I can't without a prescription”. And it isn't the same. With the first answer, you come back tomorrow; with the second, you go to the doctor.
+Sometimes they also tell you **why** you're not getting it: “it's coming tomorrow” or “not without a prescription”. And the two aren't the same. With the first answer, you come back tomorrow; with the second, you go to the doctor.
 
 ## The question
 
@@ -24,7 +24,7 @@ At the end of the previous chapter there was a half-finished function. `phone` l
 phone _ [] = ???
 ```
 
-`""` looks like one more phone number. `error` stops the program. How does a function say “there's no answer”, without lying and without stopping? And how does it say why?
+`""` looks like just another phone number. `error` stops the program. How does a function say “there's no answer”, without lying and without stopping? And how does it say why?
 
 ## The idea
 
@@ -35,7 +35,7 @@ data Maybe a = Nothing | Just a
 ```
 
 :::{important} An answer that may not be there
-A `Maybe String` is **either** `Nothing` **or** `Just` with a text inside. The `a` is a **blank**: the type of what's brought goes in its place. `Maybe String`, `Maybe Int`, `Maybe Shape`.
+A `Maybe String` is **either** `Nothing` **or** `Just` with a string inside. The `a` is a **blank**: the type of whatever it carries goes in its place. `Maybe String`, `Maybe Int`, `Maybe Shape`.
 :::
 
 You don't have to write it: it's already in the library, just like `Bool`.
@@ -47,7 +47,7 @@ You don't have to write it: it's already in the library, just like `Bool`.
 Until now, a `data` said exactly what it had inside: `Circle` had a `Double`. `Maybe` leaves a blank, and the blank gets filled in when you use it.
 
 :::{tip} Predict
-What type is `Just` without its data? And `Just "600 111 222"`?
+What type is `Just` without its data? What about `Just "600 111 222"`?
 :::
 
 ```haskell
@@ -59,7 +59,7 @@ main = print 1
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/12-maybe-either-1.json","evaluador":{"tipos":"found"},"config":{"etiqueta":"types","idea":"Just is a constructor, like Rectangle: a function. With a text inside, the blank is filled in with String.","titulo":"The types in an answer"}}
+{"archivo":"datos/trazas/12-maybe-either-1.json","evaluador":{"tipos":"found"},"config":{"etiqueta":"types","idea":"Just is a constructor, like Rectangle: a function. With a string inside, the blank is filled in with String.","titulo":"The types in an answer"}}
 ```
 
 Ask GHCi and you'll see the blank before it's filled in:
@@ -81,7 +81,7 @@ data List a = Empty | Car a (List a)
 
 ### 2 · Looking through your contacts
 
-Now `phone` can be finished. If it finds the name, it brings the phone number with `Just`. If it runs out of contacts, it answers `Nothing`.
+Now `phone` can be finished. If it finds the name, it brings back the phone number in a `Just`. If it runs out of contacts, it answers `Nothing`.
 
 :::{tip} Predict
 Look for Eva, who isn't there. How many times is a name compared?
@@ -111,7 +111,7 @@ Look at the pattern `((name, tel) : rest)`: it opens the first car and, at the s
 
 ### 3 · Opening the answer
 
-A `Maybe String` **is not** a `String`. If you try to use it as a text, GHC won't let you:
+A `Maybe String` **is not** a `String`. If you try to use it as a string, GHC won't let you:
 
 ```text
 main = putStrLn (lookup "Ana" contacts ++ "!")
@@ -142,7 +142,7 @@ main = do
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/12-maybe-either-3.json","config":{"etiqueta":"opening","idea":"lookup is phone, already made in the library. message opens the answer with patterns; fromMaybe, with a value in case there's nothing.","titulo":"Using the answer"}}
+{"archivo":"datos/trazas/12-maybe-either-3.json","config":{"etiqueta":"opening","idea":"lookup is phone, already made in the library. message opens the answer with patterns; fromMaybe opens it with a value to use if there's nothing.","titulo":"Using the answer"}}
 ```
 
 Three new things:
@@ -191,10 +191,10 @@ main = print (map first [[3, 1], [], [7]])
 data Either a b = Left a | Right b
 ```
 
-It has **two** blanks. `Right` carries the good answer; `Left`, whatever there is to say when there isn't one, almost always a text. It's an easy convention to remember: *right* also means “correct”.
+It has **two** blanks. `Right` carries the good answer, and `Left` carries whatever there is to say when there isn't one, almost always a string. It's an easy convention to remember: *right* also means “correct”.
 
 :::{tip} Predict
-`divide 12` over `[4, 0, 5]`. Does it stop at the 0?
+You map `divide 12` over `[4, 0, 5]`. Does it stop at the 0?
 :::
 
 ```haskell
@@ -216,7 +216,7 @@ To open an `Either` there are patterns (`Left m` and `Right x`) and the function
 
 ### 6 · Counting again
 
-With what you learned in chapter 11 you can count how many values they have:
+With what you learned in chapter 11 you can count how many values these types have:
 
 | Type | Values | How many |
 |---|---|---|
@@ -248,7 +248,7 @@ main = print (phoneOf "Lu")
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/12-maybe-either-6.json","config":{"etiqueta":"in depth","idea":"If the first search brings something, you search with it. If not, Nothing goes straight through.","titulo":"Lu's phone number"}}
+{"archivo":"datos/trazas/12-maybe-either-6.json","config":{"etiqueta":"in depth","idea":"If the first search finds something, you search again with it. If not, Nothing goes straight through.","titulo":"Lu's phone number"}}
 ```
 
 It works, but look at its shape. With a third search (the country code, for example), there would be another `case` inside the `Just`, with another `Nothing -> Nothing`. A staircase that goes down one step with each search, and on each step the same line: if there's nothing, there's nothing.
@@ -263,17 +263,17 @@ When a piece is repeated like that, you know what happens in this book: you take
 | There's no answer | `Nothing` | `None` | `none` |
 | There is one | `Just "600 333 444"` | `"600 333 444"`, not wrapped | `some "600 333 444"` |
 | Looking for Eva | `lookup "Eva" contacts` gives `Nothing` | `contacts.get("Eva")` gives `None`; `contacts["Eva"]` raises `KeyError` | `contacts.lookup "Eva"` gives `none` |
-| Using it as a text | It doesn't compile (GHC-83865) | `None + "!"` fails when it runs: *TypeError* | It doesn't compile |
+| Using it as a string | It doesn't compile (GHC-83865) | `None + "!"` fails when it runs: *TypeError* | It doesn't compile |
 | Forgetting the empty case | A warning with `-Wall` | Nobody warns you | It doesn't compile: *Missing cases* |
 | With the reason | `Either String Int` | An exception | `Except String Nat` |
 
-Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, a text and a `None` travel through the same place, and you find out the difference when it's too late.
+Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, a string and a `None` travel the same road, and you only find out which one you have when it's too late.
 :::
 
 ## Connections
 
 - **History.** In 1965, when he was designing ALGOL W, Tony Hoare let any reference point to “nothing”, because it was so easy to program. In 2009 he gave a talk to express his regret, [*Null References: The Billion Dollar Mistake*](https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/). In Haskell, “nothing” isn't a value that slips into any type: it has a type of its own, and it shows in the signature.
-- **Mathematics.** The square root over the reals, or 1/x, aren't defined everywhere: they're **partial functions**. You can make them total by adding an element “with no value” to the codomain: B ∪ {⊥}, which is `Maybe B`. The cardinality goes up by one, as in section 6.
+- **Mathematics.** The square root over the reals and 1/x aren't defined everywhere: they're **partial functions**. You can make them total by adding an element “with no value” to the codomain: B ∪ {⊥}, which is `Maybe B`. The cardinality goes up by one, as in section 6.
 - **Surveys.** “Don't know / no answer” responses go in a separate box. If they were recorded as a 0, the average would be wrong. A `""` instead of `Nothing` is the same mistake.
 
 ```{anywidget} ../widgets/hilo.mjs
@@ -299,13 +299,13 @@ But a list can't be opened in the middle: you can only go through the train from
 
 2. **Safe root.** Write `root :: Double -> Maybe Double`, which gives `Nothing` with negative numbers. `sqrt` will come in handy.
 
-3. **Where is it?** Write `position :: Char -> String -> Maybe Int`, the position of the first time a letter appears, counting from 0. `position 'l' "hello"` gives `Just 2`.
+3. **Where is it?** Write `position :: Char -> String -> Maybe Int`, which gives the position where a letter first appears, counting from 0. `position 'l' "hello"` gives `Just 2`.
 
 4. **Saying hello.** With `maybe`, write `greeting :: Maybe String -> String`: with `Just "Ana"` it gives `"Hello, Ana"`, and with `Nothing`, `"Hello, stranger"`.
 
 5. **A valid age.** Write `age :: Int -> Either String Int`: with a negative number it gives `Left "negative"`; with more than 130, `Left "too big"`; otherwise, `Right` with the number.
 
-6. **Counting values.** How many values does `Maybe (Maybe Bool)` have? And `Either Bool Bool`? And `Maybe ()`, if `()` has just one value?
+6. **Counting values.** How many values does `Maybe (Maybe Bool)` have? What about `Either Bool Bool`? And `Maybe ()`, if `()` has just one value?
 
 ::::{div}
 :class: afondo

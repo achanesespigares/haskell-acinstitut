@@ -2,7 +2,7 @@
 title: How to read this book
 ---
 
-Every chapter follows the same path, the one of the genetic-constructive method:
+Every chapter follows the same path, which comes from the genetic-constructive method:
 
 1. An everyday **starting point**.
 2. The **question** that generalizes it.
@@ -26,11 +26,11 @@ This is an “In depth” section. If you choose the core route, it disappears f
 
 ## The viewers
 
-Below the key programs there is a viewer. This is how you use it:
+Below each key program there's a viewer. Here's how to use it:
 
 - **Step ▶** moves forward one step; **◀** goes back; **Play** moves forward on its own.
 - In the **program**, the arrow marks the line that has just been used.
-- On the **board**, the expression that is being calculated. At each step one piece is replaced by another that is **equal**, and that's why each line starts with an = sign. The shaded piece is the next one that's going to change; the green one is what has just changed.
+- The **board** shows the expression that's being calculated. At each step one piece is replaced by another that is **equal**, and that's why each line starts with an = sign. The shaded piece is the next one that's going to change; the green one is what has just changed.
 - The **terminal** shows what you'll see on your computer: the command that compiles the program, what the compiler says and what the program prints.
 - A sentence tells you what has happened at each step.
 
@@ -71,7 +71,7 @@ Two boxes, and not one more. The rest of the list stays pending.
 
 ### When the program doesn't compile
 
-The Haskell compiler is demanding and rejects many programs. When that happens, the viewer changes: it shows, on the code itself, where GHC has seen the error.
+The Haskell compiler is demanding and rejects many programs. When that happens, the viewer changes: it shows, on the code itself, where GHC found the error.
 
 ```haskell
 double :: Int -> Int
@@ -82,7 +82,7 @@ main = print (doubel 4)
 ```
 
 ```{anywidget} ../widgets/traza-haskell.mjs
-{"archivo":"datos/trazas/00-how-to-read-3.json","config":{"etiqueta":"doesn't compile","idea":"Two letters swapped. GHC doesn't run anything, but it sees it and even suggests the fix.","titulo":"A misspelled name"}}
+{"archivo":"datos/trazas/00-how-to-read-3.json","config":{"etiqueta":"doesn't compile","idea":"Two letters swapped. GHC doesn't run anything, but it spots the mistake and even suggests the fix.","titulo":"A misspelled name"}}
 ```
 
 ## Trying out your own code
@@ -93,7 +93,7 @@ That's what the [Lab](lab.md) is for. There you write your program, or start fro
 
 All the code in the book has been compiled with **GHC 9.14.2** on Linux and actually run. What appears in the terminals, including the errors, is what GHC said.
 
-The board is different, and you should know where it comes from. GHC calculates very fast and doesn't tell you how, so the steps come from a program made for this book, which follows the same rules as GHC. You shouldn't just trust it. That's why, every time the book changes, each program is checked twice: what the board prints has to be the same as what GHC prints, and the program's equations have to be used in the same order in which GHCi's debugger uses them. If something doesn't match, the program that makes them stops and there is no viewer.
+The board is different, and you should know where it comes from. GHC calculates very fast and doesn't tell you how, so the steps come from a program made for this book, which follows the same rules as GHC. You shouldn't just trust it. That's why, every time the original Spanish edition changes, each program is checked twice: what the board prints has to be the same as what GHC prints, and the program's equations have to be used in the same order in which GHCi's debugger uses them. If something doesn't match, the program that builds the viewers stops, and there's no viewer. The programs in this English edition are the same ones with their names translated, and they've passed the same two checks.
 
 :::{div}
 :class: afondo
@@ -106,4 +106,4 @@ Some chapters have a box with the same problem solved in Haskell, in Python and 
 
 ## The same thread in other books
 
-This book is part of a collection, and many ideas pass from one language to another. At the end of each chapter, some cards take you to the same thread in another book. The ones with a dashed border are for books still being written.
+This book is part of a collection, and many ideas pass from one language to another. At the end of each chapter, some cards take you to the same thread in another book. The ones marked “(in Spanish)” haven't been translated yet.

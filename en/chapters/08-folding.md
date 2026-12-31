@@ -12,9 +12,9 @@ subtitle: Closing out the register
 
 At the end of the day, a shop has to close out the register: add up all the receipts. You can do it in two ways.
 
-The first one, with a calculator in your hand. You start at 0 and key in each receipt as you pick it up: 12, and you have 12; 7, and you have 19; 30, and you have 49. At every moment you know how much you have so far.
+The first way is with a calculator in your hand. You start at 0 and key in each receipt as you pick it up: 12, and you have 12; 7, and you have 19; 30, and you have 49. At every moment you know how much you have so far.
 
-The second one, in writing. You put all the receipts in a row with a `+` sign between every two, and at the end you do the calculation.
+The second way is in writing. You put all the receipts in a row, with a `+` sign between each one and the next, and at the end you do the calculation.
 
 Both give the same result, because in a sum it makes no difference where you start. But that isn't true of every calculation. And one of the two ways can take up a lot more paper than the other.
 
@@ -31,7 +31,7 @@ Yes, and the function is called `foldr`, “fold right”. `foldr f z` **replace
 `foldl` folds from the left: it's the calculator, which starts at `z` and joins each car with what it has so far.
 
 :::{important} Two ways of folding
-`foldr (+) 0 [12, 7, 30, 5]` is `12 + (7 + (30 + (5 + 0)))`. `foldl (+) 0 [12, 7, 30, 5]` is `(((0 + 12) + 7) + 30) + 5`. With addition they give the same result; with other calculations, they don't.
+`foldr (+) 0 [12, 7, 30, 5]` is `12 + (7 + (30 + (5 + 0)))`. `foldl (+) 0 [12, 7, 30, 5]` is `(((0 + 12) + 7) + 30) + 5`. With addition they give the same result; with other calculations, they may not.
 :::
 
 ## Building it
@@ -45,7 +45,7 @@ total []       = 0
 total (x : xs) = x + total xs
 ```
 
-What changes from one function to another is the `0` and the `+`. You take them out, as in the previous chapter: the value for the empty list will be called `z`, and the way of joining, `f`.
+What changes from one function to another is the `0` and the `+`. You take them out, as in the previous chapter: the value for the empty list will be called `z`, and the way of joining will be called `f`.
 
 :::{tip} Predict
 Before adding anything, what will the board look like? Does it remind you of the list?
@@ -141,7 +141,7 @@ main = print (foldl (+) 0 [12, 7, 30, 5])
 {"archivo":"datos/trazas/08-folding-3.json","config":{"etiqueta":"foldl","idea":"What the calculator has so far isn't added up: it's written down, longer and longer.","titulo":"The calculator that doesn't calculate","entera":true}}
 ```
 
-There's laziness again. Nobody asks for the value of what you have so far until the end, so it isn't added up: it's **written down**. `0 + 12`, then `0 + 12 + 7`… When it gets to the empty list, there's a calculation as long as the whole list, and only then is it done.
+That's laziness again. Nobody asks for the value of what you have so far until the end, so it isn't added up: it's **written down**. `0 + 12`, then `0 + 12 + 7`… When it gets to the empty list, there's a calculation as long as the whole list, and only then is it done.
 
 It's like a cashier who, instead of keying into the calculator, keeps writing the receipts down on a piece of paper. With four receipts that's fine. With ten million, the paper is enormous.
 
@@ -162,7 +162,7 @@ main = print (foldr (-) 0 [1, 2, 3], foldl (-) 0 [1, 2, 3])
 {"archivo":"datos/trazas/08-folding-4.json","config":{"etiqueta":"the order","idea":"Watch where the parentheses end up in each one.","titulo":"Subtracting from the right and from the left","entera":true}}
 ```
 
-`foldr` does `1 - (2 - (3 - 0))`, which is 2. `foldl` does `((0 - 1) - 2) - 3`, which is −6. Subtraction isn't **associative**: where the parentheses go changes the result. And starting with the 0 on the right isn't the same as starting with the one on the left either.
+`foldr` does `1 - (2 - (3 - 0))`, which is 2. `foldl` does `((0 - 1) - 2) - 3`, which is −6. Subtraction isn't **associative**: where the parentheses go changes the result. And it also matters whether the 0 goes at the right end or at the left end.
 
 ### 5 · The calculator that does calculate: `foldl'`
 
@@ -192,7 +192,7 @@ main = print (foldl' (+) 0 [12, 7, 30, 5])
 
 Now, at each step, what you have so far is a number, and not a pending calculation.
 
-Can you tell the difference? With ten million numbers, compiled without optimizing, like all the programs in this book, `foldl (+) 0` got to take up about 600 MB of memory. `foldl' (+) 0` never went over 44 KB: more than ten thousand times less. With `ghc -O`, GHC notices and fixes `foldl` by itself. But it's better not to depend on that: `foldl'` puts what you want in writing.
+Does it make a difference? With ten million numbers, compiled without optimizing, like all the programs in this book, `foldl (+) 0` ended up taking about 600 MB of memory. `foldl' (+) 0` never went over 44 KB: more than ten thousand times less. With `ghc -O`, GHC notices and fixes `foldl` by itself. But it's better not to depend on that: `foldl'` puts what you want in writing.
 
 ### 6 · Which one should I use?
 
@@ -232,7 +232,7 @@ With `foldl` this wouldn't work: it has to get to the end of the list to return 
 | From the right | `foldr (+) 0 receipt` | Not built in | `receipt.foldr (· + ·) 0` |
 | From the left | `foldl' (+) 0 receipt` | `reduce(lambda acc, x: acc + x, receipt, 0)` | `receipt.foldl (· + ·) 0` |
 | The sum | `sum receipt` | `sum(receipt)` | `receipt.sum` |
-| Subtracting: `[1, 2, 3]` from 0 | 2 from the right, −6 from the left | −6 | 2 and −6 |
+| Subtracting: `[1, 2, 3]` from 0 | 2 from the right, −6 from the left | −6 | 2 and −6, with `Int` |
 | What you have so far | It's written down, except with `foldl'` | It's calculated at each step | It's calculated at each step |
 
 Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, `reduce` is in the module `functools`, and it folds from the left. A `for` loop with `total = total + x` is the same thing written by hand.
@@ -241,8 +241,8 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, `reduce` is in th
 ## Connections
 
 - **History.** In 1962, Kenneth Iverson published *A Programming Language*, the book the language APL came from. **Reduction** already appeared there: `+/x` is the sum of the items of `x`, `×/x` is their product. He tells the story himself [in this essay](https://www.jsoftware.com/papers/APLPersonalView1.htm). It's the *reduce* in MapReduce, from the previous chapter.
-- **Mathematics.** Σ sums and Π products are folds, with 0 and 1 as the initial value. When the operation is associative and the initial value is neutral, as in addition with 0, `foldr` and `foldl` give the same result. And Horner's method, for going from digits to a number, is a `foldl'`: you'll do it in exercise 8.
-- **A bank account.** The balance is a fold from the left over the transactions, starting with the initial balance. Each transaction is joined with what there was. The bank, of course, uses the calculator that does calculate.
+- **Mathematics.** Σ sums and Π products are folds, with 0 and 1 as their initial values. When the operation is associative and the initial value is neutral, as in addition with 0, `foldr` and `foldl` give the same result. And Horner's method, for going from digits to a number, is a `foldl'`: you'll do it in exercise 8.
+- **A bank account.** The balance is a fold from the left over the transactions, starting with the initial balance. Each transaction is combined with what was there before. The bank, of course, uses the calculator that does calculate.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
@@ -282,7 +282,7 @@ And the lambda on the third line only says “first add one, then double”. Can
 
 ::::{div}
 :class: afondo
-7. **The first one.** What does `foldr (\x _ -> x) 0 [1 ..]` give? And `foldl (\_ x -> x) 0 [1 ..]`? Explain why one finishes and the other doesn't.
+7. **The first one.** What does `foldr (\x _ -> x) 0 [1 ..]` give? What about `foldl (\_ x -> x) 0 [1 ..]`? Explain why one finishes and the other doesn't.
 
 8. **From digits to a number.** Write `number :: [Int] -> Int`, which turns `[2, 0, 2, 6]` into `2026`, with `foldl'`. What you have so far is multiplied by 10 and the new digit is added to it. Why does it have to be from the left?
 ::::
@@ -339,5 +339,5 @@ And the lambda on the third line only says “first add one, then double”. Can
    number cs = foldl' (\n c -> 10 * n + c) 0 cs
    ```
 
-   `((((0 * 10 + 2) * 10 + 0) * 10 + 2) * 10 + 6)` is 2026. It has to be from the left because the first digit is the one that's multiplied by 10 the most times. From the right, the one multiplied the most would be the last.
+   `((((0 * 10 + 2) * 10 + 0) * 10 + 2) * 10 + 6)` is 2026. It has to be from the left because the first digit is the one that's multiplied by 10 the most times. From the right, the digit multiplied the most times would be the last one.
 ::::
