@@ -1,0 +1,14 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+[2 of 2] Linking program
+$ ./program
+(1000000,1000000)
+1001000000
+11000000
+~map: one lookup in 2.12 microseconds
+~list: one lookup in 12.57 milliseconds
+(exit code 0)
+$ printf 'd = {"Luis": "600 333 444", "Ana": "600 111 222"}\nprint(d, sorted(d))\nd["Eva"] = "600 555 666"\nprint(list(d))\nprint(sorted(set("mississippi")), sorted(set("mississippi") & set("missouri")))\n' > t.py && python3 t.py
+{'Luis': '600 333 444', 'Ana': '600 111 222'} ['Ana', 'Luis']
+['Luis', 'Ana', 'Eva']
+['i', 'm', 'p', 's'] ['i', 'm', 's']

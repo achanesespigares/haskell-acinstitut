@@ -1,0 +1,2 @@
+ghc -v0 -rtsopts -fforce-recomp program.hs && ./program pair +RTS -s 2>&1 | grep -E '^[0-9]|maximum residency' | sed 's/^ *\([0-9,]* bytes maximum residency\).*/~\1/'
+./program fixed +RTS -s 2>&1 | grep -E '^[0-9]|maximum residency' | sed 's/^ *\([0-9,]* bytes maximum residency\).*/~\1/'

@@ -1,0 +1,3 @@
+printf 'let xs = map (* 2) [1 .. 5] :: [Int]\n:sprint xs\nlength xs\n:sprint xs\nsum xs\n:sprint xs\n' | ghci -v0 2>&1
+printf 'let xs = map (* 2) [1, 2, 3, 4] :: [Int]\nhead xs\n:sprint xs\n' | ghci -v0 2>&1 | grep -E '^[0-9]|^xs'
+printf 'def myIf(c, a, b):\n    return a if c else b\nprint(True or 1/0, 10 if True else 1/0)\ntry:\n    print(myIf(True, 10, 7 // 0))\nexcept Exception as e:\n    print(type(e).__name__)\ndef numbers():\n    for n in [1, 2, 3]:\n        print("computing", n)\n        yield n * 2\ng = numbers()\nprint("generator ready")\nprint(next(g))\n' > t.py && python3 t.py

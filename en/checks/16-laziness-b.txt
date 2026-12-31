@@ -1,0 +1,25 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+[2 of 2] Linking program
+$ ./program
+computing
+computing
+20
+computing
+20
+(exit code 0)
+$ printf 'let xs = map (* 2) [1 .. 5] :: [Int]\n:sprint xs\nlength xs\n:sprint xs\nsum xs\n:sprint xs\n' | ghci -v0 2>&1
+xs = _
+5
+xs = [_,_,_,_,_]
+30
+xs = [2,4,6,8,10]
+$ printf 'let xs = map (* 2) [1, 2, 3, 4] :: [Int]\nhead xs\n:sprint xs\n' | ghci -v0 2>&1 | grep -E '^[0-9]|^xs'
+2
+xs = 2 : _
+$ printf 'def myIf(c, a, b):\n    return a if c else b\nprint(True or 1/0, 10 if True else 1/0)\ntry:\n    print(myIf(True, 10, 7 // 0))\nexcept Exception as e:\n    print(type(e).__name__)\ndef numbers():\n    for n in [1, 2, 3]:\n        print("computing", n)\n        yield n * 2\ng = numbers()\nprint("generator ready")\nprint(next(g))\n' > t.py && python3 t.py
+True 10
+ZeroDivisionError
+generator ready
+computing 1
+2

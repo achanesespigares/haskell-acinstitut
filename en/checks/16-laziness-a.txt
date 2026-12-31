@@ -1,0 +1,22 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+[2 of 2] Linking program
+$ ./program
+fst (3, broken): 3
+length [broken, 2]: 2
+myIf (3 > 2) 10 broken: 10
+seq (Just broken) 5: 5
+seq broken 5: stops (divide by zero)
+0 * broken: stops (divide by zero)
+1. snd (broken, 4): 4
+1. length [broken, broken, broken]: 3
+2. null [broken]: False
+3. take 1 (map double [1, 2, broken]): [2]
+3. length (map double [1, 2, broken]): 3
+3. sum (map double [1, 2, broken]): stops (divide by zero)
+4. anyTrue [3 > 2, broken == 0]: True
+4. anyTrue [broken == 0, 3 > 2]: stops (divide by zero)
+5. seq (broken, 1) 5: 5
+5. seq [broken] 5: 5
+5. seq (broken + 1) 5: stops (divide by zero)
+(exit code 0)

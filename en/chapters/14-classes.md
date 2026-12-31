@@ -241,7 +241,7 @@ In the real library, `sum` is written in a different way, designed to go faster.
 |---|---|---|---|
 | The list of functions | `class Eq a where …` | There isn't one: it's enough for the object to have the method | `class BEq (α : Type u) where …` |
 | Teaching it to compare fractions | `instance Eq Fraction where …` | `def __eq__(self, other)` inside the class | `instance : BEq Fraction where …` |
-| Without writing it | `deriving Eq`: 1/2 and 2/4 different | `==` checks whether they're **the same object**: `Without(1, 2) == Without(1, 2)` gives `False` | `deriving BEq`: `false` |
+| Without writing it | `deriving Eq`: 1/2 and 2/4 different | `==` checks whether they're **the same object**: `Plain(1, 2) == Plain(1, 2)` gives `False` | `deriving BEq`: `false` |
 | Printing | `instance Show` | `def __str__(self)` | `instance : ToString` |
 | Sorting without knowing how to compare | It doesn't compile: GHC-39999 | `sorted` fails when it runs: *'<' not supported* | It doesn't compile |
 | The constraint | `Ord a =>` | You don't write it | `[Ord α]` |
