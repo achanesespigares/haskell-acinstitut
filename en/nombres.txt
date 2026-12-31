@@ -27,6 +27,7 @@ resto⟹rest
 hecho⟹done
 paso⟹step
 pasos⟹steps
+$laboratorio_prueba.mjs⟹laboratorio_prueba.mjs
 prueba⟹check
 saldo⟹balance
 suma⟹add

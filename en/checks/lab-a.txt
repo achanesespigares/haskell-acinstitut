@@ -1,0 +1,11 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+[2 of 2] Linking program
+$ ./program
+GHC 9.14.2
+(exit code 0)
+$ node "$RAIZ/herramientas/laboratorio_prueba.mjs"
+1 · 118 examples that compile; the evaluator without types prints the same as GHC in 118, 118 of them with the same steps, one by one, as in their chapter
+    left out: none
+2 · 4 examples that don't compile; same pieces and same text as in their chapter: 4
+3 · 4 examples with keyboard input; with the mailbox they print the same: 4
