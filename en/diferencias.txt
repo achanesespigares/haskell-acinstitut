@@ -1,0 +1,31 @@
+# Lo que se ha adaptado en vez de traducir, y por qué. Formato de compara.py: «archivo inglés | qué | por qué».
+# Con «qué» = una de las cuentas de compara.py (cifras, párrafos…), esa cuenta deja de comprobarse en ese capítulo; con «texto», solo se anota.
+# «Corregido un error del original» quiere decir que el español sigue igual: están todos en erratas-original.md.
+01-ghci.md | cifras | La columna del error es la 12 y no la 11, porque «double» tiene una letra más que «doble».
+01-ghci.md | texto | Se quita que los mensajes de GHC están en inglés, y la traducción de «expected», «actual», «divide by zero» y «main».
+02-names.md | cifras | Se dice qué es el IVA («the tax on sales in Spain, 21%»), que en inglés no se da por sabido.
+02-names.md | texto | Se quita la traducción de «loop», «Multiple declarations» y «where». `siguiente` es `bump`.
+03-types.md | texto | Se quita la traducción de los nombres de los tipos y de los mensajes de GHC.
+04-deciding.md | cifras | Se dice que en España las notas van de 0 a 10 y se aprueba con un 5.
+05-recursion.md | cifras | «580 000 millones de años» son «580 billion years».
+06-lists.md | cifras | «los años 50» son «the 1950s».
+06-lists.md | texto | El ejemplo de contar letras es «saga» y no «casa»: la misma forma y los mismos pasos.
+07-map-filter.md | texto | «hello» y no «hola»: una letra más en las cuentas que la miden, vueltas a ejecutar.
+09-partial-application.md | cifras | «1.º de Bachillerato» es «11th grade». Corregido un error del original: en el capítulo 2, `precio` no vale 12.
+09-partial-application.md | texto | Corregidos dos errores más del original: `(f . g) x = f (g x)` es f ∘ g, no g ∘ f; y lo que hace `flip (:)`.
+12-maybe-either.md | cifras | Corregido un error del original: ``7 `div` 0`` paraba el programa en el capítulo 1, no en el 3.
+14-classes.md | texto | El ejercicio 1 es «el semáforo en minúsculas» en vez de «en español».
+15-map-set.md | texto | Las palabras contadas son the, cat, the, tree, y las letras, las de «data»: los mismos pasos y las mismas cuentas que «la casa la luz» y «pala».
+16-laziness.md | cifras | «A finales de los ochenta» es «at the end of the 1980s». Se quita que «thunk» y «weak head normal form» son los nombres en inglés.
+17-infinite-lists.md | cifras | «de 7 en 7» es «by 7s».
+17-infinite-lists.md | texto | La palabra que se numera es «word», con las mismas cuatro letras que «hola».
+18-space-leaks.md | cifras | `THUNK` ya tiene nombre desde el capítulo 16: se cita ese capítulo en vez de explicarlo otra vez.
+19-io.md | texto | Se teclea «noon» en vez de «oso»: una letra más, y un paso más en el visualizador 4. En la grieta, los números de un árbol, no sus hojas (error del original). Y «los quince capítulos anteriores» son «the previous chapters».
+20-functor.md | texto | El correo del ejercicio 6 es de example.com.
+21-monads.md | cifras | Corregido un error del original: `concat` no sale en el capítulo 8 («the library's `concat`»).
+22-modules.md | texto | Corregido un error del original: `hiding` no había salido antes en el libro. La columna del error de `Bad.hs` es la 24, por el largo de `PiggyBank`.
+23-quickcheck.md | cifras | La letra que se pierde es la é de «café» (`\233`) en vez de la ñ de «ñu» (`\241`), y en el ejercicio 4, la ï de «naïve idea» (`\239`). En el visualizador 4 hay más pasos porque la palabra es más larga.
+25-measuring.md | texto | Los tiempos son los del original, medidos en su máquina de pruebas: el programa es el mismo con otros nombres. Aquí se ha comprobado cada comparación (cuál tarda más y cuánto), no los segundos.
+26-words.md | cifras | El año de la traducción de John Ormsby (1885).
+26-words.md | párrafos | Dos más: de quién es la traducción del Quijote y que no hace falta saber español. Se cuenta el texto en español, como en los otros libros, y cada palabra que importa lleva al lado lo que significa.
+index.md | texto | El párrafo del laboratorio va antes de «The 27 chapters, part by part:», para no separarlo de su tabla. Se dice que lo que se cita es la edición española. Los libros de la colección que no están en inglés llevan «(in Spanish)».
