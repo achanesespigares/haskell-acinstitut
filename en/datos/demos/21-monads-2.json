@@ -1,0 +1,64 @@
+{
+ "id": "21-monads-2",
+ "titulo": "How you group the steps doesn't matter",
+ "enunciado": "(m >>= f) >>= g = m >>= (\\x -> f x >>= g)",
+ "para": "for any m :: Maybe a and any f and g",
+ "induccion": null,
+ "casos_de": "m",
+ "cierre": "a `Maybe` is either `Nothing` or `Just x`. So it's the same to do `m >>= f` first and then `>>= g`, or to put the second step inside the first: the parentheses in a chain of `>>=` **don't matter**.",
+ "casos": [
+  {
+   "titulo": "If m is Nothing",
+   "pasos": [
+    {
+     "e": "(Nothing >>= f) >>= g",
+     "dice": "You start from the left-hand side: first `f`, and then `g`."
+    },
+    {
+     "e": "Nothing >>= g",
+     "por": "definition of >>=",
+     "dice": "The `Nothing` inside doesn't let `f` through."
+    },
+    {
+     "e": "Nothing",
+     "por": "definition of >>=",
+     "dice": "Nor `g`."
+    },
+    {
+     "e": "Nothing >>= (\\x -> f x >>= g)",
+     "por": "definition of >>=, backward",
+     "dice": "The same equation, read from right to left: `Nothing` is `Nothing >>= anything`. It's the right-hand side."
+    }
+   ]
+  },
+  {
+   "titulo": "If m is Just x",
+   "pasos": [
+    {
+     "e": "(Just x >>= f) >>= g",
+     "dice": "Now there's something inside."
+    },
+    {
+     "e": "f x >>= g",
+     "por": "definition of >>=",
+     "dice": "`Just x >>= f = f x`, in the inner parentheses. Nobody knows what `f x` gives, and there's no need to."
+    },
+    {
+     "e": "(\\x -> f x >>= g) x",
+     "por": "applying a lambda, backward",
+     "dice": "Applying the lambda `\\x -> f x >>= g` to `x` gives `f x >>= g`. Read backward, `f x >>= g` is that lambda applied to `x`."
+    },
+    {
+     "e": "Just x >>= (\\x -> f x >>= g)",
+     "por": "definition of >>=, backward",
+     "dice": "And `Just x >>= h` is `h x`, backward. It's the right-hand side."
+    }
+   ]
+  }
+ ],
+ "comprobado": {
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "fuente": "21-monads.json",
+  "huella": "08402d3e2fb449bb"
+ }
+}

@@ -1,0 +1,2 @@
+printf 'nicknames :: [(String, String)]\nnicknames = [("Lu", "Luis")]\n\nmain :: IO ()\nmain = do\n  name <- lookup "Lu" nicknames\n  putStrLn name\n' > e4.hs && ghc -v0 e4.hs 2>&1 | grep -E 'error|match'
+printf 'nicknames = {"Lu": "Luis"}\ncontacts = {"Luis": "600 333 444"}\ndef phone(a):\n    n = nicknames.get(a)\n    if n is None:\n        return None\n    return contacts.get(n)\nprint(phone("Lu"), phone("Pepe"))\nprint([(n, c) for n in [1, 2] for c in "ab"])\n' > t.py && python3 t.py

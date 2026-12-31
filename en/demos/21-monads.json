@@ -1,0 +1,133 @@
+{
+ "lean_defs": "-- The >>= and the return of Maybe, written in Lean with the same equations as in Haskell.\n-- bindM is >>= for Option (Lean's Maybe) and returnM is return.\ndef bindM : Option α → (α → Option β) → Option β\n  | none, _ => none\n  | some x, f => f x\ndef returnM (x : α) : Option α := some x",
+ "demos": [
+  {
+   "id": "21-monads-1",
+   "titulo": "return at the end does nothing",
+   "enunciado": "m >>= return = m",
+   "para": "for any m :: Maybe a",
+   "lean_vars": "(m : Option α)",
+   "lean_enunciado": "bindM m returnM = m",
+   "induccion": null,
+   "casos_de": "m",
+   "lean_casos": [
+    "none",
+    "some x"
+   ],
+   "cierre": "a `Maybe` is either `Nothing` or `Just x`. So putting `return` at the end of a chain **never** changes anything.",
+   "casos": [
+    {
+     "titulo": "If m is Nothing",
+     "pasos": [
+      {
+       "e": "Nothing >>= return",
+       "l": "bindM none returnM",
+       "dice": "First case: the scavenger hunt is over before it starts."
+      },
+      {
+       "e": "Nothing",
+       "l": "none",
+       "por": "definition of >>=",
+       "dice": "`Nothing >>= _ = Nothing`: the function, which here is `return`, isn't even used. It's the right-hand side."
+      }
+     ]
+    },
+    {
+     "titulo": "If m is Just x",
+     "pasos": [
+      {
+       "e": "Just x >>= return",
+       "l": "bindM (some x) returnM",
+       "dice": "Second case: there's something inside, called `x`."
+      },
+      {
+       "e": "return x",
+       "l": "returnM x",
+       "por": "definition of >>=",
+       "dice": "`Just x >>= f = f x`, with `f = return`."
+      },
+      {
+       "e": "Just x",
+       "l": "some x",
+       "por": "definition of return",
+       "dice": "In `Maybe`, `return x = Just x`. It has reached the right-hand side."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "21-monads-2",
+   "titulo": "How you group the steps doesn't matter",
+   "enunciado": "(m >>= f) >>= g = m >>= (\\x -> f x >>= g)",
+   "para": "for any m :: Maybe a and any f and g",
+   "lean_vars": "(m : Option α) (f : α → Option β) (g : β → Option γ)",
+   "lean_enunciado": "bindM (bindM m f) g = bindM m (fun x => bindM (f x) g)",
+   "induccion": null,
+   "casos_de": "m",
+   "lean_casos": [
+    "none",
+    "some x"
+   ],
+   "cierre": "a `Maybe` is either `Nothing` or `Just x`. So it's the same to do `m >>= f` first and then `>>= g`, or to put the second step inside the first: the parentheses in a chain of `>>=` **don't matter**.",
+   "casos": [
+    {
+     "titulo": "If m is Nothing",
+     "pasos": [
+      {
+       "e": "(Nothing >>= f) >>= g",
+       "l": "bindM (bindM none f) g",
+       "dice": "You start from the left-hand side: first `f`, and then `g`."
+      },
+      {
+       "e": "Nothing >>= g",
+       "l": "bindM none g",
+       "por": "definition of >>=",
+       "dice": "The `Nothing` inside doesn't let `f` through."
+      },
+      {
+       "e": "Nothing",
+       "l": "none",
+       "por": "definition of >>=",
+       "dice": "Nor `g`."
+      },
+      {
+       "e": "Nothing >>= (\\x -> f x >>= g)",
+       "l": "bindM none (fun x => bindM (f x) g)",
+       "por": "definition of >>=, backward",
+       "dice": "The same equation, read from right to left: `Nothing` is `Nothing >>= anything`. It's the right-hand side."
+      }
+     ]
+    },
+    {
+     "titulo": "If m is Just x",
+     "pasos": [
+      {
+       "e": "(Just x >>= f) >>= g",
+       "l": "bindM (bindM (some x) f) g",
+       "dice": "Now there's something inside."
+      },
+      {
+       "e": "f x >>= g",
+       "l": "bindM (f x) g",
+       "por": "definition of >>=",
+       "dice": "`Just x >>= f = f x`, in the inner parentheses. Nobody knows what `f x` gives, and there's no need to."
+      },
+      {
+       "e": "(\\x -> f x >>= g) x",
+       "l": "(fun y => bindM (f y) g) x",
+       "por": "applying a lambda, backward",
+       "dice": "Applying the lambda `\\x -> f x >>= g` to `x` gives `f x >>= g`. Read backward, `f x >>= g` is that lambda applied to `x`."
+      },
+      {
+       "e": "Just x >>= (\\x -> f x >>= g)",
+       "l": "bindM (some x) (fun y => bindM (f y) g)",
+       "por": "definition of >>=, backward",
+       "dice": "And `Just x >>= h` is `h x`, backward. It's the right-hand side."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

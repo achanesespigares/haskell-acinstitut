@@ -1,0 +1,49 @@
+{
+ "id": "21-monads-1",
+ "titulo": "return at the end does nothing",
+ "enunciado": "m >>= return = m",
+ "para": "for any m :: Maybe a",
+ "induccion": null,
+ "casos_de": "m",
+ "cierre": "a `Maybe` is either `Nothing` or `Just x`. So putting `return` at the end of a chain **never** changes anything.",
+ "casos": [
+  {
+   "titulo": "If m is Nothing",
+   "pasos": [
+    {
+     "e": "Nothing >>= return",
+     "dice": "First case: the scavenger hunt is over before it starts."
+    },
+    {
+     "e": "Nothing",
+     "por": "definition of >>=",
+     "dice": "`Nothing >>= _ = Nothing`: the function, which here is `return`, isn't even used. It's the right-hand side."
+    }
+   ]
+  },
+  {
+   "titulo": "If m is Just x",
+   "pasos": [
+    {
+     "e": "Just x >>= return",
+     "dice": "Second case: there's something inside, called `x`."
+    },
+    {
+     "e": "return x",
+     "por": "definition of >>=",
+     "dice": "`Just x >>= f = f x`, with `f = return`."
+    },
+    {
+     "e": "Just x",
+     "por": "definition of return",
+     "dice": "In `Maybe`, `return x = Just x`. It has reached the right-hand side."
+    }
+   ]
+  }
+ ],
+ "comprobado": {
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "fuente": "21-monads.json",
+  "huella": "08402d3e2fb449bb"
+ }
+}
