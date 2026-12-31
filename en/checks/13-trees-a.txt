@@ -1,0 +1,19 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+[2 of 2] Linking program
+$ ./program
+(7,[10,20,30,40,50,60,70],[True,False])
+(3,3,3,4)
+Node (Node Empty 10 Empty) 20 (Node (Node Empty 25 Empty) 30 Empty)
+([10,20,30],[10,20,25,30])
+(Node Empty 1 (Node Empty 2 (Node Empty 3 (Node Empty 4 Empty))),4)
+(20,1000000)
+10000
+(1048575,1048575)
+(280,3,4,Just 10,Nothing)
+[70,60,50,40,30,20,10]
+[10,20,30,50]
+(1,1000,1000)
+(Just "600 555 666",Nothing,True)
+(True,False,[20,40,60,80,100,120,140])
+(exit code 0)

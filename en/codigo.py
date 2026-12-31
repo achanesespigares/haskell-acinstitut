@@ -170,7 +170,7 @@ def alinea(es, en):
             return False
         fijas = bool(FIJO.match(x)) + bool(FIJO.match(y))
         if fijas == 2:
-            return x != "::" or gi >= 2 or gj >= 2
+            return (x != "::" and not (x == "->" and firma[i])) or gi >= 2 or gj >= 2
         return fijas == 0 and (gi >= 2 or gj >= 2)
     for i in range(len(a) - 1):
         j = i + 1

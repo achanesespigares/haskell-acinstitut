@@ -1,0 +1,3 @@
+printf ':info Eq\n:info Ord\n' | ghci -v0 2>&1 | sed -n '/^class/,/MINIMAL/p'
+printf ':type (==)\n:type compare\n:type sum\n:type elem\n:type (+)\n:type div\n' | ghci -v0 2>&1
+printf 'class Fraction:\n    def __init__(self, a, b):\n        self.a, self.b = a, b\n    def __eq__(self, other):\n        return self.a * other.b == self.b * other.a\n    def __str__(self):\n        return f"{self.a}/{self.b}"\nprint(Fraction(1, 2) == Fraction(2, 4), Fraction(1, 2) != Fraction(2, 4))\nprint(Fraction(3, 4))\ntry:\n    sorted([Fraction(1, 2), Fraction(1, 3)])\nexcept TypeError as e:\n    print("TypeError:", e)\nclass Plain:\n    def __init__(self, a, b):\n        self.a, self.b = a, b\nprint(Plain(1, 2) == Plain(1, 2))\n' > t.py && python3 t.py

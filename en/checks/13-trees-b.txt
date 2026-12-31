@@ -1,0 +1,28 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+program.hs:6:7: error: [GHC-39999]
+    • No instance for ‘Ord a’ arising from a use of ‘<’
+      Possible fix:
+        add (Ord a) to the context of
+          the type signature for:
+            insert :: forall a. a -> Tree a -> Tree a
+    • In the expression: x < y
+      In a stmt of a pattern guard for
+                     an equation for ‘insert’:
+        x < y
+      In an equation for ‘insert’:
+          insert x (Node l y r)
+            | x < y = Node (insert x l) y r
+            | x > y = Node l y (insert x r)
+            | otherwise = Node l y r
+  |
+6 |   | x < y     = Node (insert x l) y r
+  |       ^
+
+(doesn't compile)
+$ printf 'data Tree a = Empty | Node (Tree a) a (Tree a) deriving Show\n:type Node\n:type Node Empty 7\nNode (Node Empty 10 Empty) 20 Empty\n' | ghci -v0 2>&1
+Node :: Tree a -> a -> Tree a -> Tree a
+Node Empty 7 :: Num a => Tree a -> Tree a
+Node (Node Empty 10 Empty) 20 Empty
+$ printf 'class Node:\n    def __init__(self, left, value, right):\n        self.left, self.value, self.right = left, value, right\n\ndef insert(x, node):\n    if node is None:\n        return Node(None, x, None)\n    if x < node.value:\n        node.left = insert(x, node.left)\n    elif x > node.value:\n        node.right = insert(x, node.right)\n    return node\n\ndef in_order(n):\n    return [] if n is None else in_order(n.left) + [n.value] + in_order(n.right)\n\nold = Node(Node(None, 10, None), 20, Node(None, 30, None))\nnew = insert(25, old)\nprint(in_order(new), in_order(old), new is old)\n' > t.py && python3 t.py
+[10, 20, 25, 30] [10, 20, 25, 30] True
