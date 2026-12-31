@@ -238,7 +238,7 @@ This way of calculating, with boxes that are opened once and shared, is called *
 | | Haskell | Python | Lean 4 |
 |---|---|---|---|
 | A function's arguments | They go in **without being calculated** | They're calculated **before** calling it | They're calculated **before** calling it |
-| A homemade `myIf`, with a broken branch | `myIf True 10 broken` gives `10` | `my_if(True, 10, 7 // 0)` gives `ZeroDivisionError` | The broken branch is calculated all the same |
+| A homemade `myIf`, with a broken branch | `myIf True 10 broken` gives `10` | `myIf(True, 10, 7 // 0)` gives `ZeroDivisionError` | The broken branch is calculated all the same |
 | `if`, “and”, “or” | Normal functions | Special words: `if`, `and`, `or` | Special: `if`, `&&`, `\|\|` |
 | Waiting on purpose | It's the normal thing | Generators, with `yield` | `Thunk` |
 

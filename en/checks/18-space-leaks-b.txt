@@ -1,0 +1,28 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+[2 of 2] Linking program
+$ ./program
+(54,54,6.0,6.0)
+(exit code 0)
+$ ghc -v0 -rtsopts -fforce-recomp program.hs && for c in addUp addUpBang addUpX averageTwo averageOne map mapStrict; do printf '%s: ' $c; ./program $c +RTS -s 2>&1 | grep -E 'maximum residency' | sed 's/^ *\([0-9,]*\) bytes maximum residency.*/~\1 bytes/'; done
+addUp: ~604,113,160 bytes
+addUpBang: ~44,328 bytes
+addUpX: ~604,113,160 bytes
+averageTwo: ~256,925,160 bytes
+averageOne: ~44,328 bytes
+map: ~44,661,912 bytes
+mapStrict: ~44,328 bytes
+$ ghc -v0 -O -rtsopts -fforce-recomp program.hs -o optimized && for c in addUp addUpBang averageTwo averageOne map mapStrict; do printf 'with -O, %s: ' $c; ./optimized $c +RTS -s 2>&1 | grep -E 'maximum residency' | sed 's/^ *\([0-9,]*\) bytes maximum residency.*/~\1 bytes/'; done
+with -O, addUp: ~44,328 bytes
+with -O, addUpBang: ~44,328 bytes
+with -O, averageTwo: ~234,642,384 bytes
+with -O, averageOne: ~44,328 bytes
+with -O, map: ~24,773,416 bytes
+with -O, mapStrict: ~44,328 bytes
+$ for c in averageTwo map; do rm -f program.hp; ./program $c +RTS -hT -i0.02 > /dev/null; printf 'import sys\nm=[s for s in open("program.hp").read().split("BEGIN_SAMPLE")[1:]]\nf=lambda s:[l.split("\\t") for l in s.splitlines()[1:] if "\\t" in l]\nb=max(m,key=lambda s:sum(int(v) for _,v in f(s)))\nt=sum(int(v) for _,v in f(b))\nprint("~"+sys.argv[1], ", ".join("%%s %%.1f%%%%"%%(n.split(".")[-1],100*int(v)/t) for n,v in sorted(f(b),key=lambda x:-int(x[1]))[:2]))\n' > top.py && python3 top.py $c; done
+~averageTwo : 60.0%, D# 40.0%
+~map THUNK 99.9%, ARR_WORDS 0.0%
+$ printf 'import tracemalloc\ntracemalloc.start()\nxs = [float(i) for i in range(1, 10**7 + 1)]\nprint(sum(xs) / len(xs))\nprint("~list: peak of %%.0f MB" %% (tracemalloc.get_traced_memory()[1] / 1e6))\ng = (float(i) for i in range(1, 6))\nprint(sum(g), len(list(g)))\n' > t.py && python3 t.py
+5000000.5
+~list: peak of 329 MB
+15.0 0

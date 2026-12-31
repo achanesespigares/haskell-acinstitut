@@ -1,0 +1,36 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+[2 of 2] Linking program
+$ ./program
+-- section 3: the machines
+([1,2,3,4],[7,14,21,28],"aaa",[1,2,3,1,2,3],[1,2,4,8,16])
+-- section 4: Newton's approximations
+[1.0,1.5,1.4166666666666665,1.4142156862745097,1.4142135623746899,1.414213562373095]
+1.4142135623746899
+-- section 6
+[0,1,1,2,3,5]
+-- exercises
+[1,2,4,8,16]
+([1,2,3,1,2,3,1],"aaa")
+[7,14,21,28,35,42,49,56,63,70,77,84,91,98]
+(1024,5)
+[6,3,10,5,16,8,4,2]
+(111,9232)
+(1.2961915927068783e-3,1.0000001533016628e-3)
+[1,2,3,4,5,6,8,9,10,12,15,16,18,20,24]
+2880067194370816120
+(exit code 0)
+$ printf 'takeWhile (< 30) (map (^ 2) [1 ..])\n' | ghci -v0 2>&1
+[1,4,9,16,25]
+$ (printf 'filter (< 30) (map (^ 2) [1 ..])\n' | timeout 5 ghci -v0 2>&1; echo " code $?") | sed 's/\*\*\* Exception.*//'
+[1,4,9,16,25
+ code 124
+$ (printf 'filter (< 5) [1 ..]\n' | timeout 5 ghci -v0 2>&1; echo " code $?") | sed 's/\*\*\* Exception.*//'
+[1,2,3,4
+ code 124
+$ printf 'from itertools import count, islice, takewhile, cycle, repeat\nprint(list(islice((n for n in count(1) if n %% 2 == 0), 3)))\nprint(list(takewhile(lambda x: x < 30, (n * n for n in count(1)))))\nprint(list(zip(count(1), "word")))\nprint(list(islice(cycle([1, 2, 3]), 7)), list(repeat("a", 3)))\ng = (n * n for n in count(1))\nprint(list(islice(g, 3)), list(islice(g, 3)))\n' > t.py && python3 t.py
+[2, 4, 6]
+[1, 4, 9, 16, 25]
+[(1, 'w'), (2, 'o'), (3, 'r'), (4, 'd')]
+[1, 2, 3, 1, 2, 3, 1] ['a', 'a', 'a']
+[1, 4, 9] [16, 25, 36]
