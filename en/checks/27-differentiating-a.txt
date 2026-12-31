@@ -1,0 +1,70 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+[2 of 2] Linking program
+$ ./program
+Mul (Pow X 2) (Sin X)
+(0.8414709848078965,0.8414709848078965)
+Add (Mul (Mul (Mul (Num 2) (Pow X 1)) (Num 1)) (Sin X)) (Mul (Pow X 2) (Mul (Cos X) (Num 1)))
+2 · x^1 · 1 · sin x + x^2 · (cos x · 1)
+2 · x^1 · 1 · sin x + x^2 · (cos x · 1)
+2 · x^1 · sin x + x^2 · cos x
+2 · x · sin x + x^2 · cos x
+2 · x · sin x + x^2 · cos x
+2 · x · sin x + x^2 · cos x
+(2.2232442754839328,2.2232442754839328,2.2232442754839328)
+(-1) · sin x
+cos (x^2) · (2 · x)
+x + x
+3 · x^2
++++ OK, passed 100 tests.
++++ OK, passed 100 tests.
+prop_diff, 100 tests: passes with 50 seeds out of 50
+prop_simplify, 100 tests: passes with 50 seeds out of 50
+*** Failed! Falsified (after 5 tests and 1 shrink):
+Mul (Pow X 1) (Pow (Num 3) 2)
+0.6998110605998294
+prop_badDiff, 100 tests: passes with 0 seeds out of 50
+prop_diff, 10000 tests: passes with 33 seeds out of 50
+prop_dual, 10000 tests: passes with 50 seeds out of 50
+(-33248.28126033523,-33248.28126033523,-33241.326164014485)
+(Just (Mul (Pow X 2) (Sin X)),True)
+(Nothing,Just (Pow (Sin X) 2))
+*** Failed! Falsified (after 18 tests):
+Add (Sin (Mul X (Sin (Num 2)))) (Add (Cos (Sin X)) (Pow (Pow X 3) 2))
+prop_parse, 100 tests: passes with 0 seeds out of 50
+prop_parse2, 100 tests: passes with 50 seeds out of 50
+(Num 0,Add (Num 1) (Num 0),Num 1)
+2 · x
+x + (x + x)
+(Just (Add (Add X X) X),"(x + 1)^2","sin (x^2)")
+(Just "sin (x^2)",Just "(sin x)^2")
+(exit code 0)
+$ ghc -W -fforce-recomp -fno-code withexp.hs 2>&1 | grep -E "GHC-62161|In an equation for|not matched"
+withexp.hs:13:1: warning: [GHC-62161] [-Wincomplete-patterns]
+    In an equation for ‘value’:
+        Patterns of type ‘Double’, ‘Expr’ not matched: _ (Exp _)
+withexp.hs:22:1: warning: [GHC-62161] [-Wincomplete-patterns]
+    In an equation for ‘diff’:
+        Patterns of type ‘Expr’ not matched: Exp _
+withexp.hs:34:5: warning: [GHC-62161] [-Wincomplete-patterns]
+    In an equation for ‘m’:
+        Patterns of type ‘Int’, ‘Expr’ not matched: _ (Exp _)
+$ ghc -v0 withexp.hs && ./withexp; echo "code $?"
+code 1
+withexp: Uncaught exception ghc-internal:GHC.Internal.Control.Exception.Base.PatternMatchFail:
+
+withexp.hs:(22,1)-(28,54): Non-exhaustive patterns in function diff
+
+
+HasCallStack backtrace:
+  throw, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:434:30 in ghc-internal:GHC.Internal.Control.Exception.Base
+
+$ ghc -v0 diff.hs && echo "x^2 * sin x" | ./diff
+2 · x · sin x + x^2 · cos x
+$ echo "sin (x^2) + cos x" | ./diff
+cos (x^2) · (2 · x) + (-1) · sin x
+$ echo "x^2 *" | ./diff
+I don't understand the expression
+$ python3 diff.py
+('+', Mul(a=Num(n=1), b=X()), Mul(a=X(), b=Num(n=1)))
+None

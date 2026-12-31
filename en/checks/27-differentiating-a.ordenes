@@ -1,0 +1,6 @@
+ghc -W -fforce-recomp -fno-code withexp.hs 2>&1 | grep -E "GHC-62161|In an equation for|not matched"
+ghc -v0 withexp.hs && ./withexp; echo "code $?"
+ghc -v0 diff.hs && echo "x^2 * sin x" | ./diff
+echo "sin (x^2) + cos x" | ./diff
+echo "x^2 *" | ./diff
+python3 diff.py
