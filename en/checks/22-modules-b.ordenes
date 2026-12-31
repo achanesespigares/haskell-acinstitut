@@ -1,0 +1,5 @@
+rm -rf count/dist-newstyle && cd count && cabal build 2>&1 | sed -e 's#dist-newstyle/[^ )]*#…#g'
+cd count && echo "The cat, the tree. THE CAT!" | cabal run count
+rm -rf c07 && cp -r count c07 && rm -rf c07/dist-newstyle && cd c07 && sed -i -e 's/containers ^>=0.8/containers ^>=0.7/' count.cabal && cabal --store-dir="$(mktemp -d)" build 2>&1 | grep -E '^ - containers|^Completed' | sed -e 's/ (requires.*//'
+rm -rf csin && cp -r count csin && rm -rf csin/dist-newstyle && cd csin && sed -i -e '/other-modules/d' count.cabal && cabal build 2>&1 | grep -A2 'GHC-32850' | sed -n 1,3p
+rm -rf new && mkdir new && cd new && cabal init count --non-interactive > /dev/null 2>&1 && find count -type f | sort && grep -E "^cabal-version" count/count.cabal

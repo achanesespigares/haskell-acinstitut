@@ -1,0 +1,35 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+[2 of 2] Linking program
+$ ./program
+0.8.1: fits
+0.9: doesn't fit
+0.7.2: doesn't fit
+0.8.1.0: fits
+(exit code 0)
+$ rm -rf count/dist-newstyle && cd count && cabal build 2>&1 | sed -e 's#dist-newstyle/[^ )]*#…#g'
+Resolving dependencies...
+Build profile: -w ghc-9.14.2 -O1
+In order, the following will be built (use -v for more details):
+ - count-0.1.0.0 (exe:count) (first run)
+Configuring executable 'count' for count-0.1.0.0...
+Preprocessing executable 'count' for count-0.1.0.0...
+Building executable 'count' for count-0.1.0.0...
+[1 of 2] Compiling Words            ( app/Words.hs, … )
+[2 of 2] Compiling Main             ( app/Main.hs, … )
+[3 of 3] Linking …
+$ cd count && echo "The cat, the tree. THE CAT!" | cabal run count
+[("cat",2),("the",3),("tree",1)]
+$ rm -rf c07 && cp -r count c07 && rm -rf c07/dist-newstyle && cd c07 && sed -i -e 's/containers ^>=0.8/containers ^>=0.7/' count.cabal && cabal --store-dir="$(mktemp -d)" build 2>&1 | grep -E '^ - containers|^Completed' | sed -e 's/ (requires.*//'
+ - containers-0.7 (lib)
+Completed    containers-0.7 (lib)
+$ rm -rf csin && cp -r count csin && rm -rf csin/dist-newstyle && cd csin && sed -i -e '/other-modules/d' count.cabal && cabal build 2>&1 | grep -A2 'GHC-32850' | sed -n 1,3p
+<no location info>: warning: [GHC-32850] [-Wmissing-home-modules]
+    These modules are needed for compilation but not listed in your .cabal file's other-modules for ‘count-0.1.0.0-inplace-count’ :
+        Words
+$ rm -rf new && mkdir new && cd new && cabal init count --non-interactive > /dev/null 2>&1 && find count -type f | sort && grep -E "^cabal-version" count/count.cabal
+count/CHANGELOG.md
+count/README.md
+count/app/Main.hs
+count/count.cabal
+cabal-version:      3.18

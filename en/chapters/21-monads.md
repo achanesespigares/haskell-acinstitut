@@ -346,7 +346,7 @@ How do you split a Haskell program into pieces, each one in its own file, and ho
    phoneOf nickname = join (fmap (\name -> lookup name contacts) (lookup nickname nicknames))
    ```
 
-   With `"Lu"` it gives `Just "600 333 444"`. `join (Just Nothing)` is `Nothing`, and `join [[1, 2], [3]]` is `[1,2,3]`: in lists, `join` is the `concat` from chapter 8.
+   With `"Lu"` it gives `Just "600 333 444"`. `join (Just Nothing)` is `Nothing`, and `join [[1, 2], [3]]` is `[1,2,3]`: in lists, `join` is the library's `concat`, which joins a list of lists into one.
 
 ::::{div}
 :class: afondo

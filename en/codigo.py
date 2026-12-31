@@ -133,7 +133,9 @@ def traduce(t, capitulo=None, avisa=None, alinear=True):
             t = t.replace(k[1:], f"\x00{len(marcas) - 1}\x01")
     nuevo = "".join(trozo(x) for x in ecuaciones(t))
     nuevo = re.sub(r"\x00(\d+)\x01", lambda m: marcas[int(m.group(1))], nuevo)
-    return alinea(base, nuevo) if alinear and nuevo != base else nuevo
+    nuevo = alinea(base, nuevo) if alinear and nuevo != base else nuevo
+    # GHC rellena el nombre del módulo hasta 16 letras: «Compiling Words            ( Words.hs, …»
+    return re.sub(r"(\] Compiling )(\S+) +(?=\( )", lambda m: f"{m[1]}{m[2]:<16} ", nuevo)
 
 
 CELDA = re.compile(r"--(?=[ \n]|$).*|\{ [^{}]*[^\W\d_]{2}[^{}]* \}|(?:\"(?:[^\"\\]|\\.)*\"|[^\s\"]|\")+")
