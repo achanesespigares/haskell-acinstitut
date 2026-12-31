@@ -1,0 +1,55 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+[2 of 2] Linking program
+$ ./program
+(50,40)
+(40,50)
+(6,4,2)
+[MartaReads,MartaWrites,JoanReads,JoanWrites] -> 50
+[MartaReads,JoanReads,MartaWrites,JoanWrites] -> 40
+[MartaReads,JoanReads,JoanWrites,MartaWrites] -> 40
+[JoanReads,MartaReads,MartaWrites,JoanWrites] -> 40
+[JoanReads,MartaReads,JoanWrites,MartaWrites] -> 40
+[JoanReads,JoanWrites,MartaReads,MartaWrites] -> 50
+(exit code 0)
+$ for p in nowait dinner race lock stm1 retry transfer deadlock deadlock2 exercises; do ghc -threaded -v0 $p.hs || echo "$p doesn't compile"; done
+$ for i in 1 2 3 4 5 6 7 8 9 10; do ./nowait +RTS -N2; done | sort | uniq -c
+     10 time to set the table
+$ ./dinner +RTS -N2
+time to set the table
+dinner is ready
+$ for i in $(seq 20); do ./race +RTS -N2; done | awk '{ if ($1 < 200000) below++; if ($1 > 200000) above++ } END { print "out of 20:", (below > 0 ? "some" : "none"), "below 200000,", (above > 0 ? "some" : "none"), "above" }'
+out of 20: some below 200000, none above
+$ for i in 1 2 3 4 5 6 7 8 9 10; do ./lock +RTS -N2; done | sort | uniq -c
+     10 200000
+$ for i in 1 2 3 4 5 6 7 8 9 10; do ./stm1 +RTS -N2; done | sort | uniq -c
+     10 200000
+$ ghc ioinstm.hs 2>&1 | grep -A5 "error"
+ioinstm.hs:8:5: error: [GHC-83865]
+    • Couldn't match type ‘IO’ with ‘STM’
+      Expected: STM ()
+        Actual: IO ()
+    • In a stmt of a 'do' block: putStrLn "about to take out"
+      In the first argument of ‘atomically’, namely
+$ ./retry +RTS -N2
+Putting in 40
+Took out 50
+10
+$ for i in 1 2 3 4 5; do ./transfer +RTS -N2; done | sort | uniq -c
+      5 (100,100,200)
+      5 (30,50)
+$ for i in 1 2 3 4 5 6 7 8 9 10; do ./deadlock +RTS -N2 2>&1; echo "code $?"; done | sort | uniq -c
+     10 
+     10 code 1
+     10 deadlock: Uncaught exception ghc-internal:GHC.Internal.IO.Exception.BlockedIndefinitelyOnMVar:
+     10 thread blocked indefinitely in an MVar operation
+$ for i in 1 2 3 4 5; do ./deadlock2 +RTS -N2; done | sort | uniq -c
+      5 (95,105)
+$ for i in 1 2 3 4 5; do ./exercises +RTS -N2; done | sort | uniq -c
+      5 (30,40)
+      5 200000
+      5 Left thread blocked indefinitely in an STM transaction
+$ python3 race.py 100000; python3 race.py 100000; python3 race.py 2000000
+True
+True
+True

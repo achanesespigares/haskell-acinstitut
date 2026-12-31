@@ -1,0 +1,13 @@
+for p in nowait dinner race lock stm1 retry transfer deadlock deadlock2 exercises; do ghc -threaded -v0 $p.hs || echo "$p doesn't compile"; done
+for i in 1 2 3 4 5 6 7 8 9 10; do ./nowait +RTS -N2; done | sort | uniq -c
+./dinner +RTS -N2
+for i in $(seq 20); do ./race +RTS -N2; done | awk '{ if ($1 < 200000) below++; if ($1 > 200000) above++ } END { print "out of 20:", (below > 0 ? "some" : "none"), "below 200000,", (above > 0 ? "some" : "none"), "above" }'
+for i in 1 2 3 4 5 6 7 8 9 10; do ./lock +RTS -N2; done | sort | uniq -c
+for i in 1 2 3 4 5 6 7 8 9 10; do ./stm1 +RTS -N2; done | sort | uniq -c
+ghc ioinstm.hs 2>&1 | grep -A5 "error"
+./retry +RTS -N2
+for i in 1 2 3 4 5; do ./transfer +RTS -N2; done | sort | uniq -c
+for i in 1 2 3 4 5 6 7 8 9 10; do ./deadlock +RTS -N2 2>&1; echo "code $?"; done | sort | uniq -c
+for i in 1 2 3 4 5; do ./deadlock2 +RTS -N2; done | sort | uniq -c
+for i in 1 2 3 4 5; do ./exercises +RTS -N2; done | sort | uniq -c
+python3 race.py 100000; python3 race.py 100000; python3 race.py 2000000
