@@ -39,7 +39,8 @@ CAMBIOS = {
                                (r'"    fuera: " \+ \(fuera\.join\(", "\) \|\| "ninguno"\)', '"    left out: " + (fuera.join(", ") || "none")'),
                                (r"\$\{errores\} ejemplos que no compilan; mismas piezas y mismo texto que en su capítulo: ", "${errores} examples that don't compile; same pieces and same text as in their chapter: "),
                                (r"\$\{teclado\} ejemplos con teclado; con el buzón escriben lo mismo: ", "${teclado} examples with keyboard input; with the mailbox they print the same: ")],
-    "demostrar.py": [], "extraer.py": [], "coincide.py": [], "evalua_programa.mjs": [],
+    "demostrar.py": [("-- Generado por herramientas/demostrar\\.py a partir de ", "-- Made by herramientas/demostrar.py from "), (r"\. No editar a mano\.", ". Don't edit it by hand.")],
+    "extraer.py": [], "coincide.py": [], "evalua_programa.mjs": [],
 }
 # comprobaciones/13-arboles-a.hs → en/checks/13-trees-a.hs: el nombre del capítulo en inglés
 CAPITULOS = {p.name[:2]: p.stem for p in (EN / "chapters").glob("[0-9]*.md")}

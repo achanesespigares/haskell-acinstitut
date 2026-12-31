@@ -1,0 +1,73 @@
+{
+ "id": "10-proving-2",
+ "titulo": "The length of two trains hooked together",
+ "enunciado": "length (xs ++ ys) = length xs + length ys",
+ "para": "for any finite lists xs and ys",
+ "induccion": "xs",
+ "casos": [
+  {
+   "titulo": "Case xs = []",
+   "pasos": [
+    {
+     "e": "length ([] ++ ys)",
+     "dice": "First, the smallest case: the solid doll. `[]` goes in the place of `xs`."
+    },
+    {
+     "e": "length ys",
+     "por": "equation 1 of ++",
+     "dice": "The equation `[] ++ ys = ys`: hooking on an empty train changes nothing."
+    },
+    {
+     "e": "0 + length ys",
+     "por": "algebra: 0 + n = n",
+     "dice": "Adding 0 changes nothing. It's written this way so that it looks like the right-hand side."
+    },
+    {
+     "e": "length [] + length ys",
+     "por": "equation 1 of length, backward",
+     "dice": "The equation `length [] = 0`, read from right to left. An equality can be used in both directions. And there's the right-hand side, with `[]` instead of `xs`."
+    }
+   ]
+  },
+  {
+   "titulo": "Case xs = x : xs",
+   "hipotesis": "length (xs ++ ys) = length xs + length ys",
+   "pasos": [
+    {
+     "e": "length ((x : xs) ++ ys)",
+     "dice": "Now, a list with one car in front, `x : xs`. You may assume that what has to be proved already holds for the rest, `xs`: that's the hypothesis, in the box above. That's how you opened a doll in chapter 5."
+    },
+    {
+     "e": "length (x : (xs ++ ys))",
+     "por": "equation 2 of ++",
+     "dice": "The equation `(x : xs) ++ ys = x : (xs ++ ys)`: the first car stays in front."
+    },
+    {
+     "e": "1 + length (xs ++ ys)",
+     "por": "equation 2 of length",
+     "dice": "The equation `length (_ : xs) = 1 + length xs`: one car more than the rest."
+    },
+    {
+     "e": "1 + (length xs + length ys)",
+     "por": "induction hypothesis",
+     "dice": "Here's the trick. We don't know how to calculate `length (xs ++ ys)`, but the hypothesis says that it's equal to `length xs + length ys`. One is replaced by the other."
+    },
+    {
+     "e": "(1 + length xs) + length ys",
+     "por": "algebra: addition is associative",
+     "dice": "In a sum, it makes no difference where the parentheses go."
+    },
+    {
+     "e": "length (x : xs) + length ys",
+     "por": "equation 2 of length, backward",
+     "dice": "`1 + length xs` is the length of `x : xs`. And there's the right-hand side."
+    }
+   ]
+  }
+ ],
+ "comprobado": {
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "fuente": "10-proving.json",
+  "huella": "aabd84d8b7a7ef83"
+ }
+}

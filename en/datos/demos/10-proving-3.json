@@ -1,0 +1,73 @@
+{
+ "id": "10-proving-3",
+ "titulo": "Two passes or one",
+ "enunciado": "map f (map g xs) = map (f . g) xs",
+ "para": "for any functions f and g, and any finite list xs",
+ "induccion": "xs",
+ "casos": [
+  {
+   "titulo": "Case xs = []",
+   "pasos": [
+    {
+     "e": "map f (map g [])",
+     "dice": "The empty list in the place of `xs`."
+    },
+    {
+     "e": "map f []",
+     "por": "equation 1 of map",
+     "dice": "`map _ [] = []`: the inner `map` has no cars."
+    },
+    {
+     "e": "[]",
+     "por": "equation 1 of map",
+     "dice": "And neither does the outer one."
+    },
+    {
+     "e": "map (f . g) []",
+     "por": "equation 1 of map, backward",
+     "dice": "The same equation, from right to left: `[]` is what any `map` gives with the empty list. The right-hand side."
+    }
+   ]
+  },
+  {
+   "titulo": "Case xs = x : xs",
+   "hipotesis": "map f (map g xs) = map (f . g) xs",
+   "pasos": [
+    {
+     "e": "map f (map g (x : xs))",
+     "dice": "One car in front. The hypothesis says that the law already holds for the rest, `xs`."
+    },
+    {
+     "e": "map f (g x : map g xs)",
+     "por": "equation 2 of map",
+     "dice": "The inner `map` applies `g` to the first car."
+    },
+    {
+     "e": "f (g x) : map f (map g xs)",
+     "por": "equation 2 of map",
+     "dice": "The outer one applies `f` to that car, already done."
+    },
+    {
+     "e": "f (g x) : map (f . g) xs",
+     "por": "induction hypothesis",
+     "dice": "What comes behind, `map f (map g xs)`, is exactly the left-hand side of the hypothesis. It's replaced by the right-hand side."
+    },
+    {
+     "e": "(f . g) x : map (f . g) xs",
+     "por": "definition of ., backward",
+     "dice": "`f (g x)` is `(f . g) x`, reading the definition of the dot from right to left."
+    },
+    {
+     "e": "map (f . g) (x : xs)",
+     "por": "equation 2 of map, backward",
+     "dice": "A car made with `f . g`, in front of the `map` of the rest: that's `map (f . g) (x : xs)`. The right-hand side."
+    }
+   ]
+  }
+ ],
+ "comprobado": {
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "fuente": "10-proving.json",
+  "huella": "aabd84d8b7a7ef83"
+ }
+}

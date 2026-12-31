@@ -1,0 +1,3 @@
+printf 'add :: Int -> Int -> Int; add x y = x + y\ndouble :: Int -> Int; double x = 2 * x\n:type add 3\n:type map (add 3)\n:type (+) 1\n:type filter even\n:type double . double\n:type (.)\n:type flip\n:type ($)\n:type curry\n:type uncurry\n:type length . filter even\n:type show . length\n:type map\n' | ghci -v0
+printf 'import Data.Char\n:type length . show\n:type toUpper . length\n' | ghci -v0 2>&1
+printf 'from functools import partial\ndef add(x, y):\n    return x + y\nprint(partial(add, 10)(5))\ntry:\n    add(10)\nexcept TypeError as e:\n    print("TypeError:", e)\n' > t.py && python3 t.py

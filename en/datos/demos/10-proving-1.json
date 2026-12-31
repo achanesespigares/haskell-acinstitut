@@ -1,0 +1,43 @@
+{
+ "id": "10-proving-1",
+ "titulo": "Add one and double",
+ "enunciado": "(double . (+ 1)) x = 2 * x + 2",
+ "para": "for any number x",
+ "induccion": null,
+ "casos": [
+  {
+   "titulo": "A calculation with letters",
+   "pasos": [
+    {
+     "e": "(double . (+ 1)) x",
+     "dice": "You start from the left-hand side of what has to be proved. Nobody knows what `x` is worth, and there's no need to."
+    },
+    {
+     "e": "double ((+ 1) x)",
+     "por": "definition of .",
+     "dice": "The definition of the dot, `(f . g) x = f (g x)`, with `f = double` and `g = (+ 1)`. It's the same step the board took in chapter 9, but with an `x` instead of a 5."
+    },
+    {
+     "e": "double (x + 1)",
+     "por": "the section (+ 1)",
+     "dice": "`(+ 1) x` means `x + 1`."
+    },
+    {
+     "e": "2 * (x + 1)",
+     "por": "equation of double",
+     "dice": "The equation `double x = 2 * x`, with what's inside in the place of `x`. Look at the parentheses: the whole piece is substituted."
+    },
+    {
+     "e": "2 * x + 2",
+     "por": "algebra",
+     "dice": "There are no functions left to open. What remains is plain school algebra: the distributive property. And you've reached the right-hand side."
+    }
+   ]
+  }
+ ],
+ "comprobado": {
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "fuente": "10-proving.json",
+  "huella": "aabd84d8b7a7ef83"
+ }
+}

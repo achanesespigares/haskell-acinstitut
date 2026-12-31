@@ -109,3 +109,6 @@ Y `Just x >>= h` es `h x`, al revés. Es el lado derecho.⟹And `Just x >>= h` i
 -- fmapM es fmap para Option (el Maybe de Lean), ident es id y compone es el punto.⟹-- fmapM is fmap for Option (Lean's Maybe), ident is id and compose is the dot.
 -- El >>= y el return de Maybe, escritos en Lean con las mismas ecuaciones que en Haskell.⟹-- The >>= and the return of Maybe, written in Lean with the same equations as in Haskell.
 -- enlazaM es >>= para Option (el Maybe de Lean) y devuelveM es return.⟹-- bindM is >>= for Option (Lean's Maybe) and returnM is return.
+-- Las soluciones de los ejercicios del capítulo 10, comprobadas por Lean (herramientas/demostrar.py).⟹-- The answers to the exercises in chapter 10, checked by Lean (herramientas/demostrar.py).
+-- une es ++, longitud es length, aplica es map, suma es sum.⟹-- glue is ++, len is length, apply is map, sum is sum.
+-- 7 (usa la del apartado: longitud de une)⟹-- 7 (it uses the one in the section: the len of glue)

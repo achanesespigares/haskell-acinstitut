@@ -1,0 +1,215 @@
+{
+ "lean_defs": "-- The functions of the chapter, written in Lean with the same equations as in Haskell.\n-- glue is ++, len is length, apply is map and compose is the dot.\ndef glue : List α → List α → List α\n  | [], ys => ys\n  | x :: xs, ys => x :: glue xs ys\ndef len : List α → Nat\n  | [] => 0\n  | _ :: xs => 1 + len xs\ndef apply (f : α → β) : List α → List β\n  | [] => []\n  | x :: xs => f x :: apply f xs\ndef compose (f : β → γ) (g : α → β) : α → γ := fun x => f (g x)\ndef double (x : Int) : Int := 2 * x",
+ "demos": [
+  {
+   "id": "10-proving-1",
+   "titulo": "Add one and double",
+   "enunciado": "(double . (+ 1)) x = 2 * x + 2",
+   "para": "for any number x",
+   "lean_vars": "(x : Int)",
+   "lean_enunciado": "compose double (fun y => y + 1) x = 2 * x + 2",
+   "induccion": null,
+   "casos": [
+    {
+     "titulo": "A calculation with letters",
+     "pasos": [
+      {
+       "e": "(double . (+ 1)) x",
+       "l": "compose double (fun y => y + 1) x",
+       "dice": "You start from the left-hand side of what has to be proved. Nobody knows what `x` is worth, and there's no need to."
+      },
+      {
+       "e": "double ((+ 1) x)",
+       "l": "double ((fun y => y + 1) x)",
+       "por": "definition of .",
+       "dice": "The definition of the dot, `(f . g) x = f (g x)`, with `f = double` and `g = (+ 1)`. It's the same step the board took in chapter 9, but with an `x` instead of a 5."
+      },
+      {
+       "e": "double (x + 1)",
+       "l": "double (x + 1)",
+       "por": "the section (+ 1)",
+       "dice": "`(+ 1) x` means `x + 1`."
+      },
+      {
+       "e": "2 * (x + 1)",
+       "l": "2 * (x + 1)",
+       "por": "equation of double",
+       "dice": "The equation `double x = 2 * x`, with what's inside in the place of `x`. Look at the parentheses: the whole piece is substituted."
+      },
+      {
+       "e": "2 * x + 2",
+       "l": "2 * x + 2",
+       "por": "algebra",
+       "t": "omega",
+       "dice": "There are no functions left to open. What remains is plain school algebra: the distributive property. And you've reached the right-hand side."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10-proving-2",
+   "titulo": "The length of two trains hooked together",
+   "enunciado": "length (xs ++ ys) = length xs + length ys",
+   "para": "for any finite lists xs and ys",
+   "lean_vars": "(xs ys : List α)",
+   "lean_enunciado": "len (glue xs ys) = len xs + len ys",
+   "induccion": "xs",
+   "casos": [
+    {
+     "titulo": "Case xs = []",
+     "pasos": [
+      {
+       "e": "length ([] ++ ys)",
+       "l": "len (glue [] ys)",
+       "dice": "First, the smallest case: the solid doll. `[]` goes in the place of `xs`."
+      },
+      {
+       "e": "length ys",
+       "l": "len ys",
+       "por": "equation 1 of ++",
+       "dice": "The equation `[] ++ ys = ys`: hooking on an empty train changes nothing."
+      },
+      {
+       "e": "0 + length ys",
+       "l": "0 + len ys",
+       "por": "algebra: 0 + n = n",
+       "t": "omega",
+       "dice": "Adding 0 changes nothing. It's written this way so that it looks like the right-hand side."
+      },
+      {
+       "e": "length [] + length ys",
+       "l": "len ([] : List α) + len ys",
+       "por": "equation 1 of length, backward",
+       "dice": "The equation `length [] = 0`, read from right to left. An equality can be used in both directions. And there's the right-hand side, with `[]` instead of `xs`."
+      }
+     ]
+    },
+    {
+     "titulo": "Case xs = x : xs",
+     "hipotesis": "length (xs ++ ys) = length xs + length ys",
+     "pasos": [
+      {
+       "e": "length ((x : xs) ++ ys)",
+       "l": "len (glue (x :: xs) ys)",
+       "dice": "Now, a list with one car in front, `x : xs`. You may assume that what has to be proved already holds for the rest, `xs`: that's the hypothesis, in the box above. That's how you opened a doll in chapter 5."
+      },
+      {
+       "e": "length (x : (xs ++ ys))",
+       "l": "len (x :: glue xs ys)",
+       "por": "equation 2 of ++",
+       "dice": "The equation `(x : xs) ++ ys = x : (xs ++ ys)`: the first car stays in front."
+      },
+      {
+       "e": "1 + length (xs ++ ys)",
+       "l": "1 + len (glue xs ys)",
+       "por": "equation 2 of length",
+       "dice": "The equation `length (_ : xs) = 1 + length xs`: one car more than the rest."
+      },
+      {
+       "e": "1 + (length xs + length ys)",
+       "l": "1 + (len xs + len ys)",
+       "por": "induction hypothesis",
+       "t": "rw [ih]",
+       "dice": "Here's the trick. We don't know how to calculate `length (xs ++ ys)`, but the hypothesis says that it's equal to `length xs + length ys`. One is replaced by the other."
+      },
+      {
+       "e": "(1 + length xs) + length ys",
+       "l": "(1 + len xs) + len ys",
+       "por": "algebra: addition is associative",
+       "t": "omega",
+       "dice": "In a sum, it makes no difference where the parentheses go."
+      },
+      {
+       "e": "length (x : xs) + length ys",
+       "l": "len (x :: xs) + len ys",
+       "por": "equation 2 of length, backward",
+       "dice": "`1 + length xs` is the length of `x : xs`. And there's the right-hand side."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10-proving-3",
+   "titulo": "Two passes or one",
+   "enunciado": "map f (map g xs) = map (f . g) xs",
+   "para": "for any functions f and g, and any finite list xs",
+   "lean_vars": "(f : β → γ) (g : α → β) (xs : List α)",
+   "lean_enunciado": "apply f (apply g xs) = apply (compose f g) xs",
+   "induccion": "xs",
+   "casos": [
+    {
+     "titulo": "Case xs = []",
+     "pasos": [
+      {
+       "e": "map f (map g [])",
+       "l": "apply f (apply g [])",
+       "dice": "The empty list in the place of `xs`."
+      },
+      {
+       "e": "map f []",
+       "l": "apply f []",
+       "por": "equation 1 of map",
+       "dice": "`map _ [] = []`: the inner `map` has no cars."
+      },
+      {
+       "e": "[]",
+       "l": "[]",
+       "por": "equation 1 of map",
+       "dice": "And neither does the outer one."
+      },
+      {
+       "e": "map (f . g) []",
+       "l": "apply (compose f g) []",
+       "por": "equation 1 of map, backward",
+       "dice": "The same equation, from right to left: `[]` is what any `map` gives with the empty list. The right-hand side."
+      }
+     ]
+    },
+    {
+     "titulo": "Case xs = x : xs",
+     "hipotesis": "map f (map g xs) = map (f . g) xs",
+     "pasos": [
+      {
+       "e": "map f (map g (x : xs))",
+       "l": "apply f (apply g (x :: xs))",
+       "dice": "One car in front. The hypothesis says that the law already holds for the rest, `xs`."
+      },
+      {
+       "e": "map f (g x : map g xs)",
+       "l": "apply f (g x :: apply g xs)",
+       "por": "equation 2 of map",
+       "dice": "The inner `map` applies `g` to the first car."
+      },
+      {
+       "e": "f (g x) : map f (map g xs)",
+       "l": "f (g x) :: apply f (apply g xs)",
+       "por": "equation 2 of map",
+       "dice": "The outer one applies `f` to that car, already done."
+      },
+      {
+       "e": "f (g x) : map (f . g) xs",
+       "l": "f (g x) :: apply (compose f g) xs",
+       "por": "induction hypothesis",
+       "t": "rw [ih]",
+       "dice": "What comes behind, `map f (map g xs)`, is exactly the left-hand side of the hypothesis. It's replaced by the right-hand side."
+      },
+      {
+       "e": "(f . g) x : map (f . g) xs",
+       "l": "compose f g x :: apply (compose f g) xs",
+       "por": "definition of ., backward",
+       "dice": "`f (g x)` is `(f . g) x`, reading the definition of the dot from right to left."
+      },
+      {
+       "e": "map (f . g) (x : xs)",
+       "l": "apply (compose f g) (x :: xs)",
+       "por": "equation 2 of map, backward",
+       "dice": "A car made with `f . g`, in front of the `map` of the rest: that's `map (f . g) (x : xs)`. The right-hand side."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

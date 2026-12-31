@@ -1,0 +1,1 @@
+ghc -v0 -rtsopts -fforce-recomp program.hs && (timeout 5 ./program never-ends +RTS -M500m; echo "code $?") 2>&1
