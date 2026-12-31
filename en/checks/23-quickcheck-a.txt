@@ -1,0 +1,53 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+[2 of 2] Linking program
+$ ./program
+-- 1 · The first property
+prop_twice: 50 OK, 0 fail, 0 give up, out of 50
+-- 2 · A counterexample, shrunk
+prop_reverse: 0 OK, 50 fail, 0 give up, out of 50
+  counterexamples: [["[0]","[1]"],["[1]","[0]"]]
+([1,0],[0,1],False)
+prop_reverseGood: 50 OK, 0 fail, 0 give up, out of 50
+-- 3 · What it doesn't see
+prop_euler: 0 OK, 50 fail, 0 give up, out of 50
+  counterexamples: [["40"],["44"],["49"]]
+(1681,1681,2491,2491)
+n < 1000, with 10000 tests: 5 OK, 0 fail, 0 give up, out of 5
+|n| <= 99, with 10000 tests: 5 OK, 0 fail, 0 give up, out of 5
+-- 4 · The laws, put to the test
+prop_fmapId (without shrink): 0 OK, 50 fail, 0 give up, out of 50
+  with two different numbers: 50 out of 50
+  shrunk: 0
+(Pair 1 0,False)
+prop_trans: 0 OK, 43 fail, 7 give up, out of 50
+  with the middle fraction having denominator 0: 43 out of 43
+-- 5 · What was still missing in 22
+prop_same: 0 OK, 50 fail, 0 give up, out of 50
+  a single character, a letter and not ASCII: 50 out of 50
+(["the","caf\233"],["the","caf"])
+("\"\\15034\"",True,'\15034',' ')
+(128,'\DEL')
+-- 6 · Inside QuickCheck
+transitive with small: 0 OK, 50 fail, 0 give up, out of 50
+  with the middle fraction having denominator 0: 50 out of 50
+prop_fmapId with the shrink of the pairs: 0 OK, 50 fail, 0 give up, out of 50
+  counterexamples: [["ParA (Pair 0 1)"],["ParA (Pair 1 0)"]]
+-- Connections
+(61917364224,61917364224)
+-- Exercises
+1 · rev xs == xs: 0 OK, 50 fail, 0 give up, out of 50
+  counterexamples: [["[0,1]"],["[1,0]"]]
+2 · lengths: 50 OK, 0 fail, 0 give up, out of 50
+3 · sorted (sort xs): 50 OK, 0 fail, 0 give up, out of 50
+3 · sorted ((\_ -> []) xs): 50 OK, 0 fail, 0 give up, out of 50
+(["na\239ve","idea"],["na","ve","idea"])
+5 · n * n >= 0: 50 OK, 0 fail, 0 give up, out of 50
+-9223372036709301616
+6 · second law with the cheating Pair: 0 OK, 50 fail, 0 give up, out of 50
+  with two different numbers: 50 out of 50
+(Pair 3 1,Pair 1 3)
+7 · prop_fmapId with the shrink of two lists: 0 OK, 50 fail, 0 give up, out of 50
+  counterexamples: [["ParB (Pair 0 1)"],["ParB (Pair 1 0)"]]
+8 · transitive with positive: 0 OK, 0 fail, 50 give up, out of 50
+(exit code 0)

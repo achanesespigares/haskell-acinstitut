@@ -18,7 +18,7 @@ from pathlib import Path
 
 EN = Path(__file__).resolve().parent
 TROZO = re.compile(r"(?P<com>--(?=[ \n]|$)[^\n]*|(?<=  )#(?= )[^\n]*|\{-(?!#).*?-\})|(?P<cad>\"(?:[^\"\\\n]|\\.)*\")"
-                   r"|(?P<razon>\{ [^{}\n]*[^\W\d_]{2}[^{}\n]* \})"
+                   r"|(?P<razon>\{ (?!\w+ = )[^{}\n]*[^\W\d_]{2}[^{}\n]* \})"
                    r"|(?P<nom>[^\W\d][\w']*)|(?P<car>'(?:[^'\\\n]|\\(?:\d+|x[0-9a-fA-F]+|.))')"
                    r"|(?P<num>\d[\w]*(?:\.\d\w*)?)|(?P<otro>.)", re.S)
 F = EN / "comprobaciones" / "no-se-traducen.txt"
