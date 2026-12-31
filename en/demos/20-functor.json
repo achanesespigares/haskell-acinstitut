@@ -1,0 +1,151 @@
+{
+ "lean_defs": "-- The fmap of Maybe, written in Lean with the same equations as in Haskell.\n-- fmapM is fmap for Option (Lean's Maybe), ident is id and compose is the dot.\ndef fmapM (f : α → β) : Option α → Option β\n  | none => none\n  | some x => some (f x)\ndef ident (x : α) : α := x\ndef compose (f : β → γ) (g : α → β) : α → γ := fun x => f (g x)",
+ "demos": [
+  {
+   "id": "20-functor-1",
+   "titulo": "fmap id changes nothing",
+   "enunciado": "fmap id m = m",
+   "para": "for any m :: Maybe a",
+   "lean_vars": "(m : Option α)",
+   "lean_enunciado": "fmapM ident m = m",
+   "induccion": null,
+   "casos_de": "m",
+   "lean_casos": [
+    "none",
+    "some x"
+   ],
+   "cierre": "a `Maybe` is either `Nothing` or `Just x`. So `fmap id` leaves **any** `Maybe` as it was: `fmap id = id`.",
+   "casos": [
+    {
+     "titulo": "If m is Nothing",
+     "pasos": [
+      {
+       "e": "fmap id Nothing",
+       "l": "fmapM ident none",
+       "dice": "First case: the empty bag. You start from the left-hand side, with `Nothing` in the place of `m`."
+      },
+      {
+       "e": "Nothing",
+       "l": "none",
+       "por": "definition of fmap",
+       "dice": "The first equation of the instance, `fmap _ Nothing = Nothing`. Done: it's the right-hand side."
+      }
+     ]
+    },
+    {
+     "titulo": "If m is Just x",
+     "pasos": [
+      {
+       "e": "fmap id (Just x)",
+       "l": "fmapM ident (some x)",
+       "dice": "Second case: a bag with something inside, called `x`. Nobody knows what it is, and there's no need to."
+      },
+      {
+       "e": "Just (id x)",
+       "l": "some (ident x)",
+       "por": "definition of fmap",
+       "dice": "The second equation, `fmap f (Just x) = Just (f x)`, with `f = id`."
+      },
+      {
+       "e": "Just x",
+       "l": "some x",
+       "por": "definition of id",
+       "dice": "`id x = x`. It has reached the right-hand side: the bag comes back just as it went."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "20-functor-2",
+   "titulo": "Two trips or one",
+   "enunciado": "fmap (f . g) m = (fmap f . fmap g) m",
+   "para": "for any m :: Maybe a and any f and g",
+   "lean_vars": "(f : β → γ) (g : α → β) (m : Option α)",
+   "lean_enunciado": "fmapM (compose f g) m = compose (fmapM f) (fmapM g) m",
+   "induccion": null,
+   "casos_de": "m",
+   "lean_casos": [
+    "none",
+    "some x"
+   ],
+   "cierre": "a `Maybe` is either `Nothing` or `Just x`. So applying `f . g` all at once is the same as applying `g` and then `f`, for **any** `Maybe`.",
+   "casos": [
+    {
+     "titulo": "If m is Nothing",
+     "pasos": [
+      {
+       "e": "fmap (f . g) Nothing",
+       "l": "fmapM (compose f g) none",
+       "dice": "The empty bag. You're going from the left-hand side to the right-hand side, `(fmap f . fmap g) Nothing`."
+      },
+      {
+       "e": "Nothing",
+       "l": "none",
+       "por": "definition of fmap",
+       "dice": "`fmap _ Nothing = Nothing`: no matter which function it is."
+      },
+      {
+       "e": "fmap f Nothing",
+       "l": "fmapM f none",
+       "por": "definition of fmap, backward",
+       "dice": "The same equation, read from right to left: `Nothing` is `fmap f Nothing`."
+      },
+      {
+       "e": "fmap f (fmap g Nothing)",
+       "l": "fmapM f (fmapM g none)",
+       "por": "definition of fmap, backward",
+       "dice": "And again: the `Nothing` inside is `fmap g Nothing`."
+      },
+      {
+       "e": "(fmap f . fmap g) Nothing",
+       "l": "compose (fmapM f) (fmapM g) none",
+       "por": "definition of .",
+       "dice": "`(f . g) x = f (g x)`, read backward. It's the right-hand side."
+      }
+     ]
+    },
+    {
+     "titulo": "If m is Just x",
+     "pasos": [
+      {
+       "e": "fmap (f . g) (Just x)",
+       "l": "fmapM (compose f g) (some x)",
+       "dice": "A bag with `x` inside."
+      },
+      {
+       "e": "Just ((f . g) x)",
+       "l": "some (compose f g x)",
+       "por": "definition of fmap",
+       "dice": "`fmap f (Just x) = Just (f x)`, with the function `f . g`."
+      },
+      {
+       "e": "Just (f (g x))",
+       "l": "some (f (g x))",
+       "por": "definition of .",
+       "dice": "The definition of the dot: first `g`, then `f`."
+      },
+      {
+       "e": "fmap f (Just (g x))",
+       "l": "fmapM f (some (g x))",
+       "por": "definition of fmap, backward",
+       "dice": "Read backward, the second equation of `fmap` puts `g x` back in its bag: `Just (f (g x))` is `fmap f (Just (g x))`."
+      },
+      {
+       "e": "fmap f (fmap g (Just x))",
+       "l": "fmapM f (fmapM g (some x))",
+       "por": "definition of fmap, backward",
+       "dice": "And `Just (g x)` is `fmap g (Just x)`. There are the two trips."
+      },
+      {
+       "e": "(fmap f . fmap g) (Just x)",
+       "l": "compose (fmapM f) (fmapM g) (some x)",
+       "por": "definition of .",
+       "dice": "The dot, backward. It's the right-hand side."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

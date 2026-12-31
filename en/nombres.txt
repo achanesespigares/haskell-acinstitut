@@ -442,6 +442,7 @@ notas⟹notes
 $otra línea⟹another line
 $linea 1⟹line 1
 [19] reconocer⟹recognize
+[20] hola⟹hello
 [19] uno⟹one
 [19] dos⟹two
 $echo hola⟹echo hello

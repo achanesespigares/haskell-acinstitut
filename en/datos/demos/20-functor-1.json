@@ -1,0 +1,49 @@
+{
+ "id": "20-functor-1",
+ "titulo": "fmap id changes nothing",
+ "enunciado": "fmap id m = m",
+ "para": "for any m :: Maybe a",
+ "induccion": null,
+ "casos_de": "m",
+ "cierre": "a `Maybe` is either `Nothing` or `Just x`. So `fmap id` leaves **any** `Maybe` as it was: `fmap id = id`.",
+ "casos": [
+  {
+   "titulo": "If m is Nothing",
+   "pasos": [
+    {
+     "e": "fmap id Nothing",
+     "dice": "First case: the empty bag. You start from the left-hand side, with `Nothing` in the place of `m`."
+    },
+    {
+     "e": "Nothing",
+     "por": "definition of fmap",
+     "dice": "The first equation of the instance, `fmap _ Nothing = Nothing`. Done: it's the right-hand side."
+    }
+   ]
+  },
+  {
+   "titulo": "If m is Just x",
+   "pasos": [
+    {
+     "e": "fmap id (Just x)",
+     "dice": "Second case: a bag with something inside, called `x`. Nobody knows what it is, and there's no need to."
+    },
+    {
+     "e": "Just (id x)",
+     "por": "definition of fmap",
+     "dice": "The second equation, `fmap f (Just x) = Just (f x)`, with `f = id`."
+    },
+    {
+     "e": "Just x",
+     "por": "definition of id",
+     "dice": "`id x = x`. It has reached the right-hand side: the bag comes back just as it went."
+    }
+   ]
+  }
+ ],
+ "comprobado": {
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "fuente": "20-functor.json",
+  "huella": "7e6efa49f7bfb0ad"
+ }
+}
