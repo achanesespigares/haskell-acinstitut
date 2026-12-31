@@ -1,0 +1,11 @@
+cp "$RAIZ/textos/quijote.txt" count/ && cd count && cabal build -v0 all && echo built
+cd count && $(cabal list-bin count)
+cd count && $(cabal list-bin count) | diff - expected.txt && echo SAME
+cd count && LC_ALL=C $(cabal list-bin count) 2>&1 | sed -n 1,3p
+cd count && LC_ALL=C $(cabal list-bin count-utf8) | diff - expected.txt && echo SAME
+cd count && $(cabal list-bin count-memory) | diff - expected.txt && echo SAME
+cd count && $(cabal list-bin count) +RTS -s 2>&1 >/dev/null | grep "maximum residency"
+cd count && $(cabal list-bin count-memory) +RTS -s 2>&1 >/dev/null | grep "maximum residency"
+cd count && LC_ALL=C $(cabal list-bin count-text) | diff - expected.txt && echo SAME
+cd count && $(cabal list-bin count-threads) | diff - expected.txt && echo SAME
+cd count && $(cabal list-bin data)

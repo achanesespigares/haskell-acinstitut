@@ -1,0 +1,57 @@
+$ ghc program.hs
+[1 of 2] Compiling Main             ( program.hs, program.o )
+[2 of 2] Linking program
+$ ./program
++++ OK, passed 100 tests.
++++ OK, passed 100 tests.
+prop_exact: passes with 50 seeds out of 50
+prop_total: passes with 50 seeds out of 50
+prop_text: passes with 50 seeds out of 50
+prop_cut good: passes with 50 seeds out of 50
+prop_cut exact: passes with 0 seeds out of 50
+*** Failed! Falsified (after 5 tests):
+"\n\193\241"
+2
+(exit code 0)
+$ cp "$RAIZ/textos/quijote.txt" count/ && cd count && cabal build -v0 all && echo built
+built
+$ cd count && $(cabal list-bin count)
+383633 words, 22943 different
+  20769 que
+  18410 de
+  18272 y
+  10492 la
+   9876 a
+   8285 en
+   8265 el
+   6346 no
+   4769 los
+   4752 se
+$ cd count && $(cabal list-bin count) | diff - expected.txt && echo SAME
+SAME
+$ cd count && LC_ALL=C $(cabal list-bin count) 2>&1 | sed -n 1,3p
+count: Uncaught exception ghc-internal:GHC.Internal.IO.Exception.IOException:
+
+quijote.txt: hGetContents: invalid argument (cannot decode byte sequence starting from 195)
+$ cd count && LC_ALL=C $(cabal list-bin count-utf8) | diff - expected.txt && echo SAME
+SAME
+$ cd count && $(cabal list-bin count-memory) | diff - expected.txt && echo SAME
+SAME
+$ cd count && $(cabal list-bin count) +RTS -s 2>&1 >/dev/null | grep "maximum residency"
+      34,981,968 bytes maximum residency (9 sample(s))
+$ cd count && $(cabal list-bin count-memory) +RTS -s 2>&1 >/dev/null | grep "maximum residency"
+       5,142,664 bytes maximum residency (11 sample(s))
+$ cd count && LC_ALL=C $(cabal list-bin count-text) | diff - expected.txt && echo SAME
+SAME
+$ cd count && $(cabal list-bin count-threads) | diff - expected.txt && echo SAME
+SAME
+$ cd count && $(cabal list-bin data)
+(True,True)
+[("quijote",2241),("sancho",2174),("dulcinea",286),("rocinante",207)]
+(24484,Just 20668,Just 101)
+11151
+(21,["bienintencionadamente"])
+(1055352,"desa","percebido")
+(383634,22944)
+[("desa",Just 26,Just 27),("percebido",Nothing,Just 1),("desapercebido",Just 2,Just 1)]
+(35640,57855)
