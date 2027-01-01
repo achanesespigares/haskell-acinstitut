@@ -262,9 +262,9 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. Lean takes Haskell's idea on
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/variables","texto":"There a name doesn't change either, unless you ask for it with `mut`. The middle ground between the scoreboard and the score sheet."},
+{"libro":"rust","ruta":"/chapters/variables","texto":"There a name doesn't change either, unless you ask for it with `mut`. The middle ground between the scoreboard and the score sheet."},
 {"libro":"python","ruta":"/chapters/variables-assignment","texto":"The scoreboard: the same name keeps changing its value, and you have to keep track of it."},
-{"libro":"go","ruta":"/capitulos/variables","texto":"Another scoreboard, with two signs: `:=` for a brand-new name and `=` for changing it."},
+{"libro":"go","ruta":"/chapters/variables","texto":"Another scoreboard, with two signs: `:=` for a brand-new name and `=` for changing it."},
 {"libro":"cpp","ruta":"/chapters/variables","texto":"The statue in the cast: there a name only stays still if it has const, and the book adds it whenever it can."}
 ]}
 ```

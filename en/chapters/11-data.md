@@ -259,7 +259,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, `Shape = Circle |
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/enum","texto":"The Post Office machine that reads the label on each package: there the sum is called an enum, and a forgotten case doesn't compile. Even the traffic light that's off appears there."},
+{"libro":"rust","ruta":"/chapters/enums","texto":"The Post Office machine that reads the label on each package: there the sum is called an enum, and a forgotten case doesn't compile. Even the traffic light that's off appears there."},
 {"libro":"c","ruta":"/chapters/struct","texto":"Each student's index card: there the product is called a struct, and the sum has to be made by hand."},
 {"libro":"python","ruta":"/chapters/classes","texto":"The cookie cutter: there a new type is a class, with data and with functions inside."}
 ]}

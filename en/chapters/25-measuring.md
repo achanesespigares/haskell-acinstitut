@@ -300,7 +300,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36: the sum from 1 to ten millio
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/medir","texto":"The commute: one day tells you almost nothing; you have to measure many and keep the median. There black_box does what evaluate does here: it keeps the compiler from skipping the work."},
+{"libro":"rust","ruta":"/chapters/measuring","texto":"The commute: one day tells you almost nothing; you have to measure many and keep the median. There black_box does what evaluate does here: it keeps the compiler from skipping the work."},
 {"libro":"c","ruta":"/chapters/performance","texto":"Two programs with the same instructions, one five times slower just because of the order in which it reads memory. There, as here, the profiler says where the work goes."},
 {"libro":"julia","ruta":"/chapters/performance","texto":"The first call takes longer than the next ones because Julia compiles: another way of measuring something that isn't the work."},
 {"libro":"cpp","ruta":"/chapters/performance","texto":"The counterweight backstage: there you measure with -O2 and the median, and a sum whose result nobody uses disappears, like a calculation nobody asks for here."}

@@ -260,7 +260,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python you can write the 
 {"hilos":[
 {"libro":"c","ruta":"/chapters/trees","texto":"The game of guessing a number from 1 to 100: there the tree is built with pointers, and it also gets lopsided when the data arrives in order."},
 {"libro":"sql","ruta":"/chapters/indexes","texto":"The academy's 20,000 grades: a PostgreSQL index is a tree, the B-tree, and the database goes down it instead of looking at every row."},
-{"libro":"rust","ruta":"/capitulos/box","texto":"A type that contains itself doesn't know how big it is: there it goes in a box, Box, and a sorted tree is one of the exercises."}
+{"libro":"rust","ruta":"/chapters/box","texto":"A type that contains itself doesn't know how big it is: there it goes in a box, Box, and a sorted tree is one of the exercises."}
 ]}
 ```
 

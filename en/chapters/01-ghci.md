@@ -329,9 +329,9 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Lean, `7 / 2` is 3 becaus
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/compilar","texto":"Another compiler that doesn't let anything slide. It watches the same thing as GHC, the types, and also who owns each piece of memory."},
+{"libro":"rust","ruta":"/chapters/compiling","texto":"Another compiler that doesn't let anything slide. It watches the same thing as GHC, the types, and also who owns each piece of memory."},
 {"libro":"python","ruta":"/chapters/how-python-works","texto":"The other way of understanding a program: a list of orders carried out from top to bottom."},
-{"libro":"lean","ruta":"/capitulos/calculadora","texto":"It also starts by asking, and functions are used the same way, without parentheses. There, equalities are proved."},
+{"libro":"lean","ruta":"/chapters/calculator","texto":"It also starts by asking, and functions are used the same way, without parentheses. There, equalities are proved."},
 {"libro":"c","ruta":"/chapters/compiling","texto":"The same path, from the text to the program. There you have to spell out each step, and in which order."},
 {"libro":"cpp","ruta":"/chapters/compiling","texto":"The rehearsal and the performance: there too you compile before you act, and a -Wall warning is almost always an error."}
 ]}

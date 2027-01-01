@@ -308,7 +308,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. Python gives the same output
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"c","ruta":"/chapters/words","texto":"The same Don Quixote and the same output, with a handmade hash table that doubles in size when it fills up, and Valgrind to check that every allocation is freed."},
-{"libro":"rust","ruta":"/capitulos/palabras","texto":"The C program translated into Rust in eighteen lines, with the same output. It also counts with two threads, cutting without splitting a word, as in section 6."},
+{"libro":"rust","ruta":"/chapters/words","texto":"The C program translated into Rust in eighteen lines, with the same output. It also counts with two threads, cutting without splitting a word, as in section 6."},
 {"libro":"cpp","ruta":"/chapters/words","texto":"Master Pedro's puppet show: the same Don Quixote and the same output, with string_view to count without copying the words."}
 ]}
 ```

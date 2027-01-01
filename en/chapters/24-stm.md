@@ -327,8 +327,8 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36: two threads with a hundred t
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/hilos","texto":"The two cooks who salt the same broth: there the race is fixed with Arc<Mutex<…>>, the ladle only one of them can hold, like the MVar in section 3."},
-{"libro":"go","ruta":"/capitulos/goroutines","texto":"The head chef who calls out the order and doesn't wait: go does what forkIO does, and sync.WaitGroup waits for everybody, like main's takeMVars."},
+{"libro":"rust","ruta":"/chapters/threads","texto":"The two cooks who salt the same broth: there the race is fixed with Arc<Mutex<…>>, the ladle only one of them can hold, like the MVar in section 3."},
+{"libro":"go","ruta":"/chapters/goroutines","texto":"The head chef who calls out the order and doesn't wait: go does what forkIO does, and sync.WaitGroup waits for everybody, like main's takeMVars."},
 {"libro":"sql","ruta":"/chapters/transactions","texto":"Two secretaries and the last place in class 2C: BEGIN and COMMIT do in the database what atomically does in the program's memory."},
 {"libro":"cpp","ruta":"/chapters/threads","texto":"Two ticket sellers at the same box office: there the race is fixed with std::mutex or std::atomic, and the viewer shows each thread with its stack."}
 ]}

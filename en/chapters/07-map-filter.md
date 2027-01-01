@@ -246,9 +246,9 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, `m = map(double, 
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/closures","texto":"The guard at the fair, who is handed the rule. There, you also have to say whether the function borrows what it uses or takes it."},
+{"libro":"rust","ruta":"/chapters/closures","texto":"The guard at the fair, who is handed the rule. There, you also have to say whether the function borrows what it uses or takes it."},
 {"libro":"python","ruta":"/chapters/functions-as-values","texto":"Giving a criterion for sorting some cards: there too, a function travels as one more piece of data."},
-{"libro":"lean","ruta":"/capitulos/funciones","texto":"fun n => n * n is a lambda, like ours. There, besides calculating with it, you prove things about it."},
+{"libro":"lean","ruta":"/chapters/functions","texto":"fun n => n * n is a lambda, like ours. There, besides calculating with it, you prove things about it."},
 {"libro":"cpp","ruta":"/chapters/lambdas","texto":"The penciled note in the margin of the script: there a lambda has to say what it takes along from outside, a copy or the variable itself."}
 ]}
 ```

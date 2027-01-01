@@ -313,9 +313,9 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, `__all__` only de
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/modulos","texto":"The bakery with its counter and its back room: there everything belongs to the back room until you put pub on it. In Haskell, the list in module plays the part of pub."},
+{"libro":"rust","ruta":"/chapters/modules","texto":"The bakery with its counter and its back room: there everything belongs to the back room until you put pub on it. In Haskell, the list in module plays the part of pub."},
 {"libro":"python","ruta":"/chapters/modules","texto":"The toolbox: there import brings in modules, pip brings in packages from outside, and requirements.txt plays the part of the project's card."},
-{"libro":"go","ruta":"/capitulos/compilar","texto":"The recipe and the lunch box: there the project's card is called go.mod, and go mod init creates it."},
+{"libro":"go","ruta":"/chapters/compiling","texto":"The recipe and the lunch box: there the project's card is called go.mod, and go mod init creates it."},
 {"libro":"cpp","ruta":"/chapters/headers","texto":"Each department's script: there #include copies the text of one file into another, and real modules arrived with C++20."}
 ]}
 ```

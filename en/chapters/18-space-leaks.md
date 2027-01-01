@@ -242,7 +242,7 @@ Checked with GHC 9.14.2 and Python 3.13 (with `tracemalloc`). In Lean and in Pyt
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/medir","texto":"“Usually, about twenty minutes”: measuring many times before having an opinion. And there the compiler skips the work that nobody looks at: laziness nobody asked for."},
+{"libro":"rust","ruta":"/chapters/measuring","texto":"“Usually, about twenty minutes”: measuring many times before having an opinion. And there the compiler skips the work that nobody looks at: laziness nobody asked for."},
 {"libro":"julia","ruta":"/chapters/performance","texto":"@time says how long it takes and how much memory it asks for. And memoization stores results so as not to calculate them again, like fibs: in exchange for memory."},
 {"libro":"sql","ruta":"/chapters/performance","texto":"With little memory (work_mem), PostgreSQL has to change its plan: in a query, memory counts too."}
 ]}

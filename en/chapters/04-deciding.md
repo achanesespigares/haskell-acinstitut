@@ -273,9 +273,9 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. Lean lets nothing slide, and
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/decidir","texto":"There `if` has a value too, and `match` won't let you forget any case: if one is missing, it doesn't compile."},
+{"libro":"rust","ruta":"/chapters/deciding","texto":"There `if` has a value too, and `match` won't let you forget any case: if one is missing, it doesn't compile."},
 {"libro":"python","ruta":"/chapters/conditionals","texto":"`if`, `elif` and `else`: the same slots, but they hold orders, not values."},
-{"libro":"lean","ruta":"/capitulos/disyuncion","texto":"Proving by cases. If you cover them all, it's proved; if one is missing, it isn't."}
+{"libro":"lean","ruta":"/chapters/disjunction","texto":"Proving by cases. If you cover them all, it's proved; if one is missing, it isn't."}
 ]}
 ```
 

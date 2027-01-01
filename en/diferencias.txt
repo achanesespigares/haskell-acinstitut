@@ -1,7 +1,7 @@
 # Lo que se ha adaptado en vez de traducir, y por qué. Formato de compara.py: «archivo inglés | qué | por qué».
 # Con «qué» = una de las cuentas de compara.py (cifras, párrafos…), esa cuenta deja de comprobarse en ese capítulo; con «texto», solo se anota.
 # «Corregido un error del original» quiere decir que el español sigue igual: están todos en erratas-original.md.
-00-how-to-read.md | texto | Se dice que lo que se comprueba en cada cambio es la edición española, y que los programas en inglés han pasado las mismas dos comprobaciones. Las tarjetas con «(in Spanish)» son de libros que aún no están en inglés; la frase del borde discontinuo ya no describe nada (error del original).
+00-how-to-read.md | texto | Se dice que lo que se comprueba en cada cambio es la edición española, y que los programas en inglés han pasado las mismas dos comprobaciones. Ya no se habla de tarjetas con «(in Spanish)»: todos los libros enlazados están en inglés; la frase del borde discontinuo ya no describe nada (error del original).
 01-ghci.md | cifras | La columna del error es la 12 y no la 11, porque «double» tiene una letra más que «doble».
 01-ghci.md | texto | Se quita que los mensajes de GHC están en inglés, y la traducción de «expected», «actual», «divide by zero» y «main». Corregido un error del original: C se para en la división solo si se compila sin optimizar.
 02-names.md | cifras | Se dice qué es el IVA («VAT is a sales tax; in Spain it's usually 21%»), que en inglés no se da por sabido.
@@ -40,4 +40,4 @@
 26-words.md | párrafos | Dos más: de quién es la traducción del Quijote y que no hace falta saber español. Se cuenta el texto en español, como en los otros libros, y cada palabra que importa lleva al lado lo que significa.
 26-words.md | texto | Corregidos tres errores del original: en el texto no sale `sancho` en minúscula, sino `SANCHO`; son entre seis y siete veces más que C y Rust; y el perfilador no reparte el tiempo a medias, sino dos tercios para el `Map` y uno para partir el texto (medido aquí). `LC_ALL=C` es una configuración, no una terminal.
 27-differentiating.md | cifras | «los unos» y «los ceros» son «the 1s» y «the 0s». Corregido un error del original: la mónada es `ReadP`, no un analizador.
-index.md | texto | El párrafo del laboratorio va antes de «The 27 chapters, part by part:», para no separarlo de su tabla. Se dice que lo que se cita es la edición española. Los libros de la colección que no están en inglés llevan «(in Spanish)».
+index.md | texto | El párrafo del laboratorio va antes de «The 27 chapters, part by part:», para no separarlo de su tabla. Se dice que lo que se cita es la edición española.

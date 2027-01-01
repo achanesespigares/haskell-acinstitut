@@ -257,9 +257,9 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. Python doesn't chain: you ch
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"go","ruta":"/capitulos/errores","texto":"The order that comes back with the note “no octopus left”: there, each step that can fail is followed by an if err != nil. The staircase from chapter 12, written by hand on each step."},
+{"libro":"go","ruta":"/chapters/errors","texto":"The order that comes back with the note “no octopus left”: there, each step that can fail is followed by an if err != nil. The staircase from chapter 12, written by hand on each step."},
 {"libro":"python","ruta":"/chapters/exceptions","texto":"The closed subway station and plan B: there a failure jumps out with an exception and leaves whatever came after it undone, like a Nothing in a chain of >>=."},
-{"libro":"rust","ruta":"/capitulos/option","texto":"Rust's ? does what the <- in a do with Either does: if an Err arrives, the function leaves with it; if an Ok arrives, it goes on with what's inside."}
+{"libro":"rust","ruta":"/chapters/option","texto":"Rust's ? does what the <- in a do with Either does: if an Err arrives, the function leaves with it; if an Ok arrives, it goes on with what's inside."}
 ]}
 ```
 

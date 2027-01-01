@@ -254,7 +254,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Lean, `7 / 0` is `0` and 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"python","ruta":"/chapters/functions-as-values","texto":"Generators: when you call them nothing runs, and they hand over the values one at a time, each time you ask for the next one."},
-{"libro":"rust","ruta":"/capitulos/closures","texto":"The fairground attendant and the lazy iterators: if only three are needed in the end, no work is done for the rest."},
+{"libro":"rust","ruta":"/chapters/closures","texto":"The fairground attendant and the lazy iterators: if only three are needed in the end, no work is done for the rest."},
 {"libro":"sql","ruta":"/chapters/views","texto":"A view doesn't store rows, but the query, and runs it every time somebody names it: it waits, as here, but it doesn't keep what it calculated."},
 {"libro":"cpp","ruta":"/chapters/algorithms","texto":"The prompter, who whispers the next line only when it's needed: there laziness is something views do, and everything else is calculated on the spot."}
 ]}

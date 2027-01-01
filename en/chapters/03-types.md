@@ -288,9 +288,9 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. Look at Lean's `Int`: it has
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/expresiones","texto":"It has its clock too, an odometer, but there it warns you before it wraps around."},
+{"libro":"rust","ruta":"/chapters/expressions","texto":"It has its clock too, an odometer, but there it warns you before it wraps around."},
 {"libro":"python","ruta":"/chapters/data-types","texto":"The same types, checked at another time: when the program is already running."},
-{"libro":"lean","ruta":"/capitulos/calculadora","texto":"Each expression has its type, and the type decides the calculation. What's more, theorems are types there too."}
+{"libro":"lean","ruta":"/chapters/calculator","texto":"Each expression has its type, and the type decides the calculation. What's more, theorems are types there too."}
 ]}
 ```
 

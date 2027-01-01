@@ -224,7 +224,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Lean everything has to en
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
 {"libro":"python","ruta":"/chapters/loops","texto":"The countdown to liftoff and the trap of the infinite loop: there, a loop that never ends is an error; here, a list that never ends is data."},
-{"libro":"lean","ruta":"/capitulos/sucesiones","texto":"1, ½, ⅓, ¼…: there an infinite sequence is a function of the natural numbers, and you prove what it approaches."},
+{"libro":"lean","ruta":"/chapters/sequences","texto":"1, ½, ⅓, ¼…: there an infinite sequence is a function of the natural numbers, and you prove what it approaches."},
 {"libro":"sql","ruta":"/chapters/with","texto":"WITH RECURSIVE: a query that uses itself, like fibs, and that can go around forever if the data has a cycle."}
 ]}
 ```

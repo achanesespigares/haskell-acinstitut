@@ -414,7 +414,7 @@ Checked with GHC 9.14.2 and QuickCheck 2.19, Python 3.13 (just the standard libr
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/pruebas","texto":"The teacher who said “now check it”: there, proptest tests a property with a thousand random cases, like quickCheck here."},
+{"libro":"rust","ruta":"/chapters/testing","texto":"The teacher who said “now check it”: there, proptest tests a property with a thousand random cases, like quickCheck here."},
 {"libro":"c","ruta":"/chapters/testing","texto":"A thousand random pairs catch an overflow in midpoint that the tests written by hand didn't see. Exactly what QuickCheck doesn't see with its small Ints."},
 {"libro":"python","ruta":"/chapters/testing-and-debugging","texto":"The bridge and the trucks: there each test is a case written by hand with its expected result. Here, QuickCheck chooses the cases."}
 ]}

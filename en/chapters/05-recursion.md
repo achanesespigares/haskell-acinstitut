@@ -218,7 +218,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. (In Haskell, up to a million
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"lean","ruta":"/capitulos/induccion","texto":"Induction: the same two parts, but instead of calculating a number, you prove a theorem."},
+{"libro":"lean","ruta":"/chapters/induction","texto":"Induction: the same two parts, but instead of calculating a number, you prove a theorem."},
 {"libro":"python","ruta":"/chapters/loops","texto":"There, you repeat things with a variable that keeps changing. It's the scoreboard, instead of the score sheet."},
 {"libro":"c","ruta":"/chapters/stack-and-heap","texto":"Where the half-done calculations are stored while the dolls are being opened: the stack, seen in memory."}
 ]}

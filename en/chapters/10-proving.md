@@ -187,9 +187,9 @@ Checked with GHC 9.14.2 and Lean 4.36. Each line of the proofs in this chapter, 
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"lean","ruta":"/capitulos/reescribir","texto":"Replacing one thing with another that is equal, with rw. There each step is checked by Lean; here you've done it on paper, and Lean has gone over it behind the scenes."},
+{"libro":"lean","ruta":"/chapters/rewriting","texto":"Replacing one thing with another that is equal, with rw. There each step is checked by Lean; here you've done it on paper, and Lean has gone over it behind the scenes."},
 {"libro":"python","ruta":"/chapters/testing-and-debugging","texto":"The bridge and the trucks: testing a program with specific cases, the other half of being sure."},
-{"libro":"rust","ruta":"/capitulos/pruebas","texto":"“Check your division”, like in school: there you write tests that run every time you change the program."}
+{"libro":"rust","ruta":"/chapters/testing","texto":"“Check your division”, like in school: there you write tests that run every time you change the program."}
 ]}
 ```
 

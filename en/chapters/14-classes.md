@@ -257,7 +257,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Lean, type classes are al
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/traits","texto":"The ad that asks for a driver's license: there the list of functions is called a trait, and the constraint is written T: PartialOrd."},
+{"libro":"rust","ruta":"/chapters/traits","texto":"The ad that asks for a driver's license: there the list of functions is called a trait, and the constraint is written T: PartialOrd."},
 {"libro":"python","ruta":"/chapters/classes-in-depth","texto":"There == compares identity until you define __eq__, and __str__ decides how the object is printed."},
 {"libro":"c","ruta":"/chapters/qsort","texto":"qsort sorts anything if you pass it the comparator: C's Ord is a function you hand over yourself."},
 {"libro":"cpp","ruta":"/chapters/concepts","texto":"The requirements of the casting call: there Ord a => is written template <std::totally_ordered T>, and the compiler checks that the operations are there, not that they satisfy the laws."}

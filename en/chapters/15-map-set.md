@@ -219,7 +219,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. A hash table doesn't need to
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"go","ruta":"/capitulos/mapas","texto":"The waiter's order pad, with a line for each dish: there you also count with a map, and its order changes each time you go through it."},
+{"libro":"go","ruta":"/chapters/maps","texto":"The waiter's order pad, with a line for each dish: there you also count with a map, and its order changes each time you go through it."},
 {"libro":"python","ruta":"/chapters/dictionaries","texto":"Your phone's contacts, where you look up Marta and her number appears: there the map is a dict."},
 {"libro":"c","ruta":"/chapters/hash-tables","texto":"The theater's coat check, with its numbered tag: there you build a hash table by hand, the other family."},
 {"libro":"cpp","ruta":"/chapters/associative","texto":"The reservation book and the list at the door: there std::map is a red-black tree that's changed in place, and std::unordered_map is a hash table."}

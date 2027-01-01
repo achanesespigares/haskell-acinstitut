@@ -256,8 +256,8 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, `map` only knows 
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"go","ruta":"/capitulos/genericos","texto":"There, apply[T any] is the same apply for any type of data, but always over a slice. fmap generalizes the other side: the container."},
-{"libro":"rust","ruta":"/capitulos/option","texto":"The closed package and the ?: as soon as a Result is an Err, the ? leaves with it. It's the same cutoff as Either's <*> at the first Left."},
+{"libro":"go","ruta":"/chapters/generics","texto":"There, apply[T any] is the same apply for any type of data, but always over a slice. fmap generalizes the other side: the container."},
+{"libro":"rust","ruta":"/chapters/option","texto":"The closed package and the ?: as soon as a Result is an Err, the ? leaves with it. It's the same cutoff as Either's <*> at the first Left."},
 {"libro":"julia","ruta":"/chapters/vectors","texto":"The dot reads “to each item”: sqrt.(grades) applies the function to each box and returns a vector of the same size."}
 ]}
 ```

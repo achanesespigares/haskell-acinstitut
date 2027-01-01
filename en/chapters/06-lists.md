@@ -242,7 +242,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, after `new = rece
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/propiedad","texto":"There each piece of data has a single owner, because data can change. Here, since it doesn't, it's shared without fear."},
+{"libro":"rust","ruta":"/chapters/ownership","texto":"There each piece of data has a single owner, because data can change. Here, since it doesn't, it's shared without fear."},
 {"libro":"c","ruta":"/chapters/linked-lists","texto":"The same train, with the hooks in plain sight: pointers, `malloc` and the obligation to unhook everything at the end."},
 {"libro":"python","ruta":"/chapters/going-through-lists","texto":"There a list is a row of boxes: you get to any of them in one jump, and it can be changed."}
 ]}

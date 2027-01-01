@@ -106,4 +106,4 @@ Some chapters have a box with the same problem solved in Haskell, in Python and 
 
 ## The same thread in other books
 
-This book is part of a collection, and many ideas pass from one language to another. At the end of each chapter, some cards take you to the same thread in another book. The ones marked “(in Spanish)” haven't been translated yet.
+This book is part of a collection, and many ideas pass from one language to another. At the end of each chapter, some cards take you to the same thread in another book.

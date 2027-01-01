@@ -278,7 +278,7 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, a string and a `N
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/option","texto":"The library's closed package, which sometimes comes with a note giving the reason: there they're called Option and Result."},
+{"libro":"rust","ruta":"/chapters/option","texto":"The library's closed package, which sometimes comes with a note giving the reason: there they're called Option and Result."},
 {"libro":"sql","ruta":"/chapters/where","texto":"Nora has no grade: there, missing data is NULL, and comparing it with something gives neither true nor false."},
 {"libro":"python","ruta":"/chapters/exceptions","texto":"The closed subway station and plan B: there the reason travels in an exception."},
 {"libro":"cpp","ruta":"/chapters/optional","texto":"The understudy's empty box on the cast list: there Maybe is called std::optional, and Either is similar to std::expected. Opening an empty one without looking compiles all the same."}

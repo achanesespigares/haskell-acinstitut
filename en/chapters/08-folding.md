@@ -246,9 +246,9 @@ Checked with GHC 9.14.2, Python 3.13 and Lean 4.36. In Python, `reduce` is in th
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[
-{"libro":"rust","ruta":"/capitulos/closures","texto":"“The mother of them all”: there sum, count, max, any and all are cases of fold, which folds from the left and calculates at each step."},
+{"libro":"rust","ruta":"/chapters/closures","texto":"“The mother of them all”: there sum, count, max, any and all are cases of fold, which folds from the left and calculates at each step."},
 {"libro":"python","ruta":"/chapters/going-through-lists","texto":"The accumulator total = total + grade in a for loop is a foldl written by hand, with the trace table in plain sight."},
-{"libro":"lean","ruta":"/capitulos/induccion","texto":"A proof by induction has a base case and a step, like foldr: a value for [] and a way of joining."}
+{"libro":"lean","ruta":"/chapters/induction","texto":"A proof by induction has a base case and a step, like foldr: a value for [] and a way of joining."}
 ]}
 ```
 
